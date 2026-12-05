@@ -1,0 +1,11 @@
+new
+name waves demo
+tempo 90
+snd pad saw C3 adsr .15,.2,.5,.5,.6 cut 2500
+snd wob saw C3 vwave 0:1,.5:.3,1:1,1.5:0 pwave 0:0,.4:12,.8:-7,1.4:0 cut 3000
+snd boom sine 200 sweep 200>40 d .5
+snd rise sine C3 vwave 0:0,.5:1,1:0 pwave 0:0,.25:12,.5:0,.75:-12,1:0
+ch 1 pad at 1 17
+ch 2 wob at 1 33
+ch 3 boom every 8
+ch 4 rise at 49

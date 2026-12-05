@@ -1,0 +1,106 @@
+/* Cyborg Synthesizer screen. Everything is under .gsJsmm (the host element gets that class), classes only, so any number of copies fit on one page.
+   Layout follows the size of the host box: .gsPhone (under 700 px), default (Full HD and laptops), .gsWide (2400 px and up), .gsUltra (3600 px and up).
+   (c) 2026 Cyborg Unicorn Pty Ltd */
+.gsJsmm { position: relative; box-sizing: border-box; width: 100%; height: 100%; overflow: hidden; background: #07090e; color: #c9d4ea; font: 14px/18px 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace;
+	display: grid; grid-template-columns: 1fr 220px; grid-template-rows: 26px minmax(0, 1fr) auto auto; grid-template-areas: "top top" "view side" "pads side" "con con"; --pad: 34px; --spec: 120px; --log: 90px; }
+.gsJsmm *, .gsJsmm *::before, .gsJsmm *::after { box-sizing: border-box; }
+.gsJsmm .gsTop { grid-area: top; display: flex; gap: 18px; align-items: center; padding: 0 12px; background: #0d1220; border-bottom: 1px solid #1e2740; white-space: nowrap; overflow: hidden; }
+.gsJsmm .gsTop b { color: #7fe3ff; letter-spacing: 1px; }
+.gsJsmm .gsTop .gsRec { color: #ff4d6d; }
+.gsJsmm .gsTop .gsHint { color: #ffd166; }
+.gsJsmm .gsTop .gsPad { color: #7fe3ff; }
+.gsJsmm .gsView { grid-area: view; position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.gsJsmm .gsSpec { display: block; width: 100%; height: var(--spec); flex: none; background: #090c14; border-bottom: 1px solid #1e2740; }
+.gsJsmm .gsLanes { display: block; width: 100%; flex: 1; min-height: 0; touch-action: none; }
+.gsJsmm .gsPage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(7, 9, 14, .95); overflow: auto; padding: 10px 16px; }
+.gsJsmm .gsPage[hidden] { display: none; }
+.gsJsmm .gsPage pre { margin: 0; font: inherit; white-space: pre-wrap; color: #dbe6ff; }
+/* the 64 pads: square buttons 01-64 between the lanes and the console */
+.gsJsmm .gsPads { grid-area: pads; display: grid; grid-template-columns: repeat(auto-fill, var(--pad)); gap: 3px; justify-content: start; padding: 5px 10px; background: #080b13; border-top: 1px solid #1e2740; min-width: 0; }
+.gsJsmm .gsPads .gsPad { width: var(--pad); height: var(--pad); display: flex; align-items: center; justify-content: center; font-size: 11px; color: #4b5a80; background: #0f1524; border: 1px solid #1a2238; border-radius: 4px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.gsJsmm .gsPads .gsPad:hover { border-color: #3a4a7a; color: #9fb0d8; }
+.gsJsmm .gsPads .gsPad.gsUsed { background: #1a2748; color: #9fb0d8; border-color: #2c3d6e; }
+.gsJsmm .gsPads .gsPad.gsInSeq { box-shadow: inset 0 -3px 0 #ffd166; }
+.gsJsmm .gsPads .gsPad.gsSel { background: #0e6e86; color: #fff; border-color: #7fe3ff; }
+.gsJsmm .gsPads .gsPad.gsPlay { background: #1f8a4c; color: #fff; border-color: #9fe8b4; }
+.gsJsmm .gsSide { grid-area: side; background: #0b0f1a; border-left: 1px solid #1e2740; overflow: auto; min-height: 0; }
+.gsJsmm .gsSide h3 { margin: 0; padding: 6px 12px; font-size: 12px; letter-spacing: 2px; color: #7f8fb5; border-bottom: 1px solid #1e2740; font-weight: normal; }
+.gsJsmm .gsSnds { list-style: none; margin: 0; padding: 4px 0; }
+.gsJsmm .gsSnds li { display: flex; align-items: center; gap: 8px; padding: 3px 12px; cursor: pointer; white-space: nowrap; }
+.gsJsmm .gsSnds li:hover { background: #151c30; }
+.gsJsmm .gsSnds .gsChip { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.gsJsmm .gsSnds .gsNo { color: #6f7fa5; width: 30px; flex: none; }
+.gsJsmm .gsSnds small { color: #6f7fa5; margin-left: auto; }
+.gsJsmm .gsSnds .gsEmpty { color: #56658a; cursor: default; padding: 8px 12px; }
+.gsJsmm .gsCon { grid-area: con; background: #05070b; border-top: 1px solid #1e2740; padding: 4px 12px 6px; }
+.gsJsmm .gsLog { height: var(--log); overflow: hidden; white-space: pre; }
+.gsJsmm .gsLog .gsCmd { color: #6f7fa5; }
+.gsJsmm .gsLog .gsOk { color: #9fe8b4; }
+.gsJsmm .gsLog .gsErr { color: #ff7a90; }
+.gsJsmm .gsLog .gsInfo { color: #c9d4ea; }
+.gsJsmm .gsInRow { display: flex; gap: 8px; align-items: center; }
+.gsJsmm .gsPrompt { color: #7fe3ff; }
+.gsJsmm .gsIn { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; caret-color: #7fe3ff; min-width: 0; }
+.gsJsmm .gsBtnSnd { display: none; }
+
+/* wide (two Full HD screens side by side and more): bigger spectrum, a tall console, a wider sound list, all 64 pads in one row, lanes in several columns */
+.gsJsmm.gsWide { grid-template-columns: 1fr 340px; --pad: 42px; --spec: 150px; --log: 216px; }
+.gsJsmm.gsWide .gsSnds li { padding: 4px 14px; }
+.gsJsmm.gsUltra { grid-template-columns: 1fr 420px; --pad: 46px; --spec: 180px; --log: 288px; }
+
+/* phone: one column, the sound list slides over the lanes, pads are two rows you swipe sideways, big touch targets */
+.gsJsmm.gsPhone { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "view" "pads" "con"; --pad: 40px; --spec: 56px; --log: 90px; }
+.gsJsmm.gsPhone .gsTop { gap: 12px; padding: 0 92px 0 8px; }
+.gsJsmm.gsPhone .gsTop .gsOpt, .gsJsmm.gsPhone .gsTop b { display: none; }
+.gsJsmm.gsPhone .gsPads { grid-template-columns: none; grid-template-rows: repeat(2, var(--pad)); grid-auto-flow: column; grid-auto-columns: var(--pad); overflow-x: auto; overflow-y: hidden; padding: 5px 6px; -webkit-overflow-scrolling: touch; }
+.gsJsmm.gsPhone .gsPads .gsPad { font-size: 12px; }
+.gsJsmm.gsPhone .gsSide { display: none; position: absolute; right: 0; top: 26px; bottom: 0; width: 70%; max-width: 300px; z-index: 5; box-shadow: -6px 0 18px rgba(0, 0, 0, .6); }
+.gsJsmm.gsPhone.gsShowSide .gsSide { display: block; }
+.gsJsmm.gsPhone .gsBtnSnd { display: block; position: absolute; right: 6px; top: 2px; z-index: 6; height: 22px; padding: 0 10px; background: #14203a; color: #7fe3ff; border: 1px solid #2c3d6e; border-radius: 4px; font: inherit; }
+.gsJsmm.gsPhone .gsIn { font-size: 16px; }
+.gsJsmm.gsPhone .gsCon { padding: 4px 8px 6px; }
+
+/* dropping audio files (or a song .gsJson) on the screen */
+.gsJsmm.gsDropping::after { content: 'drop audio to make sounds  -  or a song .gsJson to import it'; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(14, 110, 134, .55); border: 3px dashed #7fe3ff; color: #fff; font-size: 20px; pointer-events: none; }
+.gsJsmm .gsSnds .gsDel { color: #56658a; padding: 0 4px; margin-left: 6px; border-radius: 3px; }
+.gsJsmm .gsSnds .gsDel:hover { color: #fff; background: #a3304a; }
+.gsJsmm.gsPhone .gsSnds .gsDel { padding: 4px 10px; }
+
+/* live mode: the timeline row replaces the pad buttons; scrolls sideways */
+.gsJsmm .gsPads .gsTl { display: none; }
+.gsJsmm.gsLive .gsPads, .gsJsmm.gsLive.gsPhone .gsPads, .gsJsmm.gsLive.gsWide .gsPads, .gsJsmm.gsLive.gsUltra .gsPads { display: block; overflow: hidden; padding: 5px 10px; max-height: none; }
+.gsJsmm.gsLive .gsPads .gsPad { display: none; }
+.gsJsmm.gsLive .gsPads .gsTl { display: block; position: relative; overflow-x: auto; overflow-y: hidden; height: calc(var(--pad) + 14px); -webkit-overflow-scrolling: touch; }
+.gsJsmm .gsTl .gsProw { position: relative; height: var(--pad); }
+.gsJsmm .gsTl .gsPb { position: absolute; top: 0; width: var(--pad); height: var(--pad); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #4b5a80; background: #0f1524; border: 1px solid #1a2238; border-radius: 4px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.gsJsmm .gsTl .gsPb small { font-size: 9px; }
+.gsJsmm .gsTl .gsPb.gsUsed { background: #1a2748; color: #9fb0d8; border-color: #2c3d6e; }
+.gsJsmm .gsTl .gsPb.gsPast { opacity: .5; }
+.gsJsmm .gsTl .gsPb.gsNow { background: #1f8a4c; color: #fff; border-color: #9fe8b4; opacity: 1; }
+.gsJsmm .gsTl .gsPb.gsSel { box-shadow: inset 0 -3px 0 #7fe3ff; border-color: #7fe3ff; }
+.gsJsmm .gsTl .gsPb:hover { border-color: #3a4a7a; }
+.gsJsmm .gsTop .gsLate { color: #ff6b81; }
+.gsJsmm .gsTop .gsLiveTag { color: #ff6b81; }
+
+/* keys: the KEYS button, the cursor tag and the selected instrument */
+.gsJsmm .gsBtnKeys { position: absolute; right: 8px; top: 3px; z-index: 6; height: 20px; padding: 0 10px; background: #14203a; color: #ffd166; border: 1px solid #5a4a2a; border-radius: 4px; font: inherit; font-size: 11px; cursor: pointer; }
+.gsJsmm.gsKeysOn .gsBtnKeys { background: #ffd166; color: #14203a; }
+.gsJsmm.gsPhone .gsBtnKeys { right: 84px; }
+.gsJsmm.gsPhone .gsTop { padding-right: 150px; }
+.gsJsmm .gsTop .gsKeyTag { color: #ffd166; }
+.gsJsmm .gsSnds li.gsCur { outline: 1px solid #ffd166; outline-offset: -1px; }
+
+/* clickable header and the COMMANDS panel */
+.gsJsmm .gsTop .gsTb { cursor: pointer; padding: 0 5px; border-radius: 3px; }
+.gsJsmm .gsTop .gsTb:hover { background: #1f2c4d; color: #fff; }
+.gsJsmm .gsSide h3 + .gsCmds, .gsJsmm .gsCmds { padding: 6px 8px 14px; display: flex; flex-wrap: wrap; gap: 4px; }
+.gsJsmm .gsCmds .gsGrp { width: 100%; color: #56658a; font-size: 11px; margin: 6px 0 2px; }
+.gsJsmm .gsCmds .gsCb { background: #14203a; color: #cfe0ff; border: 1px solid #2c3d6e; border-radius: 4px; padding: 3px 7px; font: inherit; font-size: 11px; cursor: pointer; }
+.gsJsmm .gsCmds .gsCb.gsArg { color: #ffd166; border-color: #5a4a2a; }
+.gsJsmm .gsCmds .gsCb:hover { background: #23365f; }
+.gsJsmm.gsPhone .gsCmds .gsCb { padding: 8px 10px; font-size: 13px; }
+.gsJsmm.gsPhone .gsTop .gsTb { padding: 2px 8px; }
+
+.gsJsmm .gsTop .gsMic { color: #7dff9b; letter-spacing: -1px; } .gsJsmm .gsTop .gsMic i { color: #2a3556; font-style: normal; }
+
+.gsJsmm .gsTop .gsRecBtn.gsOn, .gsJsmm .gsTop .gsLiveBtn.gsOn { background: #a3304a; color: #fff; }

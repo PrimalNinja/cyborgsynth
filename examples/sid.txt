@@ -1,0 +1,16 @@
+new
+name sid demo
+tempo 118
+vol master 0.55
+snd sbass saw C2 h .08 d .16 cut 800 q 6 vol .9
+snd slead saw C4 a .005 h .12 d .14 vib 5 12 cut 4200 q 2 vol .5
+snd sarp saw C4 arp 0,3,7 arphz 50 d .24 cut 5000 vol .4
+snd skick saw sweep 220>35 d .13 vol 1
+snd ssnr noise hp 1800 d .1 vol .6
+snd shat noise hp 8000 d .03 vol .35
+ch 1 skick every 4
+ch 2 ssnr every 8 5
+ch 3 shat every 2 2
+pat 4 sbass C2 C2 . C3 C2 . C2 . C2 C2 . Eb3 C2 . G2 .
+pat 5 slead C5 . G4 . Eb5 . D5 . C5 . G4 . Bb4 . . .
+pat 6 sarp C4 . . . . . . . Ab3 . . . . . . .
