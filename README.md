@@ -49,9 +49,9 @@ The user guides are [cpc-version/readme.txt](cpc-version/readme.txt) and [zxn-ve
 |---|---|---|---|---|
 | Web song (JSON) | yes | no | no | no |
 | 12 channel .CYS | no | yes | yes | yes |
-| 15 channel .CYS (`YAADUMD6`, `YAADUMRX`) | no | no | no | yes |
+| 16 channel .CYS (`YAADUMD6`, `YAADUMRX`) | no | no | no | yes |
 
-Songs saved in ZXN+ are always 15 channel songs. On the CPC, songs with more than 16 patterns need 128K.
+Songs saved in ZXN+ are always 16 channel songs. On the CPC, songs with more than 16 patterns need 128K.
 
 ## Folders
 
