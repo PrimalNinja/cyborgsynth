@@ -3,14 +3,15 @@
 // The harmony is the song's (C minor, A flat, F minor, G minor); the guitar's runs and the plucks' figure are the song's own notes (tools/ondes_song); the rest is made here.
 //   SID 1, 4 the leads   2 the 303   5 its echo, the second guitar   6 the square 303, the guitar   3 the kick under the digidrums
 //   AY1 (middle) A plucks B the lead an octave down C shaker   AY2 (right) A the plucks 3 rows late B pad C the lead 6 rows late   AY3 (left) A the lead 3 rows late B pad C stabs
-//   node tools/make_ondesrx.mjs [folder]      (default build)
+//   node tools/make_ondesrx.mjs [folder] [--sweep]      (default build; --sweep writes ONDESSR2.CYS, the same with the sweeping pulse lead)
 // (c) 2026 Cyborg Unicorn Pty Ltd
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const outDir = process.argv[2] || path.join(here, '..', 'build');
-const T = 16, ROWS = 32, SPEED = 6, TITLE = 'ONDES SINUSOIDALES ACID';        // 125 bpm
+const SWEEP = process.argv.includes('--sweep');                                 // the second mix: Yaa Dum Dee's lead, a pulse whose width sweeps
+const outDir = process.argv.slice(2).find((x) => !x.startsWith('--')) || path.join(here, '..', 'build');
+const T = 16, ROWS = 32, SPEED = 6, TITLE = SWEEP ? 'ONDES ACID, SWEEP LEAD' : 'ONDES SINUSOIDALES ACID';        // 125 bpm
 const A1A = 0, A1B = 1, A1C = 2, A2A = 3, A2B = 4, A2C = 5, A3A = 6, A3B = 7, A3C = 8, S1 = 9, S2 = 10, S3 = 11, S4 = 12, S5 = 13, S6 = 14, DG = 15;
 // ---- the instruments:  wave att dec sus rel  pw pws vdep vrat arp1 arp2 nois fcut fres fmod slide
 const KICK = 0, ACUP = 1, ACUPS = 2, ACDN = 3, ACDNS = 4, SQ = 5, LEAD = 6, LEADV = 7, LEADW = 8, GTR = 9, GTRB = 10, PLUCK = 11, PAD = 12, SHAKE = 13, STAB = 14, ECHO = 15;
@@ -32,6 +33,12 @@ const INS = [
   [1, 0, 6, 0, 4,    8, 8, 0, 0,   7, 12, 0,  8, 0, 0, 0],     // stab: root, fifth, octave
   [1, 1, 8, 8, 7,    4, 8, 3, 7,   0, 0, 0,   8, 0, 0, 0],     // the lead's echo and double on the AYs
 ];
+if (SWEEP) {
+  INS[LEAD] = [1, 0, 9, 13, 7,   3, 14, 3, 8,   0, 0, 0,   8, 0, 0, 44];         // thin at first, its width sweeping open and shut
+  INS[LEADV] = [1, 0, 9, 13, 7,  3, 14, 3, 8,   0, 0, 0,   8, 0, 0, 37];         //   on a slower glide
+  INS[LEADW] = [1, 0, 9, 13, 8,  3, 14, 9, 7,   0, 0, 0,   8, 0, 0, 37];         //   and shaken
+  INS[ECHO] = [1, 0, 4, 3, 9,    3, 13, 2, 8,   0, 0, 0,   8, 0, 0, 0];          // its echo, on the other SID
+}
 // ---- notes: C-4 = 49
 const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const N = (s) => { const m = /^([A-G])([#b]?)(\d)$/.exec(s); if (!m) throw new Error('note ' + s); return PC[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * +m[3] + 1; };
@@ -88,6 +95,11 @@ const P2 = [[0, 'Eb5', 28], [28, 'D5', 4], [32, 'C5', 12], [44, 'Eb5', 20], [64,
 const P3 = [[0, 'F5', 12], [12, 'Ab5', 20], [32, 'G5', 24], [56, 'F5', 4], [60, 'Eb5', 4], [64, 'Eb5', 14], [80, 'F5', 12], [92, 'D5', 4], [96, 'C5', 30]];
 const P4 = [[0, 'Ab5', 14], [16, 'C6', 14], [32, 'Bb5', 8], [40, 'G5', 24], [64, 'C6', 12], [76, 'Bb5', 4], [80, 'D6', 12], [92, 'Bb5', 4], [96, 'C6', 31]];
 const lead = (r0, ph, t, vol, how = {}) => ph.forEach(([r, s, len], i) => {
+  if (SWEEP) {                                                                   // struck, one cell a note (another would start the sweep again), a row's gap after a long one
+    const n = (how.below ? below(N(s), how.below) : N(s)) + (how.up || 0), a = r0 + r + (how.late || 0), last = i === ph.length - 1 || ph[i + 1][0] > r + len;
+    put(a, t, n, how.echo ? ECHO : LEAD, vol); if (last) put(a + len, t, 97, 0, 1); else if (len >= 8) put(a + len - 1, t, 97, 0, 1);
+    return;
+  }
   const n = (how.below ? below(N(s), how.below) : N(s)) + (how.up || 0), a = r0 + r + (how.late || 0), tied = i > 0 && ph[i - 1][0] + ph[i - 1][2] === r;
   put(a, t, n, how.ay ? ECHO : tied ? LEADV : LEAD, vol);
   if (!how.ay) { const w = how.second ? 9 : 12, v = how.second ? 4 : 6; if (!tied && len > v + 2) put(a + v, t, n, LEADV, vol); if (len > w + 3) put(a + w, t, n, LEADW, vol); }
@@ -95,11 +107,17 @@ const lead = (r0, ph, t, vol, how = {}) => ph.forEach(([r, s, len], i) => {
 });
 const twin = (b, ph, o = {}) => {
   const r = b * 16;
+  if (SWEEP) {                                                                   // SID 4: the lead's echo three rows late, or the octave over it, or the harmony
+    const w = o.sweep || 'harm';
+    lead(r, ph, S1, 15, { up: w === 'oct' ? -12 : 0 });
+    if (w === 'echo') lead(r, ph, S4, 12, { late: 3, echo: 1 }); else lead(r, ph, S4, w === 'oct' ? 9 : 12, w === 'oct' ? {} : { below: 2 });
+    return;
+  }
   lead(r, ph, S1, 14, { up: o.up || 0 }); lead(r, ph, S4, 13, { below: o.below ?? 2, second: 1, up: o.up || 0 });
   lead(r, ph, A3A, 9, { ay: 1, late: 3 }); lead(r, ph, A2C, 8, { ay: 1, late: 6 }); if (!o.thin) lead(r, ph, A1B, 9, { ay: 1, up: -12 });
 };
-twin(16, P1, { below: 7, thin: 1 }); twin(24, P2, { below: 2 });
-twin(48, P3, { below: 2 }); twin(56, P4, { below: 5 }); twin(64, P2, { below: 5 });
+twin(16, P1, { below: 7, thin: 1, sweep: 'echo' }); twin(24, P2, { below: 2 });
+twin(48, P3, { below: 2, sweep: 'echo' }); twin(56, P4, { below: 5, sweep: 'oct' }); twin(64, P2, { below: 5, sweep: 'echo' });
 twin(88, P2, { below: 2 }); lead(96 * 16, [[0, 'Eb5', 28], [28, 'F5', 4], [32, 'G5', 60]], S1, 14); lead(96 * 16, [[0, 'C5', 28], [28, 'D5', 4], [32, 'Eb5', 60]], S4, 13, { second: 1 });
 // the break: one of them alone, very wide
 lead(32 * 16, [[0, 'C5', 60], [64, 'Ab4', 28], [92, 'Bb4', 4], [96, 'G4', 30]], S1, 13); lead(32 * 16, [[2, 'G4', 58], [66, 'F4', 26], [92, 'G4', 4], [96, 'D5', 28]], S4, 12, { second: 1 });
@@ -157,6 +175,7 @@ range(100, 102, (b, i) => drums(b, i ? 'K.o.C.o.1.2.3.45' : 'X...C.o.K.o.C.oh'))
 put(102 * 16, S1, N('G5'), LEADW, 14); put(102 * 16, S4, N('Eb5'), LEADW, 13); put(103 * 16, S1, N('C3'), LEADV, 14); put(103 * 16, S4, N('C2'), LEADV, 13);
 put(100 * 16, S6, 97, 0, 1);
 for (let t = 0; t < T; t++) put(103 * 16 + 12, t, 97, 0, 1);
+if (SWEEP) for (const b of [56, 72]) if (note[b * 16 + 1][S4] === 97) note[b * 16 + 1][S4] = 0;     // (the echo's last note off fell in the next part's first note)
 // ---- the balance: the AYs up against the DAC, the drums where they do not press the mix against its ceiling, the 303 under the leads
 for (let q = 0; q < rows; q++) for (let t = 0; t < T; t++) {
   if (!note[q][t] || note[q][t] === 97) continue;
@@ -176,7 +195,7 @@ const h = Buffer.alloc(32), o = Buffer.alloc(64), ib = Buffer.alloc(256), m = Bu
 h.write('CYSY'); h[4] = 3; h[5] = order.length; h[6] = SPEED; h[7] = TITLE.length; h.write(TITLE, 8, 'latin1');
 order.forEach((p, k) => { o[k] = p; }); INS.forEach((q, k) => q.forEach((v, f) => { ib[k * 16 + f] = v; })); m[0] = uniq.length; m[1] = T;
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'ONDESSRX.CYS'), Buffer.concat([h, o, ib, m, ...uniq]));
+fs.writeFileSync(path.join(outDir, SWEEP ? 'ONDESSR2.CYS' : 'ONDESSRX.CYS'), Buffer.concat([h, o, ib, m, ...uniq]));
 const per = Array.from({ length: T }, (_, t) => note.reduce((a, r) => a + (r[t] && r[t] !== 97 ? 1 : 0), 0));
-console.log('ONDESSRX.CYS: ' + BARS + ' bars, ' + order.length + ' positions, ' + uniq.length + ' patterns, ' + (rows * SPEED / 50 / 60).toFixed(2) + ' minutes; notes a track ' + per.join(' '));
+console.log((SWEEP ? 'ONDESSR2' : 'ONDESSRX') + '.CYS: ' + BARS + ' bars, ' + order.length + ' positions, ' + uniq.length + ' patterns, ' + (rows * SPEED / 50 / 60).toFixed(2) + ' minutes; notes a track ' + per.join(' '));
 if (process.argv.includes('--solo')) for (const b of [40, 45, 46, 21, 22]) console.log(b, JSON.stringify(run(b)));

@@ -112,6 +112,7 @@ Public Sub Run()
         If busy Or wasBusy Then HandleKeys
         wasBusy = busy
         If Player.Playing Then Song.Ahead
+        If Player.Ended Then SongEnd
         Follow
         If view = VPat Then
             Fill
@@ -431,6 +432,19 @@ Private Sub DrawHelp()
 End Sub
 
 ' the meters under the pattern: each visible track's level
+' the song has come to its end: stop, and back to where it was started from
+Private Sub SongEnd()
+    Player.Stop
+    If view = VPat Then
+        ordPos = Player.Pos
+        curRow = 0
+        SetPattern
+        DrawAll
+    Else
+        DrawState
+    End If
+End Sub
+
 ' while the song plays, the screen follows it
 Private Sub Follow()
     Dim r As Integer
@@ -469,7 +483,7 @@ Private Sub RealPlay()
     Player.Play ordPos, 0
     Player.PlainRun                     ' <--- the assembler player owns the machine until Esc or the song's end
     ordPos = Player.Pos
-    curRow = Player.Row
+    curRow = Player.Row                 ' (at the song's end: where it was started from, row 0)
     Player.Stop
     SetPattern
     DrawAll
@@ -862,6 +876,9 @@ Private Sub FileDialog(ByVal saving As Integer)
         Else
             Player.FileBegin
             r = Song.Load(nm)
+#If PLUS Then
+            If r = 0 Then Song.Kit n + ".KIT"        ' its own digidrums, if it has any
+#End If
             Player.FileEnd
             If r = 0 Then
                 ordPos = 0
@@ -890,6 +907,9 @@ Private Sub NewSong()
         sure = 0
         Player.Stop
         Song.Clear
+#If PLUS Then
+        Song.Kit ""
+#End If
         ordPos = 0
         curRow = 0
         curTrk = 0

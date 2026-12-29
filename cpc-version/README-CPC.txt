@@ -36,7 +36,8 @@ PLAYING A SONG
   it
 - f2 plays the current pattern over and over
 
-Play starts from the position chosen in the song order (f5).
+Play starts from the position chosen in the song order (f5). It stops at the
+end of the song and goes back to where it started.
 
 THE SONGS
 ---------

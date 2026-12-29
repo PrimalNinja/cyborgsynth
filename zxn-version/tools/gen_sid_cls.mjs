@@ -10,7 +10,7 @@ const out = process.argv[2] || path.join(here, '..', 'src', 'Sid.cls');
 const g = spawnSync('node', [path.join(here, 'gen_nxsid.mjs')], { encoding: 'utf8' });
 if (g.status !== 0) { console.error(g.stderr); process.exit(1); }
 let asm = fs.readFileSync(path.join(here, '..', 'build', 'nxsid_full.asm'), 'utf8');
-asm = asm.replace(/^nx_init:/m, '@nx_init:').replace(/^nx_tick:/m, '@nx_tick:').replace(/^nx_dma:/m, '@nx_dma:').replace(/^nx_dma_end:/m, '@nx_dma_end:').replace(/^nx_dig:/m, '@nx_dig:').replace(/^dg_on:/m, '@dg_on:');
+asm = asm.replace(/^nx_init:/m, '@nx_init:').replace(/^nx_tick:/m, '@nx_tick:').replace(/^nx_dma:/m, '@nx_dma:').replace(/^nx_dma_end:/m, '@nx_dma_end:').replace(/^nx_dig:/m, '@nx_dig:').replace(/^dg_on:/m, '@dg_on:').replace(/^dg_kit:/m, '@dg_kit:').replace(/^nx_kput:/m, '@nx_kput:');
 const lines = asm.split('\n').map((l) => l.replace(/^([A-Za-z_][A-Za-z_0-9]*)\s+equ\s+/i, '$1: equ ').replace(/\s+$/, ''));
 const PLUS = !!process.env.NX_PLUS;     // the ZXN+ version: six voices, 14113 Hz (gen_nxsid.mjs)
 const head = `' Sid - the SID, in software: ${PLUS ? 'six voices, two SIDs, and a digidrum channel' : 'three voices'} (saw, triangle, pulse, noise and the pulse combinations, the SID's ADSR${PLUS ? '' : ', a state variable filter with resonance'})

@@ -32,7 +32,18 @@ NEONRAIN, IRONHRZN, CRIMSRAD, ORBITDEB, PULSENGN (the SID-heavy ones) and ONDESS
 
 YAADUMRX is a remix of it for ZXN+ alone, using its 9 AY and 6 SID tracks: load it with CAPS+L.
 
-ONDESSRX is an acid remix of the Ondes song for ZXN+, using all 16 tracks: two long oscillating saw leads, 303s, a guitar solo and the digidrums (tools/make_ondesrx.md).
+Every older song has a 16 track remix for ZXN+ (tools/make_16.md); the songs they are made from are unchanged:
+
+- IRONHR16, PULSEN16, CRIMSR16, ORBITD16, NEONRA16: arranged again, with a sweeping pulse lead and its echo, 303s, power chords, a new drop section and breaks on DIGI.
+- YAADUM16: Yaa Dum Dee, the 6 SID version note for note, with the AYs and DIGI added.
+- YAADRX16: the Yaa Dum Dee remix with its drums on DIGI and a 303.
+- ONDESS16: the whole Ondes song with its drums on DIGI and an echo of the lead.
+
+ALIENHRT is Alien Heartache for ZXN+, using all 16 tracks (tools/make_alien.md).
+
+RUBBER is an original song for ZXN+, using all 16 tracks: acid, breakbeats, rubber drums and electric guitar (tools/make_rubber.md).
+
+ONDESSRX is an acid remix of the Ondes song for ZXN+, using all 16 tracks: two long oscillating saw leads, 303s, a guitar solo and the digidrums (tools/make_ondesrx.md). ONDESSR2 is the same remix with Yaa Dum Dee's sweeping pulse for the leads.
 
 ONDESS15 is the whole Ondes song for ZXN+ alone, using its AY and SID tracks (tools/make_ondes15.md). ONDESSIN has room for 16 of its 46 patterns; this one has them all.
 
@@ -44,7 +55,7 @@ On a SID track an instrument with WAVE 0 and NOISE 1-7 is a drum: 1 kick, 2 snar
 
 - WAVE 3 (saw) and 7 (square) on a SID track are a TB-303's: ready made waves at 32 cutoffs and 8 levels (tools/gen_acid.md), so they cost no more time than a plain saw. PULSE is the cutoff, PWSWEEP moves it and carries on from note to note, DECAY is the filter envelope's, and the volume is the accent. In the standard version these waves are pulse+saw, as before.
 - SLIDE 33-47 on a SID track glides from the note before without starting the envelope again (33 slow, 47 fast), for any wave.
-- The DIGI track plays 8 bit samples: the instrument is the sample (0-F), C-4 its own pitch, 16 volumes. The kit is tools/kit, made by tools/make_kit.mjs (tools/make_kit.md) into the NEX: up to 112K, about 8 seconds.
+- The DIGI track plays 8 bit samples: the instrument is the sample (0-F), C-4 its own pitch, 16 volumes. The kit is tools/kit, made by tools/make_kit.mjs (tools/make_kit.md) into the NEX: up to 112K, about 8 seconds. A song can have a kit of its own, NAME.KIT beside NAME.CYS (Song.Kit loads it into banks 16-21): up to 96K, and it can use the built in drums too.
 
 ## Keys
 
@@ -54,7 +65,7 @@ Spectrum keys. CAPS = Caps Shift, SYM = Symbol Shift. In an emulator on a PC: Sh
 - SYM+N / SYM+M: octave. SYM+Y / SYM+U: instrument. SYM+J / SYM+H: volume (speed in the order view).
 - Cursors are CAPS+5 6 7 8; CAPS+1 next track; SYM+CAPS+up/down: order position.
 - SPACE: note entry on/off. CAPS+C: note off. CAPS+0: clear the cell.
-- CAPS+P play / stop, CAPS+R loop the pattern (both draw the song following along: the editing play).
+- CAPS+P play / stop (the song stops at its end, back where it was started from), CAPS+R loop the pattern (both draw the song following along: the editing play).
 - CAPS+ENTER the plain player: it only plays, shows a PLAYING - ESC TO STOP banner and the order number, and CAPS+SPACE (Esc) or the end of the song stops it and returns to the editor at that position. (PC emulator: Shift+Enter.)
 - CAPS+A pattern view, CAPS+I instrument view, CAPS+O order view, CAPS+M mute the track, CAPS+H help.
 - CAPS+S save, CAPS+L load (NAME.CYS in the current SD folder), CAPS+N twice: a new, empty song.

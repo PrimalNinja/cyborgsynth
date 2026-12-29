@@ -176,3 +176,29 @@
 - The heading showed DIGI6 when the tracks scrolled (drawn over SID 6, one letter short). Ui.cls: the name is padded to 5. Nothing else changed.
 - Checked in JNEXT: scrolled right and back.
 - README.md: YAADUMRX uses the 9 AY and 6 SID tracks (it said all 15). DESIGN.md: the song file line.
+
+## 2026-12-29T18:57Z - claude-opus-5-6 - RUBBER.CYS, an original 16 channel song for ZXN+
+- tools/make_rubber.mjs writes build/RUBBER.CYS (acid, breakbeat, rubber drums, electric guitar). The programs are unchanged.
+- Checked: tools/jnextcheck.py over the whole song, plain and in the editor: no stutter (0.00%). tools/zxsynth_run.py: loaded, saved, the same.
+
+## 2026-12-29T19:16Z - claude-opus-5-6 - the song stops at its end
+- Asked for: the player not to loop. pl_row went back to position 0 after the last one; now it sets Playing 0 and Ended, with Pos back at PlayPos, where Play started. Ui.SongEnd calls Stop and draws. The plain player leaves by itself (it looked at Playing already). Looping a pattern is as before. Done in the CPC and the Next versions alike.
+- Checked with a 3 position song: JNEXT, both NEX files: stops after the last row, plays again, the plain player ends, the pattern loop goes on.
+
+## 2026-12-29T19:58Z - claude-opus-5-6 - RUBBER.CYS: the leads
+- The long notes sounded like strings, and the high ones like a whistle: the leads are now two raw saws in unison, struck, each oscillating at its own speed, no echo; they, the screams and the solo are an octave lower. Only the song changed. tools/jnextcheck.py over the whole song: 0.00% replayed.
+
+## 2026-12-29T20:21Z - claude-opus-5-6 - RUBBER.CYS: the lead is Yaa Dum Dee's
+- Asked for the oscillating sound of Yaa Dum Dee: it is a pulse whose width sweeps, with an echo on another SID 3 rows late. The lead has that instrument now. Only the song changed. tools/jnextcheck.py over the whole song: 0.00% replayed.
+
+## 2026-12-29T20:33Z - claude-opus-5-6 - ONDESSR2.CYS, a second acid remix
+- ONDESSRX with the Yaa Dum Dee lead (make_ondesrx.mjs --sweep); ONDESSRX.CYS and the programs are byte for byte the same. tools/jnextcheck.py over the whole song: 0.00% replayed.
+
+## 2026-12-29T21:03Z - claude-opus-5-6 - Alien Heartache for 16 tracks, and a song's own samples
+- Asked for: a maxed out version of Alien Heartache (MIDI, stems, lyrics given). tools/make_alien.mjs writes ALIENHRT.CYS and ALIENHRT.KIT.
+- ZXN+: Song.Kit loads NAME.KIT with NAME.CYS into pages 32-43 (nx_kput, dg_kit in nxsid6.asm); without one the built in kit. make_kit.mjs makes song kits. The standard version's NEX is byte for byte the same.
+- Checked with tools/jnextcheck.py over the whole song, plain and in the editor: no stutter (0.00%). The voice clips heard alone are recognised by a speech recogniser; a song without a kit has the built in drums after one with a kit.
+## 2026-12-29T21:47Z - claude-opus-5-6 - the voice out of ALIENHRT, 16 track remixes of the older songs
+- Asked for: remove the voice for now, and remix all the other bundled songs to 16 channels. The voice began and ended inside words, jumped 7 dB at 22 s and was overdriven. make_alien.mjs leaves it out unless --voice is given (its clips are cut on whole words now); ALIENHRT plays the built in kit and has no ALIENHRT.KIT.
+- tools/make_16.mjs: IRONHR16, PULSEN16, CRIMSR16, ORBITD16, NEONRA16, YAADUM16, YAADRX16, ONDESS16, from the song files. The older songs and both NEX files are byte for byte the same.
+- Checked with tools/jnextcheck.py over each whole song: 0.00% replayed. After that the AYs went up by 2 in six of them: ALIENHRT, YAADUM16 and CRIMSR16 played again for a minute, 0.00%.

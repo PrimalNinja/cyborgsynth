@@ -123,6 +123,7 @@ Public Sub Run()
         If busy Or wasBusy Then HandleKeys
         wasBusy = busy
         If Player.Playing Then Song.Ahead
+        If Player.Ended Then SongEnd
         Follow
         If view = VPat Then Fill
         If fillN = 0 Or (pass And 3) = 0 Then Meters
@@ -425,6 +426,19 @@ Private Sub Meters()
     If view = VPat Then Screen.Meters
 End Sub
 
+' the song has come to its end: stop, and back to where it was started from
+Private Sub SongEnd()
+    Player.Stop
+    If view = VPat Then
+        ordPos = Player.Pos
+        curRow = 0
+        SetPattern
+        DrawAll
+    Else
+        DrawState
+    End If
+End Sub
+
 ' while the song plays, the screen follows it
 Private Sub Follow()
     Dim r As Integer
@@ -460,7 +474,7 @@ Private Sub RealPlay()
     Player.Play ordPos, 0, -1
     Player.PlainRun                     ' <--- the assembler player owns the machine until Esc or the song's end
     ordPos = Player.Pos
-    curRow = Player.Row
+    curRow = Player.Row                 ' (at the song's end: where it was started from, row 0)
     Player.Stop
     SetPattern
     DrawAll

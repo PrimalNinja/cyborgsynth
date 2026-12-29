@@ -37,14 +37,26 @@ CAPS is Caps Shift and SYM is Symbol Shift.
 - CAPS+ENTER plays it with the editor switched off. CAPS+SPACE stops it
 - CAPS+R plays the current pattern over and over
 
-Play starts from the position chosen in the song order (CAPS+O).
+Play starts from the position chosen in the song order (CAPS+O). It stops at
+the end of the song and goes back to where it started.
 
 THE SONGS
 ---------
 
 Name       Version     Uses
 --------   ---------   ----
+ALIENHRT   ZXN+ only   All 16 channels: Alien Heartache
+RUBBER     ZXN+ only   All 16 channels: acid, breaks, guitar
 ONDESSRX   ZXN+ only   All 16 channels: the Ondes acid remix
+ONDESSR2   ZXN+ only   The same remix with Yaa Dum Dee's lead sound
+YAADUM16   ZXN+ only   All 16 channels: Yaa Dum Dee
+YAADRX16   ZXN+ only   All 16 channels: the Yaa Dum Dee remix
+ONDESS16   ZXN+ only   All 16 channels: the whole Ondes Sinusoidales
+NEONRA16   ZXN+ only   All 16 channels: a remix of NEONRAIN
+IRONHR16   ZXN+ only   All 16 channels: a remix of IRONHRZN
+PULSEN16   ZXN+ only   All 16 channels: a remix of PULSENGN
+CRIMSR16   ZXN+ only   All 16 channels: a remix of CRIMSRAD
+ORBITD16   ZXN+ only   All 16 channels: a remix of ORBITDEB
 YAADUMRX   ZXN+ only   9 AY and 6 SID: the Yaa Dum Dee remix
 ONDESS15   ZXN+ only   9 AY and 6 SID: the whole Ondes Sinusoidales
 YAADUMD6   ZXN+ only   6 SID channels
@@ -165,6 +177,11 @@ The DIGI track plays recorded drums. The instrument picks the drum:
 
 C-4 plays a drum as it was recorded. Other notes make it lower or higher.
 It plays one drum at a time.
+
+A song can bring its own sounds, such as vocals, in a file with the same name
+ending in .KIT. Keep the two files in one folder and the kit loads with the
+song. If you save the song under a new name, copy the .KIT file to that name
+too. None of the songs here needs one.
 
 TIPS
 ----

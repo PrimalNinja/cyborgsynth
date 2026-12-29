@@ -43,7 +43,7 @@ The four new ones are built for the SID: the first SID voice is a pulse (or saw)
 
 ## Keys
 
-- f1 play song / stop, f2 loop the pattern (both follow the song on screen, so they are the editing play), pad ENTER the plain player, 100% assembler: NTC BASIC is not running and neither is the firmware's interrupt - Player.PlainRun puts its own handler at &0038 (the three bytes there are put back at the end), the gate array's 300 Hz interrupt runs the player's event directly, and a HALT loop looks at Esc every tick and draws the order number when it changes, the banner says PLAYING - ESC TO STOP. Esc, or the song's end, hands the machine back to the editor, and Esc (or the end of the song) stops it and returns to the editor at that position. f. PlayCity on/off by hand
+- f1 play song / stop (the song stops at its end, back where it was started from), f2 loop the pattern (both follow the song on screen, so they are the editing play), pad ENTER the plain player, 100% assembler: NTC BASIC is not running and neither is the firmware's interrupt - Player.PlainRun puts its own handler at &0038 (the three bytes there are put back at the end), the gate array's 300 Hz interrupt runs the player's event directly, and a HALT loop looks at Esc every tick and draws the order number when it changes, the banner says PLAYING - ESC TO STOP. Esc, or the song's end, hands the machine back to the editor, and Esc (or the end of the song) stops it and returns to the editor at that position. f. PlayCity on/off by hand
 - f3 pattern, f4 instrument, f5 song order, f0 help
 - f6 mute the track, f7 save, f8 load (NAME.CYS), f9 f9 new song
 - Arrows move; Shift+Up/Down changes the order position; Tab next track

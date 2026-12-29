@@ -35,8 +35,11 @@ run('node', [path.join(here, 'make_yaa.mjs'), out]);
 run('node', [path.join(here, 'make_remix.mjs'), out]);
 run('node', [path.join(here, 'make_ondes15.mjs'), out]);
 run('node', [path.join(here, 'make_ondesrx.mjs'), out]);
+run('node', [path.join(here, 'make_ondesrx.mjs'), out, '--sweep']);
+run('node', [path.join(here, 'make_rubber.mjs'), out]);
 if (plus) run('node', [path.join(here, 'gen_acid.mjs'), path.join(out, 'EMBACID.BIN')]);
 if (plus) run('node', [path.join(here, 'make_kit.mjs'), path.join(here, 'kit'), out]);
+if (plus) run('node', [path.join(here, 'make_alien.mjs'), out]);          // (its own kit uses the built in one's table)
 run('node', [path.join(here, 'gen_embed.mjs'), path.join(gen, 'Embed.cls'), path.join(out, plus ? 'YAADUMD6.CYS' : 'NEONRAIN.CYS'), path.join(out, 'EMBSONG.BIN')].concat([plus ? '16' : '12']));
 run('node', [path.join(here, 'gen_sid_cls.mjs'), path.join(gen, 'Sid.cls')]);
 
@@ -60,4 +63,5 @@ const mem = /NTC memory: program (\S+) arrays (\S+)/.exec(a.stdout + a.stderr);
 // the songs
 run('node', [path.join(here, 'make_songs.mjs'), out]);
 run('node', [path.join(here, 'make_ondes.mjs'), out]);
+run('node', [path.join(here, 'make_16.mjs'), out]);                      // the 16 track remixes, made from the song files above
 console.log('built ' + path.join(out, NAME + '.NEX') + ' (' + fs.statSync(path.join(out, NAME + '.NEX')).size + ' bytes)' + (mem ? ', program ' + mem[1] + ', arrays ' + mem[2] : ''));

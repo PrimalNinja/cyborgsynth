@@ -7,6 +7,8 @@ Option Class Interrupt Frame
 Option Explicit
 
 Public Playing As Integer       ' the song is playing
+Public Ended As Integer         ' the song came to its end: the event sets it with Playing 0, and the screen's side calls Stop
+Public PlayPos As Integer       ' where in the order Play started
 Public LoopPat As Integer       ' keep repeating the pattern at Pos
 Public Pos As Integer           ' where in the order
 Public Row As Integer           ' the row that played last
@@ -81,6 +83,7 @@ End Sub
 ' play from order position p (looping: stay on that pattern)
 Public Sub Play(ByVal p As Integer, ByVal looping As Integer)
     Pos = p
+    PlayPos = p
     Row = Song.ROWS - 1             ' the first row comes at the next frame
     rowoff = Song.ROWS * Song.NTRK
     ticks = Song.Speed
@@ -99,6 +102,7 @@ End Sub
 Public Sub Stop()
     Dim v As Integer
     Playing = 0
+    Ended = 0
 #asm
             ld (ntc_ip), sp
             ld sp, (ntc_csp)
@@ -1194,8 +1198,13 @@ Public Sub Engine()
             or a
             sbc hl, de
             jr c, pr_ok
-            ld hl, 0
+            ld hl, 0                    ; the end of the song: it stops, back at the position it was started from (Row is 0 already)
+            ld ({Playing}), hl
+            dec hl
+            ld ({Ended}), hl
+            ld hl, ({PlayPos})
             ld ({Pos}), hl
+            jp pr_done
 pr_ok:      ld hl, ({Pos})
             ld de, {Song.Ord}
             add hl, de

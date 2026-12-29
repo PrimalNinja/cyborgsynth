@@ -898,121 +898,121 @@ ntc_rg15:
 
 p_player_init:
 
-			; Player.cls 49: Dim i As Integer, c As Integer
+			; Player.cls 51: Dim i As Integer, c As Integer
 
-			; Player.cls 50: Tables.Init
+			; Player.cls 52: Tables.Init
 			dw fn_tables_init
 
-			; Player.cls 51: Engine
+			; Player.cls 53: Engine
 			dw p_player_engine_c
 
-			; Player.cls 52: For i = 0 To Song.NTRK - 1
+			; Player.cls 54: For i = 0 To Song.NTRK - 1
 			dw kw_ztov, var_player_init_i
 for76_t:
 
-			; Player.cls 53: vs(i) = 0
+			; Player.cls 55: vs(i) = 0
 			dw kw_aset8, arr_player_vs, var_player_init_i, lit_0
 
-			; Player.cls 54: vmx(i) = 0
+			; Player.cls 56: vmx(i) = 0
 			dw kw_aset8, arr_player_vmx, var_player_init_i, lit_0
 
-			; Player.cls 55: Mute(i) = 0
+			; Player.cls 57: Mute(i) = 0
 			dw kw_aset8, arr_player_mute, var_player_init_i, lit_0
 
-			; Player.cls 56: If i < 9 Then
+			; Player.cls 58: If i < 9 Then
 			dw kw_scpltvl, var_player_init_i, 9
 			dw kw_goto_iffalse_n, if77_1
 
-			; Player.cls 57: c = (i \ 3) * 16
+			; Player.cls 59: c = (i \ 3) * 16
 			dw kw_divvl, var_player_init_i, 3, tmp0
 			dw kw_mulvl, tmp0, 16, var_player_init_c
 
-			; Player.cls 58: vtl(i) = c + (i Mod 3) * 2
+			; Player.cls 60: vtl(i) = c + (i Mod 3) * 2
 			dw kw_modvl, var_player_init_i, 3, tmp2
 			dw kw_2x, tmp2, tmp2
 			dw kw_add, var_player_init_c, tmp2, tmp1
 			dw kw_aset8, arr_player_vtl, var_player_init_i, tmp1
 
-			; Player.cls 59: vam(i) = c + 8 + (i Mod 3)
+			; Player.cls 61: vam(i) = c + 8 + (i Mod 3)
 			dw kw_addl, var_player_init_c, 8, tmp1
 			dw kw_modvl, var_player_init_i, 3, tmp2
 			dw kw_add, tmp1, tmp2, tmp1
 			dw kw_aset8, arr_player_vam, var_player_init_i, tmp1
 
-			; Player.cls 60: vnz(i) = c + 6
+			; Player.cls 62: vnz(i) = c + 6
 			dw kw_addl, var_player_init_c, 6, tmp1
 			dw kw_aset8, arr_player_vnz, var_player_init_i, tmp1
 
-			; Player.cls 61: vbit(i) = 1
+			; Player.cls 63: vbit(i) = 1
 			dw kw_aset8, arr_player_vbit, var_player_init_i, lit_1
 
-			; Player.cls 62: If i Mod 3 = 1 Then vbit(i) = 2
+			; Player.cls 64: If i Mod 3 = 1 Then vbit(i) = 2
 			dw kw_modvl, var_player_init_i, 3, tmp0
 			dw kw_cpeqvl, tmp0, 1
 			dw kw_goto_iffalse_n, if78_1
 			dw kw_aset8, arr_player_vbit, var_player_init_i, lit_2
 if78_1:
 
-			; Player.cls 63: If i Mod 3 = 2 Then vbit(i) = 4
+			; Player.cls 65: If i Mod 3 = 2 Then vbit(i) = 4
 			dw kw_modvl, var_player_init_i, 3, tmp0
 			dw kw_cpeqvl, tmp0, 2
 			dw kw_goto_iffalse_n, if77_e
 			dw kw_aset8, arr_player_vbit, var_player_init_i, lit_4
 if79_1:
 
-			; Player.cls 64: ElseIf i < 12 Then
+			; Player.cls 66: ElseIf i < 12 Then
 			dw if77_e_go
 if77_1:
 			dw kw_scpltvl, var_player_init_i, 12
 			dw kw_goto_iffalse_n, if77_2
 
-			; Player.cls 65: vtl(i) = (i - 9) * 7
+			; Player.cls 67: vtl(i) = (i - 9) * 7
 			dw kw_addl, var_player_init_i, -9, tmp1
 			dw kw_mulvl, tmp1, 7, tmp1
 			dw kw_aset8, arr_player_vtl, var_player_init_i, tmp1
 
-			; Player.cls 66: Else
+			; Player.cls 68: Else
 			dw if77_e_go
 if77_2:
 
-			; Player.cls 67: vtl(i) = 32 + (i - 12) * 7      ' the second SID
+			; Player.cls 69: vtl(i) = 32 + (i - 12) * 7      ' the second SID
 			dw kw_addl, var_player_init_i, -12, tmp2
 			dw kw_mulvl, tmp2, 7, tmp2
 			dw kw_addl, tmp2, 32, tmp1
 			dw kw_aset8, arr_player_vtl, var_player_init_i, tmp1
 
-			; Player.cls 68: End If
+			; Player.cls 70: End If
 if77_e:
 
-			; Player.cls 69: Next
+			; Player.cls 71: Next
 			dw kw_next1l_n, var_player_init_i, 11, for76_t
 for76_e:
 
-			; Player.cls 70: Playing = 0
+			; Player.cls 72: Playing = 0
 			dw kw_ztov, var_player_playing
 
-			; Player.cls 71: LoopPat = 0
+			; Player.cls 73: LoopPat = 0
 			dw kw_ztov, var_player_looppat
 
-			; Player.cls 72: Pos = 0
+			; Player.cls 74: Pos = 0
 			dw kw_ztov, var_player_pos
 
-			; Player.cls 73: Row = 0
+			; Player.cls 75: Row = 0
 			dw kw_ztov, var_player_row
 
-			; Player.cls 74: ticks = 0
+			; Player.cls 76: ticks = 0
 			dw kw_ztov, var_player_ticks
 
-			; Player.cls 75: rowoff = 0
+			; Player.cls 77: rowoff = 0
 			dw kw_ztov, var_player_rowoff
 
-			; Player.cls 76: started = -1
+			; Player.cls 78: started = -1
 			dw kw_ltov, -1, var_player_started
 
-			; Player.cls 77: Sid.Start
+			; Player.cls 79: Sid.Start
 			dw p_sid_start_c
 
-			; Player.cls 78: IrqOn
+			; Player.cls 80: IrqOn
 			dw p_player_irqon_c
 			dw p_player_init_r
 
@@ -1028,32 +1028,35 @@ ntc_rg16:
 
 p_player_play:
 
-			; Player.cls 83: Pos = p
+			; Player.cls 85: Pos = p
 			dw kw_vtov, var_player_play_p, var_player_pos
 
-			; Player.cls 84: Row = Song.ROWS - 1             ' the first row comes at the next frame
+			; Player.cls 86: PlayPos = p
+			dw kw_vtov, var_player_play_p, var_player_playpos
+
+			; Player.cls 87: Row = Song.ROWS - 1             ' the first row comes at the next frame
 			dw kw_ltov, 31, var_player_row
 
-			; Player.cls 85: rowoff = Song.ROWS * Song.NTRK
+			; Player.cls 88: rowoff = Song.ROWS * Song.NTRK
 			dw kw_ltov, 384, var_player_rowoff
 
-			; Player.cls 86: ticks = Song.Speed
+			; Player.cls 89: ticks = Song.Speed
 			dw kw_vtov, var_song_speed, var_player_ticks
 
-			; Player.cls 87: LoopPat = looping
+			; Player.cls 90: LoopPat = looping
 			dw kw_vtov, var_player_play_looping, var_player_looppat
 
-			; Player.cls 88: first = 1
+			; Player.cls 91: first = 1
 			dw kw_ltov, 1, var_player_first
 
-			; Player.cls 89: Song.Ahead                      ' its pattern and the next one into the main memory
+			; Player.cls 92: Song.Ahead                      ' its pattern and the next one into the main memory
 			dw fn_song_ahead
 
-			; Player.cls 90: Playing = -1
+			; Player.cls 93: Playing = -1
 			dw kw_ltov, -1, var_player_playing
 
-			; Player.cls 91: #asm
-			dw asm_5_91_n
+			; Player.cls 94: #asm
+			dw asm_5_94_n
 			dw p_player_play_r
 
 ntc_rg16_e:
@@ -1068,22 +1071,25 @@ ntc_rg17:
 
 p_player_stop:
 
-			; Player.cls 100: Dim v As Integer
+			; Player.cls 103: Dim v As Integer
 
-			; Player.cls 101: Playing = 0
+			; Player.cls 104: Playing = 0
 			dw kw_ztov, var_player_playing
 
-			; Player.cls 102: #asm
-			dw asm_5_102_n
+			; Player.cls 105: Ended = 0
+			dw kw_ztov, var_player_ended
 
-			; Player.cls 108: For v = 0 To Song.NTRK - 1
+			; Player.cls 106: #asm
+			dw asm_5_106_n
+
+			; Player.cls 112: For v = 0 To Song.NTRK - 1
 			dw kw_ztov, var_player_stop_v
 for80_t:
 
-			; Player.cls 109: NoteOff v
+			; Player.cls 113: NoteOff v
 			dw p_player_noteoff_c, var_player_stop_v
 
-			; Player.cls 110: Next
+			; Player.cls 114: Next
 			dw kw_next1l_n, var_player_stop_v, 11, for80_t
 for80_e:
 			dw p_player_stop_r
@@ -1100,10 +1106,10 @@ ntc_rg18:
 
 p_player_noteon:
 
-			; Player.cls 114: NoteOnA v, note, iv             ' (the event cannot run inside the machine code: NTC lets interrupts in between keywords)
+			; Player.cls 118: NoteOnA v, note, iv             ' (the event cannot run inside the machine code: NTC lets interrupts in between keywords)
 			dw p_player_noteona_c, var_player_noteon_v, var_player_noteon_note, var_player_noteon_iv
 
-			; Player.cls 115: If v >= 9 Then FilterSet
+			; Player.cls 119: If v >= 9 Then FilterSet
 			dw kw_scpgevl, var_player_noteon_v, 9
 			dw kw_goto_iffalse_n, if81_1
 			dw fn_player_filterset
@@ -1122,7 +1128,7 @@ ntc_rg19:
 
 p_player_noteoff:
 
-			; Player.cls 119: If vs(v) <> 0 Then vs(v) = 4
+			; Player.cls 123: If vs(v) <> 0 Then vs(v) = 4
 			dw kw_aget8, arr_player_vs, var_player_noteoff_v, tmp0
 			dw kw_cpnevl, tmp0, 0
 			dw kw_goto_iffalse_n, if82_1
@@ -1142,10 +1148,10 @@ ntc_rg20:
 
 p_player_tick:
 
-			; Player.cls 134: tcount = tcount + 1
+			; Player.cls 138: tcount = tcount + 1
 			dw kw_inc, var_player_tcount
 
-			; Player.cls 135: If tcount = 1 And tcount = 2 Then Update      ' (never: it keeps the voices' machine code, in Update's block, in the program)
+			; Player.cls 139: If tcount = 1 And tcount = 2 Then Update      ' (never: it keeps the voices' machine code, in Update's block, in the program)
 			dw kw_cpeqvl, var_player_tcount, 1
 			dw kw_ftov, tmp5
 			dw kw_cpeqvl, var_player_tcount, 2
@@ -1168,8 +1174,8 @@ ntc_rg21:
 
 p_player_noteona:
 
-			; Player.cls 142: #asm
-			dw asm_5_142_n
+			; Player.cls 146: #asm
+			dw asm_5_146_n
 			dw p_player_noteona_r
 
 ntc_rg21_e:
@@ -1184,8 +1190,8 @@ ntc_rg22:
 
 p_player_engine:
 
-			; Player.cls 1163: #asm
-			dw asm_5_1163_n
+			; Player.cls 1167: #asm
+			dw asm_5_1167_n
 			dw p_player_engine_r
 
 ntc_rg22_e:
@@ -1200,20 +1206,20 @@ ntc_rg23:
 
 p_player_irqon:
 
-			; Player.cls 1421: If irq = 0 Then
+			; Player.cls 1430: If irq = 0 Then
 			dw kw_cpeqvl, var_player_irq, 0
 			dw kw_goto_iffalse_n, if84_1
 
-			; Player.cls 1422: irq = -1
+			; Player.cls 1431: irq = -1
 			dw kw_ltov, -1, var_player_irq
 
-			; Player.cls 1423: pph = 5
+			; Player.cls 1432: pph = 5
 			dw kw_ltov, 5, var_player_pph
 
-			; Player.cls 1424: #asm
-			dw asm_5_1424_n
+			; Player.cls 1433: #asm
+			dw asm_5_1433_n
 
-			; Player.cls 1459: End If
+			; Player.cls 1468: End If
 if84_1:
 			dw p_player_irqon_r
 
@@ -1229,11 +1235,11 @@ ntc_rg24:
 
 p_player_filebegin:
 
-			; Player.cls 1466: IrqOff
+			; Player.cls 1475: IrqOff
 			dw p_player_irqoff_c
 
-			; Player.cls 1467: #asm
-			dw asm_5_1467_n
+			; Player.cls 1476: #asm
+			dw asm_5_1476_n
 			dw p_player_filebegin_r
 
 ntc_rg24_e:
@@ -1248,10 +1254,10 @@ ntc_rg25:
 
 p_player_fileend:
 
-			; Player.cls 1487: #asm
-			dw asm_5_1487_n
+			; Player.cls 1496: #asm
+			dw asm_5_1496_n
 
-			; Player.cls 1497: IrqOn
+			; Player.cls 1506: IrqOn
 			dw p_player_irqon_c
 			dw p_player_fileend_r
 
@@ -1267,17 +1273,17 @@ ntc_rg26:
 
 p_player_irqoff:
 
-			; Player.cls 1502: If irq <> 0 Then
+			; Player.cls 1511: If irq <> 0 Then
 			dw kw_cpnevl, var_player_irq, 0
 			dw kw_goto_iffalse_n, if85_1
 
-			; Player.cls 1503: #asm
-			dw asm_5_1503_n
+			; Player.cls 1512: #asm
+			dw asm_5_1512_n
 
-			; Player.cls 1508: irq = 0
+			; Player.cls 1517: irq = 0
 			dw kw_ztov, var_player_irq
 
-			; Player.cls 1509: End If
+			; Player.cls 1518: End If
 if85_1:
 			dw p_player_irqoff_r
 
@@ -1501,12 +1507,12 @@ ntc_rg32:
 
 p_song_applyhdr:
 
-			; Song.cls 60: Dim i As Integer
+			; Song.cls 63: Dim i As Integer
 
-			; Song.cls 61: ApplyHdr = 0
+			; Song.cls 64: ApplyHdr = 0
 			dw kw_ztov, var_song_applyhdr_applyhdr
 
-			; Song.cls 62: If Hdr(0) = 67 And Hdr(1) = 89 And Hdr(2) = 83 And Hdr(3) = 89 And Hdr(4) >= 1 And Hdr(4) <= FVER Then
+			; Song.cls 65: If Hdr(0) = 67 And Hdr(1) = 89 And Hdr(2) = 83 And Hdr(3) = 89 And Hdr(4) >= 1 And Hdr(4) <= FVER Then
 			dw kw_lptrtov8, arr_song_hdr, tmp1
 			dw kw_cpeqvl, tmp1, 67
 			dw kw_ftov, tmp1
@@ -1532,35 +1538,35 @@ p_song_applyhdr:
 			dw kw_andvv, tmp1, tmp2, tmp1
 			dw kw_goto_ifzero_n, tmp1, if93_1
 
-			; Song.cls 63: OrdLen = Hdr(5)
+			; Song.cls 66: OrdLen = Hdr(5)
 			dw kw_lptrtov8, arr_song_hdr+5, var_song_ordlen
 
-			; Song.cls 64: Speed = Hdr(6)
+			; Song.cls 67: Speed = Hdr(6)
 			dw kw_lptrtov8, arr_song_hdr+6, var_song_speed
 
-			; Song.cls 65: Title = ""
+			; Song.cls 68: Title = ""
 			dw kw_strcpy, var_song_title, str18
 
-			; Song.cls 66: For i = 1 To Hdr(7)
+			; Song.cls 69: For i = 1 To Hdr(7)
 			dw kw_ltov, 1, var_song_applyhdr_i
 			dw kw_lptrtov8, arr_song_hdr+7, for94_l
 			dw kw_forupv_n, var_song_applyhdr_i, for94_l, for94_e
 for94_t:
 
-			; Song.cls 67: Title = Title + Chr$(Hdr(7 + i))
+			; Song.cls 70: Title = Title + Chr$(Hdr(7 + i))
 			dw kw_addl, var_song_applyhdr_i, 7, tmp2
 			dw kw_aget8, arr_song_hdr, tmp2, tmp2
 			dw kw_strchr, stmp2, tmp2
 			dw kw_strcat, var_song_title, stmp2
 
-			; Song.cls 68: Next
+			; Song.cls 71: Next
 			dw kw_next1v_n, var_song_applyhdr_i, for94_l, for94_t
 for94_e:
 
-			; Song.cls 69: ApplyHdr = -1
+			; Song.cls 72: ApplyHdr = -1
 			dw kw_ltov, -1, var_song_applyhdr_applyhdr
 
-			; Song.cls 70: End If
+			; Song.cls 73: End If
 if93_1:
 			dw p_song_applyhdr_r
 
@@ -1576,51 +1582,51 @@ ntc_rg33:
 
 p_song_useembedded:
 
-			; Song.cls 75: Dim i As Integer
+			; Song.cls 78: Dim i As Integer
 
-			; Song.cls 76: Setup
+			; Song.cls 79: Setup
 			dw p_song_setup_c
 
-			; Song.cls 77: For i = 0 To 63                     ' (its patterns are in the NEX file as the extra memory keeps them)
+			; Song.cls 80: For i = 0 To 63                     ' (its patterns are in the NEX file as the extra memory keeps them)
 			dw kw_ztov, var_song_useembedded_i
 for95_t:
 
-			; Song.cls 78: If i < Embed.NPATS Then
+			; Song.cls 81: If i < Embed.NPATS Then
 			dw kw_scpltvl, var_song_useembedded_i, 16
 			dw kw_goto_iffalse_n, if96_1
 
-			; Song.cls 79: Slo(i) = 255
+			; Song.cls 82: Slo(i) = 255
 			dw kw_aset8, arr_song_slo, var_song_useembedded_i, lit_255
 
-			; Song.cls 80: Else
+			; Song.cls 83: Else
 			dw if96_e_go
 if96_1:
 
-			; Song.cls 81: Slo(i) = 254
+			; Song.cls 84: Slo(i) = 254
 			dw kw_aset8, arr_song_slo, var_song_useembedded_i, lit_254
 
-			; Song.cls 82: End If
+			; Song.cls 85: End If
 if96_e:
 
-			; Song.cls 83: Next
+			; Song.cls 86: Next
 			dw kw_next1l_n, var_song_useembedded_i, 63, for95_t
 for95_e:
 
-			; Song.cls 84: For i = 0 To NSLOT - 1              ' the slots hold nothing: as if patterns not used were in them
+			; Song.cls 87: For i = 0 To NSLOT - 1              ' the slots hold nothing: as if patterns not used were in them
 			dw kw_ztov, var_song_useembedded_i
 for97_t:
 
-			; Song.cls 85: spa(i) = 63
+			; Song.cls 88: spa(i) = 63
 			dw kw_aset8, arr_song_spa, var_song_useembedded_i, lit_63
 
-			; Song.cls 86: sdi(i) = 0
+			; Song.cls 89: sdi(i) = 0
 			dw kw_aset8, arr_song_sdi, var_song_useembedded_i, lit_0
 
-			; Song.cls 87: Next
+			; Song.cls 90: Next
 			dw kw_next1l_n, var_song_useembedded_i, 7, for97_t
 for97_e:
 
-			; Song.cls 88: UseEmbedded = ApplyHdr()
+			; Song.cls 91: UseEmbedded = ApplyHdr()
 			dw p_song_applyhdr_c
 			dw kw_vtov, var_song_applyhdr_applyhdr, var_song_useembedded_useembedded
 			dw p_song_useembedded_r
@@ -1637,44 +1643,44 @@ ntc_rg34:
 
 p_song_setup:
 
-			; Song.cls 93: Dim i As Integer
+			; Song.cls 96: Dim i As Integer
 
-			; Song.cls 94: For i = 0 To 63
+			; Song.cls 97: For i = 0 To 63
 			dw kw_ztov, var_song_setup_i
 for98_t:
 
-			; Song.cls 95: Slo(i) = 254
+			; Song.cls 98: Slo(i) = 254
 			dw kw_aset8, arr_song_slo, var_song_setup_i, lit_254
 
-			; Song.cls 96: Next
+			; Song.cls 99: Next
 			dw kw_next1l_n, var_song_setup_i, 63, for98_t
 for98_e:
 
-			; Song.cls 97: For i = 0 To NSLOT - 1
+			; Song.cls 100: For i = 0 To NSLOT - 1
 			dw kw_ztov, var_song_setup_i
 for99_t:
 
-			; Song.cls 98: Slo(i) = i
+			; Song.cls 101: Slo(i) = i
 			dw kw_aset8, arr_song_slo, var_song_setup_i, var_song_setup_i
 
-			; Song.cls 99: spa(i) = i
+			; Song.cls 102: spa(i) = i
 			dw kw_aset8, arr_song_spa, var_song_setup_i, var_song_setup_i
 
-			; Song.cls 100: sst(i) = 254
+			; Song.cls 103: sst(i) = 254
 			dw kw_aset8, arr_song_sst, var_song_setup_i, lit_254
 
-			; Song.cls 101: sdi(i) = 1
+			; Song.cls 104: sdi(i) = 1
 			dw kw_aset8, arr_song_sdi, var_song_setup_i, lit_1
 
-			; Song.cls 102: Sbase(i) = i * PCELL
+			; Song.cls 105: Sbase(i) = i * PCELL
 			dw kw_mulvl, var_song_setup_i, 384, tmp1
 			dw kw_aset, arr_song_sbase, var_song_setup_i, tmp1
 
-			; Song.cls 103: Next
+			; Song.cls 106: Next
 			dw kw_next1l_n, var_song_setup_i, 7, for99_t
 for99_e:
 
-			; Song.cls 104: skeep = 0
+			; Song.cls 107: skeep = 0
 			dw kw_ztov, var_song_skeep
 			dw p_song_setup_r
 
@@ -1690,13 +1696,13 @@ ntc_rg35:
 
 p_song_slot:
 
-			; Song.cls 109: skeep = p
+			; Song.cls 112: skeep = p
 			dw kw_vtov, var_song_slot_p, var_song_skeep
 
-			; Song.cls 110: Need p
+			; Song.cls 113: Need p
 			dw p_song_need_c, var_song_slot_p
 
-			; Song.cls 111: Slot = Sbase(Slo(p))
+			; Song.cls 114: Slot = Sbase(Slo(p))
 			dw kw_aget8, arr_song_slo, var_song_slot_p, tmp0
 			dw kw_aget, arr_song_sbase, tmp0, var_song_slot_slot
 			dw p_song_slot_r
@@ -1713,7 +1719,7 @@ ntc_rg36:
 
 p_song_edited:
 
-			; Song.cls 116: sdi(Slo(p)) = 1
+			; Song.cls 119: sdi(Slo(p)) = 1
 			dw kw_aget8, arr_song_slo, var_song_edited_p, tmp0
 			dw kw_aset8, arr_song_sdi, tmp0, lit_1
 			dw p_song_edited_r
@@ -1730,8 +1736,8 @@ ntc_rg37:
 
 p_song_need:
 
-			; Song.cls 134: #asm
-			dw asm_8_134_n
+			; Song.cls 137: #asm
+			dw asm_8_137_n
 			dw p_song_need_r
 
 ntc_rg37_e:
@@ -1746,46 +1752,46 @@ ntc_rg38:
 
 p_song_clear:
 
-			; Song.cls 402: Dim i As Integer
+			; Song.cls 405: Dim i As Integer
 
-			; Song.cls 403: Setup
+			; Song.cls 406: Setup
 			dw p_song_setup_c
 
-			; Song.cls 404: For i = 0 To NSLOT * PCELL - 1
+			; Song.cls 407: For i = 0 To NSLOT * PCELL - 1
 			dw kw_ztov, var_song_clear_i
 for100_t:
 
-			; Song.cls 405: Cn(i) = 0
+			; Song.cls 408: Cn(i) = 0
 			dw kw_aset8, arr_song_cn, var_song_clear_i, lit_0
 
-			; Song.cls 406: Cx(i) = 15
+			; Song.cls 409: Cx(i) = 15
 			dw kw_aset8, arr_song_cx, var_song_clear_i, lit_15
 
-			; Song.cls 407: Next
+			; Song.cls 410: Next
 			dw kw_next1l_n, var_song_clear_i, 3071, for100_t
 for100_e:
 
-			; Song.cls 408: For i = 0 To 63
+			; Song.cls 411: For i = 0 To 63
 			dw kw_ztov, var_song_clear_i
 for101_t:
 
-			; Song.cls 409: Ord(i) = 0
+			; Song.cls 412: Ord(i) = 0
 			dw kw_aset8, arr_song_ord, var_song_clear_i, lit_0
 
-			; Song.cls 410: Next
+			; Song.cls 413: Next
 			dw kw_next1l_n, var_song_clear_i, 63, for101_t
 for101_e:
 
-			; Song.cls 411: OrdLen = 1
+			; Song.cls 414: OrdLen = 1
 			dw kw_ltov, 1, var_song_ordlen
 
-			; Song.cls 412: Speed = 6
+			; Song.cls 415: Speed = 6
 			dw kw_ltov, 6, var_song_speed
 
-			; Song.cls 413: Title = "UNTITLED"
+			; Song.cls 416: Title = "UNTITLED"
 			dw kw_strcpy, var_song_title, str20
 
-			; Song.cls 414: Defaults
+			; Song.cls 417: Defaults
 			dw p_song_defaults_c
 			dw p_song_clear_r
 
@@ -1801,47 +1807,47 @@ ntc_rg39:
 
 p_song_defaults:
 
-			; Song.cls 419: Dim i As Integer
+			; Song.cls 422: Dim i As Integer
 
-			; Song.cls 420: For i = 0 To NINS - 1
+			; Song.cls 423: For i = 0 To NINS - 1
 			dw kw_ztov, var_song_defaults_i
 for102_t:
 
-			; Song.cls 421: Define i, 1, 0, 0, 12, 4, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0
+			; Song.cls 424: Define i, 1, 0, 0, 12, 4, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0
 			dw p_song_define_c, var_song_defaults_i, lit_1, lit_0, lit_0, lit_12, lit_4, lit_8, lit_8, lit_0, lit_0, lit_0, lit_0, lit_0, lit_8, lit_0, lit_0, lit_0
 
-			; Song.cls 422: Next
+			; Song.cls 425: Next
 			dw kw_next1l_n, var_song_defaults_i, 15, for102_t
 for102_e:
 
-			; Song.cls 424: Define 0, 1, 0, 8, 12, 4, 8, 8, 2, 8, 0, 0, 0, 8, 0, 0, 0       ' lead: square, a little vibrato
+			; Song.cls 427: Define 0, 1, 0, 8, 12, 4, 8, 8, 2, 8, 0, 0, 0, 8, 0, 0, 0       ' lead: square, a little vibrato
 			dw p_song_define_c, lit_0, lit_1, lit_0, lit_8, lit_12, lit_4, lit_8, lit_8, lit_2, lit_8, lit_0, lit_0, lit_0, lit_8, lit_0, lit_0, lit_0
 
-			; Song.cls 425: Define 1, 2, 0, 6, 10, 3, 8, 8, 0, 0, 0, 0, 0, 8, 2, 1, 0       ' bass: saw, low pass
+			; Song.cls 428: Define 1, 2, 0, 6, 10, 3, 8, 8, 0, 0, 0, 0, 0, 8, 2, 1, 0       ' bass: saw, low pass
 			dw p_song_define_c, lit_1, lit_2, lit_0, lit_6, lit_10, lit_3, lit_8, lit_8, lit_0, lit_0, lit_0, lit_0, lit_0, lit_8, lit_2, lit_1, lit_0
 
-			; Song.cls 426: Define 2, 1, 0, 6, 0, 5, 4, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0       ' pluck: narrow pulse, sweeping
+			; Song.cls 429: Define 2, 1, 0, 6, 0, 5, 4, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0       ' pluck: narrow pulse, sweeping
 			dw p_song_define_c, lit_2, lit_1, lit_0, lit_6, lit_0, lit_5, lit_4, lit_12, lit_0, lit_0, lit_0, lit_0, lit_0, lit_8, lit_0, lit_0, lit_0
 
-			; Song.cls 427: Define 3, 8, 0, 4, 0, 4, 8, 8, 0, 0, 0, 0, 6, 8, 0, 0, 0        ' hat: noise
+			; Song.cls 430: Define 3, 8, 0, 4, 0, 4, 8, 8, 0, 0, 0, 0, 6, 8, 0, 0, 0        ' hat: noise
 			dw p_song_define_c, lit_3, lit_8, lit_0, lit_4, lit_0, lit_4, lit_8, lit_8, lit_0, lit_0, lit_0, lit_0, lit_6, lit_8, lit_0, lit_0, lit_0
 
-			; Song.cls 428: Define 4, 8, 0, 6, 0, 5, 8, 8, 0, 0, 0, 0, 20, 8, 0, 0, 12      ' kick: noise falling
+			; Song.cls 431: Define 4, 8, 0, 6, 0, 5, 8, 8, 0, 0, 0, 0, 20, 8, 0, 0, 12      ' kick: noise falling
 			dw p_song_define_c, lit_4, lit_8, lit_0, lit_6, lit_0, lit_5, lit_8, lit_8, lit_0, lit_0, lit_0, lit_0, lit_20, lit_8, lit_0, lit_0, lit_12
 
-			; Song.cls 429: Define 5, 4, 0, 7, 10, 4, 8, 8, 3, 7, 0, 0, 0, 8, 0, 0, 0       ' tri: soft
+			; Song.cls 432: Define 5, 4, 0, 7, 10, 4, 8, 8, 3, 7, 0, 0, 0, 8, 0, 0, 0       ' tri: soft
 			dw p_song_define_c, lit_5, lit_4, lit_0, lit_7, lit_10, lit_4, lit_8, lit_8, lit_3, lit_7, lit_0, lit_0, lit_0, lit_8, lit_0, lit_0, lit_0
 
-			; Song.cls 430: Define 6, 1, 0, 3, 12, 3, 8, 8, 0, 0, 3, 7, 0, 8, 0, 0, 0       ' arp: minor chord
+			; Song.cls 433: Define 6, 1, 0, 3, 12, 3, 8, 8, 0, 0, 3, 7, 0, 8, 0, 0, 0       ' arp: minor chord
 			dw p_song_define_c, lit_6, lit_1, lit_0, lit_3, lit_12, lit_3, lit_8, lit_8, lit_0, lit_0, lit_3, lit_7, lit_0, lit_8, lit_0, lit_0, lit_0
 
-			; Song.cls 431: Define 7, 1, 0, 3, 12, 3, 8, 8, 0, 0, 4, 7, 0, 8, 0, 0, 0       ' arp: major chord
+			; Song.cls 434: Define 7, 1, 0, 3, 12, 3, 8, 8, 0, 0, 4, 7, 0, 8, 0, 0, 0       ' arp: major chord
 			dw p_song_define_c, lit_7, lit_1, lit_0, lit_3, lit_12, lit_3, lit_8, lit_8, lit_0, lit_0, lit_4, lit_7, lit_0, lit_8, lit_0, lit_0, lit_0
 
-			; Song.cls 432: Define 8, 2, 4, 6, 11, 5, 8, 8, 4, 6, 0, 0, 0, 8, 6, 1, 0       ' pad: slow saw
+			; Song.cls 435: Define 8, 2, 4, 6, 11, 5, 8, 8, 4, 6, 0, 0, 0, 8, 6, 1, 0       ' pad: slow saw
 			dw p_song_define_c, lit_8, lit_2, lit_4, lit_6, lit_11, lit_5, lit_8, lit_8, lit_4, lit_6, lit_0, lit_0, lit_0, lit_8, lit_6, lit_1, lit_0
 
-			; Song.cls 433: Define 9, 8, 0, 7, 0, 6, 8, 8, 0, 0, 0, 0, 3, 8, 0, 0, 0        ' snare: noise
+			; Song.cls 436: Define 9, 8, 0, 7, 0, 6, 8, 8, 0, 0, 0, 0, 3, 8, 0, 0, 0        ' snare: noise
 			dw p_song_define_c, lit_9, lit_8, lit_0, lit_7, lit_0, lit_6, lit_8, lit_8, lit_0, lit_0, lit_0, lit_0, lit_3, lit_8, lit_0, lit_0, lit_0
 			dw p_song_defaults_r
 
@@ -1857,71 +1863,71 @@ ntc_rg40:
 
 p_song_define:
 
-			; Song.cls 437: Dim b As Integer
+			; Song.cls 440: Dim b As Integer
 
-			; Song.cls 438: b = n * NFIELD
+			; Song.cls 441: b = n * NFIELD
 			dw kw_mulvl, var_song_define_n, 16, var_song_define_b
 
-			; Song.cls 439: Ins(b + FWAVE) = wave
+			; Song.cls 442: Ins(b + FWAVE) = wave
 			dw kw_aset8, arr_song_ins, var_song_define_b, var_song_define_wave
 
-			; Song.cls 440: Ins(b + FATT) = att
+			; Song.cls 443: Ins(b + FATT) = att
 			dw kw_addl, var_song_define_b, 1, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_att
 
-			; Song.cls 441: Ins(b + FDEC) = dec
+			; Song.cls 444: Ins(b + FDEC) = dec
 			dw kw_addl, var_song_define_b, 2, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_dec
 
-			; Song.cls 442: Ins(b + FSUS) = sus
+			; Song.cls 445: Ins(b + FSUS) = sus
 			dw kw_addl, var_song_define_b, 3, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_sus
 
-			; Song.cls 443: Ins(b + FREL) = rel
+			; Song.cls 446: Ins(b + FREL) = rel
 			dw kw_addl, var_song_define_b, 4, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_rel
 
-			; Song.cls 444: Ins(b + FPW) = pw
+			; Song.cls 447: Ins(b + FPW) = pw
 			dw kw_addl, var_song_define_b, 5, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_pw
 
-			; Song.cls 445: Ins(b + FPWS) = pws
+			; Song.cls 448: Ins(b + FPWS) = pws
 			dw kw_addl, var_song_define_b, 6, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_pws
 
-			; Song.cls 446: Ins(b + FVDEP) = vd
+			; Song.cls 449: Ins(b + FVDEP) = vd
 			dw kw_addl, var_song_define_b, 7, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_vd
 
-			; Song.cls 447: Ins(b + FVRAT) = vr
+			; Song.cls 450: Ins(b + FVRAT) = vr
 			dw kw_addl, var_song_define_b, 8, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_vr
 
-			; Song.cls 448: Ins(b + FARP1) = a1
+			; Song.cls 451: Ins(b + FARP1) = a1
 			dw kw_addl, var_song_define_b, 9, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_a1
 
-			; Song.cls 449: Ins(b + FARP2) = a2
+			; Song.cls 452: Ins(b + FARP2) = a2
 			dw kw_addl, var_song_define_b, 10, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_a2
 
-			; Song.cls 450: Ins(b + FNOIS) = nz
+			; Song.cls 453: Ins(b + FNOIS) = nz
 			dw kw_addl, var_song_define_b, 11, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_nz
 
-			; Song.cls 451: Ins(b + FFCUT) = fc
+			; Song.cls 454: Ins(b + FFCUT) = fc
 			dw kw_addl, var_song_define_b, 12, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_fc
 
-			; Song.cls 452: Ins(b + FFRES) = fr
+			; Song.cls 455: Ins(b + FFRES) = fr
 			dw kw_addl, var_song_define_b, 13, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_fr
 
-			; Song.cls 453: Ins(b + FFMOD) = fm
+			; Song.cls 456: Ins(b + FFMOD) = fm
 			dw kw_addl, var_song_define_b, 14, tmp0
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_fm
 
-			; Song.cls 454: Ins(b + FSLID) = sl
+			; Song.cls 457: Ins(b + FSLID) = sl
 			dw kw_addl, var_song_define_b, 15, tmp0
 			dw kw_irq		; let interrupts in
 			dw kw_aset8, arr_song_ins, tmp0, var_song_define_sl
@@ -1939,87 +1945,87 @@ ntc_rg41:
 
 p_song_demo:
 
-			; Song.cls 460: Dim r As Integer, c As Integer, root(3) As Integer, ch(3) As Integer, bs(3) As Integer, p As Integer, k As Integer
+			; Song.cls 463: Dim r As Integer, c As Integer, root(3) As Integer, ch(3) As Integer, bs(3) As Integer, p As Integer, k As Integer
 
-			; Song.cls 461: Title = "DEMO TUNE"
+			; Song.cls 464: Title = "DEMO TUNE"
 			dw kw_strcpy, var_song_title, str21
 
-			; Song.cls 462: root(0) = 46 : root(1) = 42 : root(2) = 49 : root(3) = 44      ' the chords' roots (A3 F3 C4 G3)
+			; Song.cls 465: root(0) = 46 : root(1) = 42 : root(2) = 49 : root(3) = 44      ' the chords' roots (A3 F3 C4 G3)
 			dw kw_ltov, 46, arr_song_demo_root
 			dw kw_ltov, 42, arr_song_demo_root+2
 			dw kw_ltov, 49, arr_song_demo_root+4
 			dw kw_ltov, 44, arr_song_demo_root+6
 
-			; Song.cls 463: bs(0) = 34 : bs(1) = 30 : bs(2) = 37 : bs(3) = 32              ' the bass (A2 F2 C3 G2)
+			; Song.cls 466: bs(0) = 34 : bs(1) = 30 : bs(2) = 37 : bs(3) = 32              ' the bass (A2 F2 C3 G2)
 			dw kw_ltov, 34, arr_song_demo_bs
 			dw kw_ltov, 30, arr_song_demo_bs+2
 			dw kw_ltov, 37, arr_song_demo_bs+4
 			dw kw_ltov, 32, arr_song_demo_bs+6
 
-			; Song.cls 464: For p = 0 To 1
+			; Song.cls 467: For p = 0 To 1
 			dw kw_ztov, var_song_demo_p
 for103_t:
 
-			; Song.cls 465: For c = 0 To 3
+			; Song.cls 468: For c = 0 To 3
 			dw kw_ztov, var_song_demo_c
 for104_t:
 
-			; Song.cls 466: r = c * 8
+			; Song.cls 469: r = c * 8
 			dw kw_mulvl, var_song_demo_c, 8, var_song_demo_r
 
-			; Song.cls 467: Put p, r, 9, bs(c), 1, 15
+			; Song.cls 470: Put p, r, 9, bs(c), 1, 15
 			dw kw_aget, arr_song_demo_bs, var_song_demo_c, tmp3
 			dw p_song_put_c, var_song_demo_p, var_song_demo_r, lit_9, tmp3, lit_1, lit_15
 
-			; Song.cls 468: Put p, r + 4, 9, bs(c), 1, 12
+			; Song.cls 471: Put p, r + 4, 9, bs(c), 1, 12
 			dw kw_addl, var_song_demo_r, 4, tmp1
 			dw kw_aget, arr_song_demo_bs, var_song_demo_c, tmp3
 			dw p_song_put_c, var_song_demo_p, tmp1, lit_9, tmp3, lit_1, lit_12
 
-			; Song.cls 469: If c = 0 Then
+			; Song.cls 472: If c = 0 Then
 			dw kw_cpeqvl, var_song_demo_c, 0
 			dw kw_goto_iffalse_n, if105_1
 
-			; Song.cls 470: Put p, r, 3, root(c), 6, 12
+			; Song.cls 473: Put p, r, 3, root(c), 6, 12
 			dw kw_aget, arr_song_demo_root, var_song_demo_c, tmp3
 			dw p_song_put_c, var_song_demo_p, var_song_demo_r, lit_3, tmp3, lit_6, lit_12
 
-			; Song.cls 471: Else
+			; Song.cls 474: Else
 			dw if105_e_go
 if105_1:
 
-			; Song.cls 472: Put p, r, 3, root(c), 7, 12
+			; Song.cls 475: Put p, r, 3, root(c), 7, 12
 			dw kw_aget, arr_song_demo_root, var_song_demo_c, tmp3
 			dw p_song_put_c, var_song_demo_p, var_song_demo_r, lit_3, tmp3, lit_7, lit_12
 
-			; Song.cls 473: End If
+			; Song.cls 476: End If
 if105_e:
 
-			; Song.cls 474: Put p, r, 6, 37, 4, 15
+			; Song.cls 477: Put p, r, 6, 37, 4, 15
 			dw p_song_put_c, var_song_demo_p, var_song_demo_r, lit_6, lit_37, lit_4, lit_15
 
-			; Song.cls 475: Put p, r + 4, 7, 37, 3, 8
+			; Song.cls 478: Put p, r + 4, 7, 37, 3, 8
 			dw kw_addl, var_song_demo_r, 4, tmp1
 			dw p_song_put_c, var_song_demo_p, tmp1, lit_7, lit_37, lit_3, lit_8
 
-			; Song.cls 476: Put p, r + 2, 7, 37, 3, 6
+			; Song.cls 479: Put p, r + 2, 7, 37, 3, 6
 			dw kw_addl, var_song_demo_r, 2, tmp1
 			dw p_song_put_c, var_song_demo_p, tmp1, lit_7, lit_37, lit_3, lit_6
 
-			; Song.cls 477: Put p, r + 6, 7, 37, 3, 6
+			; Song.cls 480: Put p, r + 6, 7, 37, 3, 6
 			dw kw_addl, var_song_demo_r, 6, tmp1
 			dw p_song_put_c, var_song_demo_p, tmp1, lit_7, lit_37, lit_3, lit_6
 
-			; Song.cls 478: Put p, r + 4, 8, 37, 9, 13
+			; Song.cls 481: Put p, r + 4, 8, 37, 9, 13
 			dw kw_addl, var_song_demo_r, 4, tmp1
 			dw p_song_put_c, var_song_demo_p, tmp1, lit_8, lit_37, lit_9, lit_13
 
-			; Song.cls 479: Put p, r, 0, root(c) + 12, 0, 13
+			; Song.cls 482: Put p, r, 0, root(c) + 12, 0, 13
 			dw kw_aget, arr_song_demo_root, var_song_demo_c, tmp3
 			dw kw_addl, tmp3, 12, tmp3
 			dw p_song_put_c, var_song_demo_p, var_song_demo_r, lit_0, tmp3, lit_0, lit_13
 
-			; Song.cls 480: Put p, r + 3, 0, root(c) + 15 - p * 3, 0, 11
+			; Song.cls 483: Put p, r + 3, 0, root(c) + 15 - p * 3, 0, 11
 			dw kw_addl, var_song_demo_r, 3, tmp1
 			dw kw_aget, arr_song_demo_root, var_song_demo_c, tmp3
 			dw kw_addl, tmp3, 15, tmp3
@@ -2027,7 +2033,7 @@ if105_e:
 			dw kw_subvv, tmp3, tmp4, tmp3
 			dw p_song_put_c, var_song_demo_p, tmp1, lit_0, tmp3, lit_0, lit_11
 
-			; Song.cls 481: Put p, r + 6, 0, root(c) + 19 - p * 2, 0, 12
+			; Song.cls 484: Put p, r + 6, 0, root(c) + 19 - p * 2, 0, 12
 			dw kw_addl, var_song_demo_r, 6, tmp1
 			dw kw_aget, arr_song_demo_root, var_song_demo_c, tmp3
 			dw kw_addl, tmp3, 19, tmp3
@@ -2035,21 +2041,21 @@ if105_e:
 			dw kw_subvv, tmp3, tmp4, tmp3
 			dw p_song_put_c, var_song_demo_p, tmp1, lit_0, tmp3, lit_0, lit_12
 
-			; Song.cls 482: Next
+			; Song.cls 485: Next
 			dw kw_next1l_n, var_song_demo_c, 3, for104_t
 for104_e:
 
-			; Song.cls 483: Next
+			; Song.cls 486: Next
 			dw kw_next1l_n, var_song_demo_p, 1, for103_t
 for103_e:
 
-			; Song.cls 484: Put 1, 31, 0, 97, 0, 0
+			; Song.cls 487: Put 1, 31, 0, 97, 0, 0
 			dw p_song_put_c, lit_1, lit_31, lit_0, lit_97, lit_0, lit_0
 
-			; Song.cls 485: OrdLen = 4
+			; Song.cls 488: OrdLen = 4
 			dw kw_ltov, 4, var_song_ordlen
 
-			; Song.cls 486: Ord(0) = 0 : Ord(1) = 1 : Ord(2) = 0 : Ord(3) = 1
+			; Song.cls 489: Ord(0) = 0 : Ord(1) = 1 : Ord(2) = 0 : Ord(3) = 1
 			dw kw_ltolptr8, 0, arr_song_ord
 			dw kw_ltolptr8, 1, arr_song_ord+1
 			dw kw_ltolptr8, 0, arr_song_ord+2
@@ -2068,18 +2074,18 @@ ntc_rg42:
 
 p_song_put:
 
-			; Song.cls 490: Dim ix As Integer
+			; Song.cls 493: Dim ix As Integer
 
-			; Song.cls 491: ix = p * PCELL + r * NTRK + t
+			; Song.cls 494: ix = p * PCELL + r * NTRK + t
 			dw kw_mulvl, var_song_put_p, 384, tmp0
 			dw kw_mulvl, var_song_put_r, 12, tmp1
 			dw kw_add, tmp0, tmp1, tmp0
 			dw kw_add, tmp0, var_song_put_t, var_song_put_ix
 
-			; Song.cls 492: Cn(ix) = n
+			; Song.cls 495: Cn(ix) = n
 			dw kw_aset8, arr_song_cn, var_song_put_ix, var_song_put_n
 
-			; Song.cls 493: Cx(ix) = i * 16 + v
+			; Song.cls 496: Cx(ix) = i * 16 + v
 			dw kw_mulvl, var_song_put_i, 16, tmp1
 			dw kw_add, tmp1, var_song_put_v, tmp1
 			dw kw_aset8, arr_song_cx, var_song_put_ix, tmp1
@@ -2097,33 +2103,33 @@ ntc_rg43:
 
 p_song_count:
 
-			; Song.cls 498: Dim i As Integer, n As Integer
+			; Song.cls 501: Dim i As Integer, n As Integer
 
-			; Song.cls 499: n = NSLOT - 1
+			; Song.cls 502: n = NSLOT - 1
 			dw kw_ltov, 7, var_song_count_n
 
-			; Song.cls 500: For i = 0 To OrdLen - 1
+			; Song.cls 503: For i = 0 To OrdLen - 1
 			dw kw_ztov, var_song_count_i
 			dw kw_addl, var_song_ordlen, -1, for106_l
 			dw kw_forupv_n, var_song_count_i, for106_l, for106_e
 for106_t:
 
-			; Song.cls 501: If Ord(i) > n Then n = Ord(i)
+			; Song.cls 504: If Ord(i) > n Then n = Ord(i)
 			dw kw_aget8, arr_song_ord, var_song_count_i, tmp0
 			dw kw_scpgtvv, tmp0, var_song_count_n
 			dw kw_goto_iffalse_n, if107_1
 			dw kw_aget8, arr_song_ord, var_song_count_i, var_song_count_n
 if107_1:
 
-			; Song.cls 502: Next
+			; Song.cls 505: Next
 			dw kw_next1v_n, var_song_count_i, for106_l, for106_t
 for106_e:
 
-			; Song.cls 503: For i = NSLOT To 63
+			; Song.cls 506: For i = NSLOT To 63
 			dw kw_ltov, 8, var_song_count_i
 for108_t:
 
-			; Song.cls 504: If Slo(i) <> 254 And i > n Then n = i
+			; Song.cls 507: If Slo(i) <> 254 And i > n Then n = i
 			dw kw_aget8, arr_song_slo, var_song_count_i, tmp0
 			dw kw_cpnevl, tmp0, 254
 			dw kw_ftov, tmp0
@@ -2134,11 +2140,11 @@ for108_t:
 			dw kw_vtov, var_song_count_i, var_song_count_n
 if109_1:
 
-			; Song.cls 505: Next
+			; Song.cls 508: Next
 			dw kw_next1l_n, var_song_count_i, 63, for108_t
 for108_e:
 
-			; Song.cls 506: Count = n + 1
+			; Song.cls 509: Count = n + 1
 			dw kw_addl, var_song_count_n, 1, var_song_count_count
 			dw p_song_count_r
 
@@ -2154,151 +2160,151 @@ ntc_rg44:
 
 p_song_save:
 
-			; Song.cls 515: Dim h As Integer, r As Integer, i As Integer, n As Integer, b As Integer
+			; Song.cls 518: Dim h As Integer, r As Integer, i As Integer, n As Integer, b As Integer
 
-			; Song.cls 516: n = Count()
+			; Song.cls 519: n = Count()
 			dw p_song_count_c
 			dw kw_vtov, var_song_count_count, var_song_save_n
 
-			; Song.cls 517: Hdr(0) = 67 : Hdr(1) = 89 : Hdr(2) = 83 : Hdr(3) = 89       ' CYSY
+			; Song.cls 520: Hdr(0) = 67 : Hdr(1) = 89 : Hdr(2) = 83 : Hdr(3) = 89       ' CYSY
 			dw kw_ltolptr8, 67, arr_song_hdr
 			dw kw_ltolptr8, 89, arr_song_hdr+1
 			dw kw_ltolptr8, 83, arr_song_hdr+2
 			dw kw_ltolptr8, 89, arr_song_hdr+3
 
-			; Song.cls 518: Hdr(4) = FVER
+			; Song.cls 521: Hdr(4) = FVER
 			dw kw_ltolptr8, 2, arr_song_hdr+4
 
-			; Song.cls 519: If n <= 16 And NTRK = 12 Then Hdr(4) = 1
+			; Song.cls 522: If n <= 16 And NTRK = 12 Then Hdr(4) = 1
 			dw kw_scplevl, var_song_save_n, 16
 			dw kw_ftov, tmp0
 			dw kw_goto_ifzero_n, tmp0, if110_1
 			dw kw_ltolptr8, 1, arr_song_hdr+4
 if110_1:
 
-			; Song.cls 520: Hdr(5) = OrdLen
+			; Song.cls 523: Hdr(5) = OrdLen
 			dw kw_vtolptr8, var_song_ordlen, arr_song_hdr+5
 
-			; Song.cls 521: Hdr(6) = Speed
+			; Song.cls 524: Hdr(6) = Speed
 			dw kw_vtolptr8, var_song_speed, arr_song_hdr+6
 
-			; Song.cls 522: Hdr(7) = Len(Title)
+			; Song.cls 525: Hdr(7) = Len(Title)
 			dw kw_strlen, var_song_title, tmp1
 			dw kw_vtolptr8, tmp1, arr_song_hdr+7
 
-			; Song.cls 523: For i = 1 To Len(Title)
+			; Song.cls 526: For i = 1 To Len(Title)
 			dw kw_ltov, 1, var_song_save_i
 			dw kw_strlen, var_song_title, for111_l
 			dw kw_forupv_n, var_song_save_i, for111_l, for111_e
 for111_t:
 
-			; Song.cls 524: Hdr(7 + i) = Asc(Mid$(Title, i, 1))
+			; Song.cls 527: Hdr(7 + i) = Asc(Mid$(Title, i, 1))
 			dw kw_addl, var_song_save_i, 7, tmp0
 			dw kw_strmid, stmp1, var_song_title, var_song_save_i, lit_1
 			dw kw_strasc, stmp1, tmp1
 			dw kw_aset8, arr_song_hdr, tmp0, tmp1
 
-			; Song.cls 525: Next
+			; Song.cls 528: Next
 			dw kw_next1v_n, var_song_save_i, for111_l, for111_t
 for111_e:
 
-			; Song.cls 526: h = FileSystem.Open(name, FileSystem.ForWrite)
+			; Song.cls 529: h = FileSystem.Open(name, FileSystem.ForWrite)
 			dw p_filesystem_open_c, var_song_save_name, lit_2
 			dw kw_vtov, var_filesystem_open_open, var_song_save_h
 
-			; Song.cls 527: r = h
+			; Song.cls 530: r = h
 			dw kw_vtov, var_song_save_h, var_song_save_r
 
-			; Song.cls 528: If h >= 0 Then
+			; Song.cls 531: If h >= 0 Then
 			dw kw_scpgevl, var_song_save_h, 0
 			dw kw_goto_iffalse_n, if112_1
 
-			; Song.cls 529: r = FileSystem.Write(h, VarPtr(Hdr), 32)
+			; Song.cls 532: r = FileSystem.Write(h, VarPtr(Hdr), 32)
 			dw p_filesystem_write_c, var_song_save_h, vp_arr_song_hdr, lit_32
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 
-			; Song.cls 530: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Ord), 64)
+			; Song.cls 533: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Ord), 64)
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_goto_iffalse_n, if113_1
 			dw p_filesystem_write_c, var_song_save_h, vp_arr_song_ord, lit_64
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 if113_1:
 
-			; Song.cls 531: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Ins), 256)
+			; Song.cls 534: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Ins), 256)
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_goto_iffalse_n, if114_1
 			dw p_filesystem_write_c, var_song_save_h, vp_arr_song_ins, lit_256
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 if114_1:
 
-			; Song.cls 532: If Hdr(4) = 1 Then
+			; Song.cls 535: If Hdr(4) = 1 Then
 			dw kw_lptrtov8, arr_song_hdr+4, tmp0
 			dw kw_cpeqvl, tmp0, 1
 			dw kw_goto_iffalse_n, if115_1
 
-			; Song.cls 533: For i = 0 To 31
+			; Song.cls 536: For i = 0 To 31
 			dw kw_ztov, var_song_save_i
 for116_t:
 
-			; Song.cls 534: If r >= 0 Then
+			; Song.cls 537: If r >= 0 Then
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_goto_iffalse_n, if117_1
 
-			; Song.cls 535: b = Slot(i And 15)
+			; Song.cls 538: b = Slot(i And 15)
 			dw kw_andvl, var_song_save_i, 15, tmp0
 			dw p_song_slot_c, tmp0
 			dw kw_vtov, var_song_slot_slot, var_song_save_b
 
-			; Song.cls 536: If i < 16 Then
+			; Song.cls 539: If i < 16 Then
 			dw kw_scpltvl, var_song_save_i, 16
 			dw kw_goto_iffalse_n, if118_1
 
-			; Song.cls 537: r = FileSystem.Write(h, VarPtr(Cn) + b, PCELL)
+			; Song.cls 540: r = FileSystem.Write(h, VarPtr(Cn) + b, PCELL)
 			dw kw_add, vp_arr_song_cn, var_song_save_b, tmp1
 			dw p_filesystem_write_c, var_song_save_h, tmp1, lit_384
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 
-			; Song.cls 538: Else
+			; Song.cls 541: Else
 			dw if118_e_go
 if118_1:
 
-			; Song.cls 539: r = FileSystem.Write(h, VarPtr(Cx) + b, PCELL)
+			; Song.cls 542: r = FileSystem.Write(h, VarPtr(Cx) + b, PCELL)
 			dw kw_add, vp_arr_song_cx, var_song_save_b, tmp1
 			dw p_filesystem_write_c, var_song_save_h, tmp1, lit_384
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 
-			; Song.cls 540: End If
+			; Song.cls 543: End If
 if118_e:
 
-			; Song.cls 541: End If
+			; Song.cls 544: End If
 if117_1:
 
-			; Song.cls 542: Next
+			; Song.cls 545: Next
 			dw kw_next1l_n, var_song_save_i, 31, for116_t
 for116_e:
 
-			; Song.cls 543: Else
+			; Song.cls 546: Else
 			dw if115_e_go
 if115_1:
 
-			; Song.cls 544: For i = 8 To 31
+			; Song.cls 547: For i = 8 To 31
 			dw kw_ltov, 8, var_song_save_i
 for119_t:
 
-			; Song.cls 545: Hdr(i) = 0
+			; Song.cls 548: Hdr(i) = 0
 			dw kw_aset8, arr_song_hdr, var_song_save_i, lit_0
 
-			; Song.cls 546: Next
+			; Song.cls 549: Next
 			dw kw_next1l_n, var_song_save_i, 31, for119_t
 for119_e:
 
-			; Song.cls 547: Hdr(8) = n
+			; Song.cls 550: Hdr(8) = n
 			dw kw_vtolptr8, var_song_save_n, arr_song_hdr+8
 
-			; Song.cls 548: Hdr(9) = NTRK
+			; Song.cls 551: Hdr(9) = NTRK
 			dw kw_ltolptr8, 12, arr_song_hdr+9
 
-			; Song.cls 549: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Hdr) + 8, 16)
+			; Song.cls 552: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Hdr) + 8, 16)
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_goto_iffalse_n, if120_1
 			dw kw_addl, vp_arr_song_hdr, 8, tmp1
@@ -2306,26 +2312,26 @@ for119_e:
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 if120_1:
 
-			; Song.cls 550: For i = 0 To n - 1
+			; Song.cls 553: For i = 0 To n - 1
 			dw kw_ztov, var_song_save_i
 			dw kw_addl, var_song_save_n, -1, for121_l
 			dw kw_forupv_n, var_song_save_i, for121_l, for121_e
 for121_t:
 
-			; Song.cls 551: If r >= 0 Then
+			; Song.cls 554: If r >= 0 Then
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_goto_iffalse_n, if122_1
 
-			; Song.cls 552: b = Slot(i)
+			; Song.cls 555: b = Slot(i)
 			dw p_song_slot_c, var_song_save_i
 			dw kw_vtov, var_song_slot_slot, var_song_save_b
 
-			; Song.cls 553: r = FileSystem.Write(h, VarPtr(Cn) + b, PCELL)
+			; Song.cls 556: r = FileSystem.Write(h, VarPtr(Cn) + b, PCELL)
 			dw kw_add, vp_arr_song_cn, var_song_save_b, tmp1
 			dw p_filesystem_write_c, var_song_save_h, tmp1, lit_384
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 
-			; Song.cls 554: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Cx) + b, PCELL)
+			; Song.cls 557: If r >= 0 Then r = FileSystem.Write(h, VarPtr(Cx) + b, PCELL)
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_goto_iffalse_n, if123_1
 			dw kw_add, vp_arr_song_cx, var_song_save_b, tmp1
@@ -2333,21 +2339,21 @@ for121_t:
 			dw kw_vtov, var_filesystem_write_write, var_song_save_r
 if123_1:
 
-			; Song.cls 555: End If
+			; Song.cls 558: End If
 if122_1:
 
-			; Song.cls 556: Next
+			; Song.cls 559: Next
 			dw kw_next1v_n, var_song_save_i, for121_l, for121_t
 for121_e:
 
-			; Song.cls 557: End If
+			; Song.cls 560: End If
 if115_e:
 
-			; Song.cls 558: i = FileSystem.Close(h)
+			; Song.cls 561: i = FileSystem.Close(h)
 			dw p_filesystem_close_c, var_song_save_h
 			dw kw_vtov, var_filesystem_close_close, var_song_save_i
 
-			; Song.cls 559: If r >= 0 And i < 0 Then r = i
+			; Song.cls 562: If r >= 0 And i < 0 Then r = i
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_ftov, tmp0
 			dw kw_scpltvl, var_song_save_i, 0
@@ -2357,16 +2363,16 @@ if115_e:
 			dw kw_vtov, var_song_save_i, var_song_save_r
 if124_1:
 
-			; Song.cls 560: If r >= 0 Then r = 0
+			; Song.cls 563: If r >= 0 Then r = 0
 			dw kw_scpgevl, var_song_save_r, 0
 			dw kw_goto_iffalse_n, if125_1
 			dw kw_ztov, var_song_save_r
 if125_1:
 
-			; Song.cls 561: End If
+			; Song.cls 564: End If
 if112_1:
 
-			; Song.cls 562: Save = r
+			; Song.cls 565: Save = r
 			dw kw_vtov, var_song_save_r, var_song_save_save
 			dw p_song_save_r
 
@@ -2382,39 +2388,39 @@ ntc_rg45:
 
 p_song_cells:
 
-			; Song.cls 567: Dim r As Integer
+			; Song.cls 570: Dim r As Integer
 
-			; Song.cls 568: r = FileSystem.Read(h, a, t * 32)
+			; Song.cls 571: r = FileSystem.Read(h, a, t * 32)
 			dw kw_mulvl, var_song_cells_t, 32, tmp2
 			dw p_filesystem_read_c, var_song_cells_h, var_song_cells_a, tmp2
 			dw kw_vtov, var_filesystem_read_read, var_song_cells_r
 
-			; Song.cls 569: If r >= 0 Then
+			; Song.cls 572: If r >= 0 Then
 			dw kw_scpgevl, var_song_cells_r, 0
 			dw kw_goto_iffalse_n, if126_1
 
-			; Song.cls 570: If r <> t * 32 Then
+			; Song.cls 573: If r <> t * 32 Then
 			dw kw_mulvl, var_song_cells_t, 32, tmp1
 			dw kw_cpnevv, var_song_cells_r, tmp1
 			dw kw_goto_iffalse_n, if127_1
 
-			; Song.cls 571: r = -100
+			; Song.cls 574: r = -100
 			dw kw_ltov, -100, var_song_cells_r
 
-			; Song.cls 572: Else
+			; Song.cls 575: Else
 			dw if127_e_go
 if127_1:
 
-			; Song.cls 573: r = 0
+			; Song.cls 576: r = 0
 			dw kw_ztov, var_song_cells_r
 
-			; Song.cls 577: End If
+			; Song.cls 580: End If
 if127_e:
 
-			; Song.cls 578: End If
+			; Song.cls 581: End If
 if126_1:
 
-			; Song.cls 579: Cells = r
+			; Song.cls 582: Cells = r
 			dw kw_vtov, var_song_cells_r, var_song_cells_cells
 			dw p_song_cells_r
 
@@ -2430,24 +2436,24 @@ ntc_rg46:
 
 p_song_load:
 
-			; Song.cls 584: Dim h As Integer, r As Integer, i As Integer, n As Integer, t As Integer, b As Integer
+			; Song.cls 629: Dim h As Integer, r As Integer, i As Integer, n As Integer, t As Integer, b As Integer
 
-			; Song.cls 585: h = FileSystem.Open(name, FileSystem.ForRead)
+			; Song.cls 630: h = FileSystem.Open(name, FileSystem.ForRead)
 			dw p_filesystem_open_c, var_song_load_name, lit_1
 			dw kw_vtov, var_filesystem_open_open, var_song_load_h
 
-			; Song.cls 586: r = h
+			; Song.cls 631: r = h
 			dw kw_vtov, var_song_load_h, var_song_load_r
 
-			; Song.cls 587: If h >= 0 Then
+			; Song.cls 632: If h >= 0 Then
 			dw kw_scpgevl, var_song_load_h, 0
 			dw kw_goto_iffalse_n, if128_1
 
-			; Song.cls 588: r = FileSystem.Read(h, VarPtr(Hdr), 32)
+			; Song.cls 633: r = FileSystem.Read(h, VarPtr(Hdr), 32)
 			dw p_filesystem_read_c, var_song_load_h, vp_arr_song_hdr, lit_32
 			dw kw_vtov, var_filesystem_read_read, var_song_load_r
 
-			; Song.cls 589: If r = 32 And Hdr(4) = 3 And FVER = 2 Then r = -101
+			; Song.cls 634: If r = 32 And Hdr(4) = 3 And FVER = 2 Then r = -101
 			dw kw_cpeqvl, var_song_load_r, 32
 			dw kw_ftov, tmp0
 			dw kw_lptrtov8, arr_song_hdr+4, tmp1
@@ -2458,7 +2464,7 @@ p_song_load:
 			dw kw_ltov, -101, var_song_load_r
 if129_1:
 
-			; Song.cls 590: If r = 32 And ApplyHdr() Then
+			; Song.cls 635: If r = 32 And ApplyHdr() Then
 			dw kw_cpeqvl, var_song_load_r, 32
 			dw kw_ftov, tmp0
 			dw p_song_applyhdr_c
@@ -2466,88 +2472,88 @@ if129_1:
 			dw kw_andvv, tmp0, tmp1, tmp0
 			dw kw_goto_ifzero_n, tmp0, if130_1
 
-			; Song.cls 591: r = FileSystem.Read(h, VarPtr(Ord), 64)
+			; Song.cls 636: r = FileSystem.Read(h, VarPtr(Ord), 64)
 			dw p_filesystem_read_c, var_song_load_h, vp_arr_song_ord, lit_64
 			dw kw_vtov, var_filesystem_read_read, var_song_load_r
 
-			; Song.cls 592: If r >= 0 Then r = FileSystem.Read(h, VarPtr(Ins), 256)
+			; Song.cls 637: If r >= 0 Then r = FileSystem.Read(h, VarPtr(Ins), 256)
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_goto_iffalse_n, if131_1
 			dw p_filesystem_read_c, var_song_load_h, vp_arr_song_ins, lit_256
 			dw kw_vtov, var_filesystem_read_read, var_song_load_r
 if131_1:
 
-			; Song.cls 593: Setup
+			; Song.cls 638: Setup
 			dw p_song_setup_c
 
-			; Song.cls 594: If Hdr(4) = 1 Then
+			; Song.cls 639: If Hdr(4) = 1 Then
 			dw kw_lptrtov8, arr_song_hdr+4, tmp0
 			dw kw_cpeqvl, tmp0, 1
 			dw kw_goto_iffalse_n, if132_1
 
-			; Song.cls 595: For i = 0 To 31
+			; Song.cls 640: For i = 0 To 31
 			dw kw_ztov, var_song_load_i
 for133_t:
 
-			; Song.cls 596: If r >= 0 Then
+			; Song.cls 641: If r >= 0 Then
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_goto_iffalse_n, if134_1
 
-			; Song.cls 597: b = Slot(i And 15)
+			; Song.cls 642: b = Slot(i And 15)
 			dw kw_andvl, var_song_load_i, 15, tmp0
 			dw p_song_slot_c, tmp0
 			dw kw_vtov, var_song_slot_slot, var_song_load_b
 
-			; Song.cls 598: If i < 16 Then
+			; Song.cls 643: If i < 16 Then
 			dw kw_scpltvl, var_song_load_i, 16
 			dw kw_goto_iffalse_n, if135_1
 
-			; Song.cls 599: r = Cells(h, VarPtr(Cn) + b, 12)
+			; Song.cls 644: r = Cells(h, VarPtr(Cn) + b, 12)
 			dw kw_add, vp_arr_song_cn, var_song_load_b, tmp1
 			dw p_song_cells_c, var_song_load_h, tmp1, lit_12
 			dw kw_vtov, var_song_cells_cells, var_song_load_r
 
-			; Song.cls 600: Else
+			; Song.cls 645: Else
 			dw if135_e_go
 if135_1:
 
-			; Song.cls 601: r = Cells(h, VarPtr(Cx) + b, 12)
+			; Song.cls 646: r = Cells(h, VarPtr(Cx) + b, 12)
 			dw kw_add, vp_arr_song_cx, var_song_load_b, tmp1
 			dw p_song_cells_c, var_song_load_h, tmp1, lit_12
 			dw kw_vtov, var_song_cells_cells, var_song_load_r
 
-			; Song.cls 602: End If
+			; Song.cls 647: End If
 if135_e:
 
-			; Song.cls 603: Edited i And 15
+			; Song.cls 648: Edited i And 15
 			dw kw_andvl, var_song_load_i, 15, tmp0
 			dw p_song_edited_c, tmp0
 
-			; Song.cls 604: End If
+			; Song.cls 649: End If
 if134_1:
 
-			; Song.cls 605: Next
+			; Song.cls 650: Next
 			dw kw_next1l_n, var_song_load_i, 31, for133_t
 for133_e:
 
-			; Song.cls 606: Else
+			; Song.cls 651: Else
 			dw if132_e_go
 if132_1:
 
-			; Song.cls 607: If r >= 0 Then r = FileSystem.Read(h, VarPtr(Hdr), 16)
+			; Song.cls 652: If r >= 0 Then r = FileSystem.Read(h, VarPtr(Hdr), 16)
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_goto_iffalse_n, if136_1
 			dw p_filesystem_read_c, var_song_load_h, vp_arr_song_hdr, lit_16
 			dw kw_vtov, var_filesystem_read_read, var_song_load_r
 if136_1:
 
-			; Song.cls 608: n = Hdr(0)
+			; Song.cls 653: n = Hdr(0)
 			dw kw_lptrtov8, arr_song_hdr, var_song_load_n
 
-			; Song.cls 609: t = Hdr(1)
+			; Song.cls 654: t = Hdr(1)
 			dw kw_lptrtov8, arr_song_hdr+1, var_song_load_t
 
-			; Song.cls 610: If r >= 0 And (n < 1 Or n > NPAT Or t < 1 Or t > NTRK) Then r = -100
+			; Song.cls 655: If r >= 0 And (n < 1 Or n > NPAT Or t < 1 Or t > NTRK) Then r = -100
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_ftov, tmp0
 			dw kw_scpltvl, var_song_load_n, 1
@@ -2566,26 +2572,26 @@ if136_1:
 			dw kw_ltov, -100, var_song_load_r
 if137_1:
 
-			; Song.cls 611: For i = 0 To n - 1
+			; Song.cls 656: For i = 0 To n - 1
 			dw kw_ztov, var_song_load_i
 			dw kw_addl, var_song_load_n, -1, for138_l
 			dw kw_forupv_n, var_song_load_i, for138_l, for138_e
 for138_t:
 
-			; Song.cls 612: If r >= 0 Then
+			; Song.cls 657: If r >= 0 Then
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_goto_iffalse_n, if139_1
 
-			; Song.cls 613: b = Slot(i)
+			; Song.cls 658: b = Slot(i)
 			dw p_song_slot_c, var_song_load_i
 			dw kw_vtov, var_song_slot_slot, var_song_load_b
 
-			; Song.cls 614: r = Cells(h, VarPtr(Cn) + b, t)
+			; Song.cls 659: r = Cells(h, VarPtr(Cn) + b, t)
 			dw kw_add, vp_arr_song_cn, var_song_load_b, tmp1
 			dw p_song_cells_c, var_song_load_h, tmp1, var_song_load_t
 			dw kw_vtov, var_song_cells_cells, var_song_load_r
 
-			; Song.cls 615: If r >= 0 Then r = Cells(h, VarPtr(Cx) + b, t)
+			; Song.cls 660: If r >= 0 Then r = Cells(h, VarPtr(Cx) + b, t)
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_goto_iffalse_n, if140_1
 			dw kw_add, vp_arr_song_cx, var_song_load_b, tmp1
@@ -2593,46 +2599,46 @@ for138_t:
 			dw kw_vtov, var_song_cells_cells, var_song_load_r
 if140_1:
 
-			; Song.cls 616: Edited i
+			; Song.cls 661: Edited i
 			dw p_song_edited_c, var_song_load_i
 
-			; Song.cls 617: End If
+			; Song.cls 662: End If
 if139_1:
 
-			; Song.cls 618: Next
+			; Song.cls 663: Next
 			dw kw_next1v_n, var_song_load_i, for138_l, for138_t
 for138_e:
 
-			; Song.cls 619: End If
+			; Song.cls 664: End If
 if132_e:
 
-			; Song.cls 620: If r >= 0 Then r = 0
+			; Song.cls 665: If r >= 0 Then r = 0
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_goto_iffalse_n, if130_e
 			dw kw_ztov, var_song_load_r
 if141_1:
 
-			; Song.cls 621: ElseIf r >= 0 Then
+			; Song.cls 666: ElseIf r >= 0 Then
 			dw if130_e_go
 if130_1:
 			dw kw_scpgevl, var_song_load_r, 0
 			dw kw_goto_iffalse_n, if130_2
 
-			; Song.cls 622: r = -100
+			; Song.cls 667: r = -100
 			dw kw_ltov, -100, var_song_load_r
 
-			; Song.cls 623: End If
+			; Song.cls 668: End If
 if130_2:
 if130_e:
 
-			; Song.cls 624: i = FileSystem.Close(h)
+			; Song.cls 669: i = FileSystem.Close(h)
 			dw p_filesystem_close_c, var_song_load_h
 			dw kw_vtov, var_filesystem_close_close, var_song_load_i
 
-			; Song.cls 625: End If
+			; Song.cls 670: End If
 if128_1:
 
-			; Song.cls 626: Load = r
+			; Song.cls 671: Load = r
 			dw kw_vtov, var_song_load_r, var_song_load_load
 			dw p_song_load_r
 
@@ -2905,23 +2911,28 @@ if145_1:
 			dw fn_song_ahead
 if146_1:
 
-			; Ui.cls 115: Follow
-			dw p_ui_follow_c
-
-			; Ui.cls 116: If view = VPat Then
-			dw kw_cpeqvl, var_ui_view, 0
-			dw kw_goto_iffalse_n, if147_1
-
-			; Ui.cls 117: Fill
-			dw p_ui_fill_c
-
-			; Ui.cls 118: Screen.Meters
-			dw fn_screen_meters
-
-			; Ui.cls 119: End If
+			; Ui.cls 115: If Player.Ended Then SongEnd
+			dw kw_goto_ifzero_n, var_player_ended, if147_1
+			dw p_ui_songend_c
 if147_1:
 
-			; Ui.cls 120: Loop Until quit
+			; Ui.cls 116: Follow
+			dw p_ui_follow_c
+
+			; Ui.cls 117: If view = VPat Then
+			dw kw_cpeqvl, var_ui_view, 0
+			dw kw_goto_iffalse_n, if148_1
+
+			; Ui.cls 118: Fill
+			dw p_ui_fill_c
+
+			; Ui.cls 119: Screen.Meters
+			dw fn_screen_meters
+
+			; Ui.cls 120: End If
+if148_1:
+
+			; Ui.cls 121: Loop Until quit
 			dw kw_goto_ifzero_n, var_ui_quit, do144_t
 do144_e:
 			dw p_ui_run_r
@@ -2938,16 +2949,16 @@ ntc_rg50:
 
 p_ui_pace:
 
-			; Ui.cls 125: Do While Player.Frames = paced      ' (no wait when the drawing took the frame)
-do148_t:
+			; Ui.cls 126: Do While Player.Frames = paced      ' (no wait when the drawing took the frame)
+do149_t:
 			dw kw_cpeqvv, var_player_frames, var_ui_paced
-			dw kw_goto_iffalse_n, do148_e
+			dw kw_goto_iffalse_n, do149_e
 
-			; Ui.cls 126: Loop
-			dw do148_t_go
-do148_e:
+			; Ui.cls 127: Loop
+			dw do149_t_go
+do149_e:
 
-			; Ui.cls 127: paced = Player.Frames
+			; Ui.cls 128: paced = Player.Frames
 			dw kw_vtov, var_player_frames, var_ui_paced
 			dw p_ui_pace_r
 
@@ -2963,33 +2974,33 @@ ntc_rg51:
 
 p_ui_trkon:
 
-			; Ui.cls 135: Dim r As Integer
+			; Ui.cls 136: Dim r As Integer
 
-			; Ui.cls 136: r = -1
+			; Ui.cls 137: r = -1
 			dw kw_ltov, -1, var_ui_trkon_r
 
-			; Ui.cls 137: If t >= 9 Then
+			; Ui.cls 138: If t >= 9 Then
 			dw kw_scpgevl, var_ui_trkon_t, 9
-			dw kw_goto_iffalse_n, if149_1
+			dw kw_goto_iffalse_n, if150_1
 
-			; Ui.cls 138: r = Chips.HaveSid
+			; Ui.cls 139: r = Chips.HaveSid
 			dw kw_vtov, var_chips_havesid, var_ui_trkon_r
 
-			; Ui.cls 139: ElseIf t >= 3 Then
-			dw if149_e_go
-if149_1:
+			; Ui.cls 140: ElseIf t >= 3 Then
+			dw if150_e_go
+if150_1:
 			dw kw_scpgevl, var_ui_trkon_t, 3
-			dw kw_goto_iffalse_n, if149_2
+			dw kw_goto_iffalse_n, if150_2
 
-			; Ui.cls 140: r = (Chips.HaveAy = 3)
+			; Ui.cls 141: r = (Chips.HaveAy = 3)
 			dw kw_cpeqvl, var_chips_haveay, 3
 			dw kw_ftov, var_ui_trkon_r
 
-			; Ui.cls 141: End If
-if149_2:
-if149_e:
+			; Ui.cls 142: End If
+if150_2:
+if150_e:
 
-			; Ui.cls 142: TrkOn = r
+			; Ui.cls 143: TrkOn = r
 			dw kw_vtov, var_ui_trkon_r, var_ui_trkon_trkon
 			dw p_ui_trkon_r
 
@@ -3005,95 +3016,95 @@ ntc_rg52:
 
 p_ui_layout:
 
-			; Ui.cls 147: Dim t As Integer, n As Integer, w As Integer
+			; Ui.cls 148: Dim t As Integer, n As Integer, w As Integer
 
-			; Ui.cls 148: If Chips.HaveAy * 2 - Chips.HaveSid + 1 <> laid Then
+			; Ui.cls 149: If Chips.HaveAy * 2 - Chips.HaveSid + 1 <> laid Then
 			dw kw_2x, var_chips_haveay, tmp0
 			dw kw_subvv, tmp0, var_chips_havesid, tmp0
 			dw kw_inc, tmp0
 			dw kw_cpnevv, tmp0, var_ui_laid
-			dw kw_goto_iffalse_n, if150_1
+			dw kw_goto_iffalse_n, if151_1
 
-			; Ui.cls 149: laid = Chips.HaveAy * 2 - Chips.HaveSid + 1
+			; Ui.cls 150: laid = Chips.HaveAy * 2 - Chips.HaveSid + 1
 			dw kw_2x, var_chips_haveay, tmp0
 			dw kw_subvv, tmp0, var_chips_havesid, tmp0
 			dw kw_addl, tmp0, 1, var_ui_laid
 
-			; Ui.cls 150: n = 0
+			; Ui.cls 151: n = 0
 			dw kw_ztov, var_ui_layout_n
 
-			; Ui.cls 151: For t = 0 To 11
+			; Ui.cls 152: For t = 0 To 11
 			dw kw_ztov, var_ui_layout_t
-for151_t:
+for152_t:
 
-			; Ui.cls 152: If TrkOn(t) Then
+			; Ui.cls 153: If TrkOn(t) Then
 			dw p_ui_trkon_c, var_ui_layout_t
-			dw kw_goto_ifzero_n, var_ui_trkon_trkon, if152_1
+			dw kw_goto_ifzero_n, var_ui_trkon_trkon, if153_1
 
-			; Ui.cls 153: Screen.Vt(n) = t + tfirst
+			; Ui.cls 154: Screen.Vt(n) = t + tfirst
 			dw kw_add, var_ui_layout_t, var_ui_tfirst, tmp1
 			dw kw_aset8, arr_screen_vt, var_ui_layout_n, tmp1
 
-			; Ui.cls 154: n = n + 1
+			; Ui.cls 155: n = n + 1
 			dw kw_inc, var_ui_layout_n
 
-			; Ui.cls 155: End If
-if152_1:
-
-			; Ui.cls 156: Next
-			dw kw_next1l_n, var_ui_layout_t, 11, for151_t
-for151_e:
-
-			; Ui.cls 157: Screen.Nv = n
-			dw kw_vtov, var_ui_layout_n, var_screen_nv
-
-			; Ui.cls 158: w = 8
-			dw kw_ltov, 8, var_ui_layout_w
-
-			; Ui.cls 159: Screen.Cmp = 0
-			dw kw_ztov, var_screen_cmp
-
-			; Ui.cls 160: If n > 9 Then
-			dw kw_scpgtvl, var_ui_layout_n, 9
-			dw kw_goto_iffalse_n, if153_1
-
-			; Ui.cls 161: w = 6
-			dw kw_ltov, 6, var_ui_layout_w
-
-			; Ui.cls 162: Screen.Cmp = -1
-			dw kw_ltov, -1, var_screen_cmp
-
-			; Ui.cls 163: End If
+			; Ui.cls 156: End If
 if153_1:
 
-			; Ui.cls 164: bw = w - 1
+			; Ui.cls 157: Next
+			dw kw_next1l_n, var_ui_layout_t, 11, for152_t
+for152_e:
+
+			; Ui.cls 158: Screen.Nv = n
+			dw kw_vtov, var_ui_layout_n, var_screen_nv
+
+			; Ui.cls 159: w = 8
+			dw kw_ltov, 8, var_ui_layout_w
+
+			; Ui.cls 160: Screen.Cmp = 0
+			dw kw_ztov, var_screen_cmp
+
+			; Ui.cls 161: If n > 9 Then
+			dw kw_scpgtvl, var_ui_layout_n, 9
+			dw kw_goto_iffalse_n, if154_1
+
+			; Ui.cls 162: w = 6
+			dw kw_ltov, 6, var_ui_layout_w
+
+			; Ui.cls 163: Screen.Cmp = -1
+			dw kw_ltov, -1, var_screen_cmp
+
+			; Ui.cls 164: End If
+if154_1:
+
+			; Ui.cls 165: bw = w - 1
 			dw kw_addl, var_ui_layout_w, -1, var_ui_bw
 
-			; Ui.cls 165: For t = 0 To n - 1
+			; Ui.cls 166: For t = 0 To n - 1
 			dw kw_ztov, var_ui_layout_t
-			dw kw_addl, var_ui_layout_n, -1, for154_l
-			dw kw_forupv_n, var_ui_layout_t, for154_l, for154_e
-for154_t:
+			dw kw_addl, var_ui_layout_n, -1, for155_l
+			dw kw_forupv_n, var_ui_layout_t, for155_l, for155_e
+for155_t:
 
-			; Ui.cls 166: Screen.Xc(t) = 3 + t * w
+			; Ui.cls 167: Screen.Xc(t) = 3 + t * w
 			dw kw_mulvv, var_ui_layout_t, var_ui_layout_w, tmp2
 			dw kw_addl, tmp2, 3, tmp1
 			dw kw_aset8, arr_screen_xc, var_ui_layout_t, tmp1
 
-			; Ui.cls 167: Next
-			dw kw_next1v_n, var_ui_layout_t, for154_l, for154_t
-for154_e:
+			; Ui.cls 168: Next
+			dw kw_next1v_n, var_ui_layout_t, for155_l, for155_t
+for155_e:
 
-			; Ui.cls 168: End If
-if150_1:
+			; Ui.cls 169: End If
+if151_1:
 
-			; Ui.cls 169: If Not TrkOn(curTrk) Then curTrk = 0
+			; Ui.cls 170: If Not TrkOn(curTrk) Then curTrk = 0
 			dw p_ui_trkon_c, var_ui_curtrk
 			dw kw_vtov, var_ui_trkon_trkon, tmp0
 			dw kw_notv, tmp0, tmp0
-			dw kw_goto_ifzero_n, tmp0, if155_1
+			dw kw_goto_ifzero_n, tmp0, if156_1
 			dw kw_ztov, var_ui_curtrk
-if155_1:
+if156_1:
 			dw p_ui_layout_r
 
 ntc_rg52_e:
@@ -3108,29 +3119,29 @@ ntc_rg53:
 
 p_ui_slotof:
 
-			; Ui.cls 174: Dim i As Integer, r As Integer
+			; Ui.cls 175: Dim i As Integer, r As Integer
 
-			; Ui.cls 175: r = 0
+			; Ui.cls 176: r = 0
 			dw kw_ztov, var_ui_slotof_r
 
-			; Ui.cls 176: For i = 0 To Screen.Nv - 1
+			; Ui.cls 177: For i = 0 To Screen.Nv - 1
 			dw kw_ztov, var_ui_slotof_i
-			dw kw_addl, var_screen_nv, -1, for156_l
-			dw kw_forupv_n, var_ui_slotof_i, for156_l, for156_e
-for156_t:
+			dw kw_addl, var_screen_nv, -1, for157_l
+			dw kw_forupv_n, var_ui_slotof_i, for157_l, for157_e
+for157_t:
 
-			; Ui.cls 177: If Screen.Vt(i) = t Then r = i
+			; Ui.cls 178: If Screen.Vt(i) = t Then r = i
 			dw kw_aget8, arr_screen_vt, var_ui_slotof_i, tmp0
 			dw kw_cpeqvv, tmp0, var_ui_slotof_t
-			dw kw_goto_iffalse_n, if157_1
+			dw kw_goto_iffalse_n, if158_1
 			dw kw_vtov, var_ui_slotof_i, var_ui_slotof_r
-if157_1:
+if158_1:
 
-			; Ui.cls 178: Next
-			dw kw_next1v_n, var_ui_slotof_i, for156_l, for156_t
-for156_e:
+			; Ui.cls 179: Next
+			dw kw_next1v_n, var_ui_slotof_i, for157_l, for157_t
+for157_e:
 
-			; Ui.cls 179: SlotOf = r
+			; Ui.cls 180: SlotOf = r
 			dw kw_vtov, var_ui_slotof_r, var_ui_slotof_slotof
 			dw p_ui_slotof_r
 
@@ -3146,64 +3157,64 @@ ntc_rg54:
 
 p_ui_drawall:
 
-			; Ui.cls 183: Layout
+			; Ui.cls 184: Layout
 			dw p_ui_layout_c
 
-			; Ui.cls 184: Cls
+			; Ui.cls 185: Cls
 			dw kw_cls
 
-			; Ui.cls 185: Screen.Forget
+			; Ui.cls 186: Screen.Forget
 			dw fn_screen_forget
 
-			; Ui.cls 186: DrawTitle
+			; Ui.cls 187: DrawTitle
 			dw p_ui_drawtitle_c
 
-			; Ui.cls 187: Select Case view
-			dw kw_vtov, var_ui_view, var_ui_drawall___sel158
+			; Ui.cls 188: Select Case view
+			dw kw_vtov, var_ui_view, var_ui_drawall___sel159
 
-			; Ui.cls 188: Case VPat
-			dw kw_cpeqvl, var_ui_drawall___sel158, 0
-			dw kw_goto_iffalse_n, sel158_1
-sel158_b1:
+			; Ui.cls 189: Case VPat
+			dw kw_cpeqvl, var_ui_drawall___sel159, 0
+			dw kw_goto_iffalse_n, sel159_1
+sel159_b1:
 
-			; Ui.cls 189: DrawPattern
+			; Ui.cls 190: DrawPattern
 			dw p_ui_drawpattern_c
 
-			; Ui.cls 190: Case VIns
-			dw sel158_e_go
-sel158_1:
-			dw kw_cpeqvl, var_ui_drawall___sel158, 1
-			dw kw_goto_iffalse_n, sel158_2
-sel158_b2:
+			; Ui.cls 191: Case VIns
+			dw sel159_e_go
+sel159_1:
+			dw kw_cpeqvl, var_ui_drawall___sel159, 1
+			dw kw_goto_iffalse_n, sel159_2
+sel159_b2:
 
-			; Ui.cls 191: DrawIns
+			; Ui.cls 192: DrawIns
 			dw p_ui_drawins_c
 
-			; Ui.cls 192: Case VOrd
-			dw sel158_e_go
-sel158_2:
-			dw kw_cpeqvl, var_ui_drawall___sel158, 2
-			dw kw_goto_iffalse_n, sel158_3
-sel158_b3:
+			; Ui.cls 193: Case VOrd
+			dw sel159_e_go
+sel159_2:
+			dw kw_cpeqvl, var_ui_drawall___sel159, 2
+			dw kw_goto_iffalse_n, sel159_3
+sel159_b3:
 
-			; Ui.cls 193: DrawOrd
+			; Ui.cls 194: DrawOrd
 			dw p_ui_draword_c
 
-			; Ui.cls 194: Case VHelp
-			dw sel158_e_go
-sel158_3:
-			dw kw_cpeqvl, var_ui_drawall___sel158, 3
-			dw kw_goto_iffalse_n, sel158_4
-sel158_b4:
+			; Ui.cls 195: Case VHelp
+			dw sel159_e_go
+sel159_3:
+			dw kw_cpeqvl, var_ui_drawall___sel159, 3
+			dw kw_goto_iffalse_n, sel159_4
+sel159_b4:
 
-			; Ui.cls 195: DrawHelp
+			; Ui.cls 196: DrawHelp
 			dw p_ui_drawhelp_c
 
-			; Ui.cls 196: End Select
-sel158_4:
-sel158_e:
+			; Ui.cls 197: End Select
+sel159_4:
+sel159_e:
 
-			; Ui.cls 197: DrawFKeys
+			; Ui.cls 198: DrawFKeys
 			dw p_ui_drawfkeys_c
 			dw p_ui_drawall_r
 
@@ -3219,18 +3230,18 @@ ntc_rg55:
 
 p_ui_drawtitle:
 
-			; Ui.cls 204: ln = " CYBORG SYNTHESIZER  " + Song.Title
+			; Ui.cls 205: ln = " CYBORG SYNTHESIZER  " + Song.Title
 			dw kw_strcpy, var_ui_ln, str52
 			dw kw_strcat, var_ui_ln, var_song_title
 
-			; Ui.cls 206: Screen.Text 0, 0, Left$(ln + Space$(80), 80), 1
+			; Ui.cls 207: Screen.Text 0, 0, Left$(ln + Space$(80), 80), 1
 			dw kw_strspace, stmp3, lit_80
 			dw kw_strcpy, stmp2, var_ui_ln
 			dw kw_strcat, stmp2, stmp3
 			dw kw_strleft, stmp2, stmp2, lit_80
 			dw fn_screen_text, lit_0, lit_0, stmp2, lit_1
 
-			; Ui.cls 207: DrawState
+			; Ui.cls 208: DrawState
 			dw p_ui_drawstate_c
 			dw p_ui_drawtitle_r
 
@@ -3246,39 +3257,39 @@ ntc_rg56:
 
 p_ui_drawstate:
 
-			; Ui.cls 212: If Player.Playing Then
-			dw kw_goto_ifzero_n, var_player_playing, if159_1
+			; Ui.cls 213: If Player.Playing Then
+			dw kw_goto_ifzero_n, var_player_playing, if160_1
 
-			; Ui.cls 213: ln = "PLAY"
+			; Ui.cls 214: ln = "PLAY"
 			dw kw_strcpy, var_ui_ln, str53
 
-			; Ui.cls 214: Else
-			dw if159_e_go
-if159_1:
-
-			; Ui.cls 215: ln = "STOP"
-			dw kw_strcpy, var_ui_ln, str54
-
-			; Ui.cls 216: End If
-if159_e:
-
-			; Ui.cls 217: If edit Then
-			dw kw_goto_ifzero_n, var_ui_edit, if160_1
-
-			; Ui.cls 218: ln = ln + " EDIT"
-			dw kw_strcat, var_ui_ln, str55
-
-			; Ui.cls 219: Else
+			; Ui.cls 215: Else
 			dw if160_e_go
 if160_1:
 
-			; Ui.cls 220: ln = ln + "     "
-			dw kw_strcat, var_ui_ln, str56
+			; Ui.cls 216: ln = "STOP"
+			dw kw_strcpy, var_ui_ln, str54
 
-			; Ui.cls 221: End If
+			; Ui.cls 217: End If
 if160_e:
 
-			; Ui.cls 222: Screen.Text 68, 0, ln, 1
+			; Ui.cls 218: If edit Then
+			dw kw_goto_ifzero_n, var_ui_edit, if161_1
+
+			; Ui.cls 219: ln = ln + " EDIT"
+			dw kw_strcat, var_ui_ln, str55
+
+			; Ui.cls 220: Else
+			dw if161_e_go
+if161_1:
+
+			; Ui.cls 221: ln = ln + "     "
+			dw kw_strcat, var_ui_ln, str56
+
+			; Ui.cls 222: End If
+if161_e:
+
+			; Ui.cls 223: Screen.Text 68, 0, ln, 1
 			dw fn_screen_text, lit_68, lit_0, var_ui_ln, lit_1
 			dw p_ui_drawstate_r
 
@@ -3294,58 +3305,58 @@ ntc_rg57:
 
 p_ui_drawfkeys:
 
-			; Ui.cls 226: Select Case view
-			dw kw_vtov, var_ui_view, var_ui_drawfkeys___sel161
+			; Ui.cls 227: Select Case view
+			dw kw_vtov, var_ui_view, var_ui_drawfkeys___sel162
 
-			; Ui.cls 227: Case VPat
-			dw kw_cpeqvl, var_ui_drawfkeys___sel161, 0
-			dw kw_goto_iffalse_n, sel161_1
-sel161_b1:
+			; Ui.cls 228: Case VPat
+			dw kw_cpeqvl, var_ui_drawfkeys___sel162, 0
+			dw kw_goto_iffalse_n, sel162_1
+sel162_b1:
 
-			; Ui.cls 228: ln = "CAPS+ P play R loop A pat I ins O song M mute S save L load H help"
+			; Ui.cls 229: ln = "CAPS+ P play R loop A pat I ins O song M mute S save L load H help"
 			dw kw_strcpy, var_ui_ln, str57
 
-			; Ui.cls 229: Case VIns
-			dw sel161_e_go
-sel161_1:
-			dw kw_cpeqvl, var_ui_drawfkeys___sel161, 1
-			dw kw_goto_iffalse_n, sel161_2
-sel161_b2:
+			; Ui.cls 230: Case VIns
+			dw sel162_e_go
+sel162_1:
+			dw kw_cpeqvl, var_ui_drawfkeys___sel162, 1
+			dw kw_goto_iffalse_n, sel162_2
+sel162_b2:
 
-			; Ui.cls 230: ln = "CAPS+ P play A pat I ins O song  UP/DOWN pick  LEFT/RIGHT turn"
+			; Ui.cls 231: ln = "CAPS+ P play A pat I ins O song  UP/DOWN pick  LEFT/RIGHT turn"
 			dw kw_strcpy, var_ui_ln, str58
 
-			; Ui.cls 231: Case VOrd
-			dw sel161_e_go
-sel161_2:
-			dw kw_cpeqvl, var_ui_drawfkeys___sel161, 2
-			dw kw_goto_iffalse_n, sel161_3
-sel161_b3:
+			; Ui.cls 232: Case VOrd
+			dw sel162_e_go
+sel162_2:
+			dw kw_cpeqvl, var_ui_drawfkeys___sel162, 2
+			dw kw_goto_iffalse_n, sel162_3
+sel162_b3:
 
-			; Ui.cls 232: ln = "CAPS+ P play A pat I ins  LEFT/RIGHT pattern  RETURN insert  DEL delete"
+			; Ui.cls 233: ln = "CAPS+ P play A pat I ins  LEFT/RIGHT pattern  RETURN insert  DEL delete"
 			dw kw_strcpy, var_ui_ln, str59
 
-			; Ui.cls 233: Case VHelp
-			dw sel161_e_go
-sel161_3:
-			dw kw_cpeqvl, var_ui_drawfkeys___sel161, 3
-			dw kw_goto_iffalse_n, sel161_4
-sel161_b4:
+			; Ui.cls 234: Case VHelp
+			dw sel162_e_go
+sel162_3:
+			dw kw_cpeqvl, var_ui_drawfkeys___sel162, 3
+			dw kw_goto_iffalse_n, sel162_4
+sel162_b4:
 
-			; Ui.cls 234: ln = "any key: back"
+			; Ui.cls 235: ln = "any key: back"
 			dw kw_strcpy, var_ui_ln, str60
 
-			; Ui.cls 235: Case Else
-			dw sel161_e_go
-sel161_4:
+			; Ui.cls 236: Case Else
+			dw sel162_e_go
+sel162_4:
 
-			; Ui.cls 236: ln = ""
+			; Ui.cls 237: ln = ""
 			dw kw_strcpy, var_ui_ln, str18
 
-			; Ui.cls 237: End Select
-sel161_e:
+			; Ui.cls 238: End Select
+sel162_e:
 
-			; Ui.cls 238: Screen.Text 0, 24, Left$(ln + Space$(80), 80), 1
+			; Ui.cls 239: Screen.Text 0, 24, Left$(ln + Space$(80), 80), 1
 			dw kw_strspace, stmp3, lit_80
 			dw kw_strcpy, stmp2, var_ui_ln
 			dw kw_strcat, stmp2, stmp3
@@ -3365,37 +3376,37 @@ ntc_rg58:
 
 p_ui_drawpattern:
 
-			; Ui.cls 242: Dim t As Integer
+			; Ui.cls 243: Dim t As Integer
 
-			; Ui.cls 243: Screen.Text 0, 1, "   ", 0
+			; Ui.cls 244: Screen.Text 0, 1, "   ", 0
 			dw fn_screen_text, lit_0, lit_1, str61, lit_0
 
-			; Ui.cls 244: For t = 0 To Screen.Nv - 1
+			; Ui.cls 245: For t = 0 To Screen.Nv - 1
 			dw kw_ztov, var_ui_drawpattern_t
-			dw kw_addl, var_screen_nv, -1, for162_l
-			dw kw_forupv_n, var_ui_drawpattern_t, for162_l, for162_e
-for162_t:
+			dw kw_addl, var_screen_nv, -1, for163_l
+			dw kw_forupv_n, var_ui_drawpattern_t, for163_l, for163_e
+for163_t:
 
-			; Ui.cls 245: DrawTrkName t
+			; Ui.cls 246: DrawTrkName t
 			dw p_ui_drawtrkname_c, var_ui_drawpattern_t
 
-			; Ui.cls 246: Next
-			dw kw_next1v_n, var_ui_drawpattern_t, for162_l, for162_t
-for162_e:
+			; Ui.cls 247: Next
+			dw kw_next1v_n, var_ui_drawpattern_t, for163_l, for163_t
+for163_e:
 
-			; Ui.cls 247: StartFill
+			; Ui.cls 248: StartFill
 			dw p_ui_startfill_c
 
-			; Ui.cls 248: Screen.MeterInit bw
+			; Ui.cls 249: Screen.MeterInit bw
 			dw p_screen_meterinit_c, var_ui_bw
 
-			; Ui.cls 249: Screen.Meters
+			; Ui.cls 250: Screen.Meters
 			dw fn_screen_meters
 
-			; Ui.cls 250: DrawInfo
+			; Ui.cls 251: DrawInfo
 			dw p_ui_drawinfo_c
 
-			; Ui.cls 251: shown = -1
+			; Ui.cls 252: shown = -1
 			dw kw_ltov, -1, var_ui_shown
 			dw p_ui_drawpattern_r
 
@@ -3411,24 +3422,24 @@ ntc_rg59:
 
 p_ui_flippage:
 
-			; Ui.cls 257: StartFill
+			; Ui.cls 258: StartFill
 			dw p_ui_startfill_c
 
-			; Ui.cls 258: If newpos Then                              ' the numbers of the info line only
-			dw kw_goto_ifzero_n, var_ui_flippage_newpos, if163_1
+			; Ui.cls 259: If newpos Then                              ' the numbers of the info line only
+			dw kw_goto_ifzero_n, var_ui_flippage_newpos, if164_1
 
-			; Ui.cls 259: Screen.Text 4, 20, rowLab(ordPos), 0
+			; Ui.cls 260: Screen.Text 4, 20, rowLab(ordPos), 0
 			dw kw_sget, arr_ui_rowlab, var_ui_ordpos, stmp2, 3
 			dw fn_screen_text, lit_4, lit_20, stmp2, lit_0
 
-			; Ui.cls 260: Screen.Text 14, 20, rowLab(ptn), 0
+			; Ui.cls 261: Screen.Text 14, 20, rowLab(ptn), 0
 			dw kw_sget, arr_ui_rowlab, var_ui_ptn, stmp2, 3
 			dw fn_screen_text, lit_14, lit_20, stmp2, lit_0
 
-			; Ui.cls 261: End If
-if163_1:
+			; Ui.cls 262: End If
+if164_1:
 
-			; Ui.cls 262: Screen.Text 21, 20, rowLab(curRow), 0
+			; Ui.cls 263: Screen.Text 21, 20, rowLab(curRow), 0
 			dw kw_sget, arr_ui_rowlab, var_ui_currow, stmp2, 3
 			dw fn_screen_text, lit_21, lit_20, stmp2, lit_0
 			dw p_ui_flippage_r
@@ -3445,13 +3456,13 @@ ntc_rg60:
 
 p_ui_startfill:
 
-			; Ui.cls 268: fillR = (curRow And 16) + ((curRow - 1) And 15)
+			; Ui.cls 269: fillR = (curRow And 16) + ((curRow - 1) And 15)
 			dw kw_andvl, var_ui_currow, 16, tmp0
 			dw kw_addl, var_ui_currow, -1, tmp1
 			dw kw_andvl, tmp1, 15, tmp1
 			dw kw_add, tmp0, tmp1, var_ui_fillr
 
-			; Ui.cls 269: fillN = 16
+			; Ui.cls 270: fillN = 16
 			dw kw_ltov, 16, var_ui_filln
 			dw p_ui_startfill_r
 
@@ -3467,42 +3478,42 @@ ntc_rg61:
 
 p_ui_fill:
 
-			; Ui.cls 273: Dim n As Integer
+			; Ui.cls 274: Dim n As Integer
 
-			; Ui.cls 274: If fillN > 0 Then
+			; Ui.cls 275: If fillN > 0 Then
 			dw kw_scpgtvl, var_ui_filln, 0
-			dw kw_goto_iffalse_n, if164_1
+			dw kw_goto_iffalse_n, if165_1
 
-			; Ui.cls 275: n = 16 - (fillR And 15)
+			; Ui.cls 276: n = 16 - (fillR And 15)
 			dw kw_andvl, var_ui_fillr, 15, tmp1
 			dw kw_sublv, 16, tmp1, var_ui_fill_n
 
-			; Ui.cls 276: If n > fillN Then n = fillN
+			; Ui.cls 277: If n > fillN Then n = fillN
 			dw kw_scpgtvv, var_ui_fill_n, var_ui_filln
-			dw kw_goto_iffalse_n, if165_1
+			dw kw_goto_iffalse_n, if166_1
 			dw kw_vtov, var_ui_filln, var_ui_fill_n
-if165_1:
+if166_1:
 
-			; Ui.cls 277: Screen.Slice = -1                   ' (Grid gives up when the song's row moves, or at the next frame)
+			; Ui.cls 278: Screen.Slice = -1                   ' (Grid gives up when the song's row moves, or at the next frame)
 			dw kw_ltov, -1, var_screen_slice
 
-			; Ui.cls 278: Screen.Grid pb, fillR, n, curRow, curTrk
+			; Ui.cls 279: Screen.Grid pb, fillR, n, curRow, curTrk
 			dw p_screen_grid_c, var_ui_pb, var_ui_fillr, var_ui_fill_n, var_ui_currow, var_ui_curtrk
 
-			; Ui.cls 279: Screen.Slice = 0
+			; Ui.cls 280: Screen.Slice = 0
 			dw kw_ztov, var_screen_slice
 
-			; Ui.cls 280: fillR = (curRow And 16) + ((fillR + Screen.Drawn) And 15)
+			; Ui.cls 281: fillR = (curRow And 16) + ((fillR + Screen.Drawn) And 15)
 			dw kw_andvl, var_ui_currow, 16, tmp0
 			dw kw_add, var_ui_fillr, var_screen_drawn, tmp1
 			dw kw_andvl, tmp1, 15, tmp1
 			dw kw_add, tmp0, tmp1, var_ui_fillr
 
-			; Ui.cls 281: fillN = fillN - Screen.Drawn
+			; Ui.cls 282: fillN = fillN - Screen.Drawn
 			dw kw_subvv, var_ui_filln, var_screen_drawn, var_ui_filln
 
-			; Ui.cls 282: End If
-if164_1:
+			; Ui.cls 283: End If
+if165_1:
 			dw p_ui_fill_r
 
 ntc_rg61_e:
@@ -3517,21 +3528,21 @@ ntc_rg62:
 
 p_ui_drawtrkname:
 
-			; Ui.cls 286: Dim v As Integer, m As Integer
+			; Ui.cls 287: Dim v As Integer, m As Integer
 
-			; Ui.cls 287: v = Screen.Vt(i)
+			; Ui.cls 288: v = Screen.Vt(i)
 			dw kw_aget8, arr_screen_vt, var_ui_drawtrkname_i, var_ui_drawtrkname_v
 
-			; Ui.cls 288: m = 0
+			; Ui.cls 289: m = 0
 			dw kw_ztov, var_ui_drawtrkname_m
 
-			; Ui.cls 289: If Player.Mute(v) Then m = 1
+			; Ui.cls 290: If Player.Mute(v) Then m = 1
 			dw kw_aget8, arr_player_mute, var_ui_drawtrkname_v, tmp0
-			dw kw_goto_ifzero_n, tmp0, if166_1
+			dw kw_goto_ifzero_n, tmp0, if167_1
 			dw kw_ltov, 1, var_ui_drawtrkname_m
-if166_1:
+if167_1:
 
-			; Ui.cls 290: Screen.Text Screen.Xc(i), 1, trkName(v), m
+			; Ui.cls 291: Screen.Text Screen.Xc(i), 1, trkName(v), m
 			dw kw_aget8, arr_screen_xc, var_ui_drawtrkname_i, tmp0
 			dw kw_sget, arr_ui_trkname, var_ui_drawtrkname_v, stmp2, 8
 			dw fn_screen_text, tmp0, lit_1, stmp2, var_ui_drawtrkname_m
@@ -3549,7 +3560,7 @@ ntc_rg63:
 
 p_ui_drawrow:
 
-			; Ui.cls 294: Screen.Grid pb, r, 1, curRow, curTrk
+			; Ui.cls 295: Screen.Grid pb, r, 1, curRow, curTrk
 			dw p_screen_grid_c, var_ui_pb, var_ui_drawrow_r, lit_1, var_ui_currow, var_ui_curtrk
 			dw p_ui_drawrow_r
 
@@ -3565,7 +3576,7 @@ ntc_rg64:
 
 p_ui_drawcell:
 
-			; Ui.cls 298: Screen.Grid pb, r, 1, curRow, curTrk
+			; Ui.cls 299: Screen.Grid pb, r, 1, curRow, curTrk
 			dw p_screen_grid_c, var_ui_pb, var_ui_drawcell_r, lit_1, var_ui_currow, var_ui_curtrk
 			dw p_ui_drawcell_r
 
@@ -3581,7 +3592,7 @@ ntc_rg65:
 
 p_ui_drawinfo:
 
-			; Ui.cls 303: ln = "ORD " + rowLab(ordPos) + "/" + rowLab(Song.OrdLen - 1) + " PAT " + rowLab(ptn) + " ROW " + rowLab(curRow)
+			; Ui.cls 304: ln = "ORD " + rowLab(ordPos) + "/" + rowLab(Song.OrdLen - 1) + " PAT " + rowLab(ptn) + " ROW " + rowLab(curRow)
 			dw kw_sget, arr_ui_rowlab, var_ui_ordpos, stmp1, 3
 			dw kw_strcpy, stmp0, str62
 			dw kw_strcat, stmp0, stmp1
@@ -3597,7 +3608,7 @@ p_ui_drawinfo:
 			dw kw_strcpy, var_ui_ln, stmp0
 			dw kw_strcat, var_ui_ln, stmp1
 
-			; Ui.cls 304: ln = ln + "  INS " + Mid$(hexd, curIns + 1, 1) + " VOL " + Mid$(hexd, curVol + 1, 1) + " OCT " + Str$(oct) + " STEP " + Str$(stp) + " SPEED " + Str$(Song.Speed)
+			; Ui.cls 305: ln = ln + "  INS " + Mid$(hexd, curIns + 1, 1) + " VOL " + Mid$(hexd, curVol + 1, 1) + " OCT " + Str$(oct) + " STEP " + Str$(stp) + " SPEED " + Str$(Song.Speed)
 			dw kw_strcpy, stmp0, var_ui_ln
 			dw kw_strcat, stmp0, str65
 			dw kw_addl, var_ui_curins, 1, tmp2
@@ -3619,14 +3630,14 @@ p_ui_drawinfo:
 			dw kw_strcpy, var_ui_ln, stmp0
 			dw kw_strcat, var_ui_ln, stmp1
 
-			; Ui.cls 305: Screen.Text 0, 20, Left$(ln + Space$(80), 80), 0
+			; Ui.cls 306: Screen.Text 0, 20, Left$(ln + Space$(80), 80), 0
 			dw kw_strspace, stmp3, lit_80
 			dw kw_strcpy, stmp2, var_ui_ln
 			dw kw_strcat, stmp2, stmp3
 			dw kw_strleft, stmp2, stmp2, lit_80
 			dw fn_screen_text, lit_0, lit_20, stmp2, lit_0
 
-			; Ui.cls 306: Screen.Text 0, 22, Left$(status + Space$(80), 80), 0
+			; Ui.cls 307: Screen.Text 0, 22, Left$(status + Space$(80), 80), 0
 			dw kw_strspace, stmp3, lit_80
 			dw kw_strcpy, stmp2, var_ui_status
 			dw kw_strcat, stmp2, stmp3
@@ -3646,30 +3657,30 @@ ntc_rg66:
 
 p_ui_drawins:
 
-			; Ui.cls 311: Dim p As Integer
+			; Ui.cls 312: Dim p As Integer
 
-			; Ui.cls 312: Screen.Text 2, 2, "INSTRUMENT " + Mid$(hexd, curIns + 1, 1), 0
+			; Ui.cls 313: Screen.Text 2, 2, "INSTRUMENT " + Mid$(hexd, curIns + 1, 1), 0
 			dw kw_addl, var_ui_curins, 1, tmp4
 			dw kw_strmid, stmp3, var_ui_hexd, tmp4, lit_1
 			dw kw_strcpy, stmp2, str70
 			dw kw_strcat, stmp2, stmp3
 			dw fn_screen_text, lit_2, lit_2, stmp2, lit_0
 
-			; Ui.cls 313: Screen.Text 2, 3, "(AY: wave bit 0 square, bit 3 noise;  SID: all four bits)", 0
+			; Ui.cls 314: Screen.Text 2, 3, "(AY: wave bit 0 square, bit 3 noise;  SID: all four bits)", 0
 			dw fn_screen_text, lit_2, lit_3, str71, lit_0
 
-			; Ui.cls 314: For p = 0 To 15
+			; Ui.cls 315: For p = 0 To 15
 			dw kw_ztov, var_ui_drawins_p
-for167_t:
+for168_t:
 
-			; Ui.cls 315: DrawParm p
+			; Ui.cls 316: DrawParm p
 			dw p_ui_drawparm_c, var_ui_drawins_p
 
-			; Ui.cls 316: Next
-			dw kw_next1l_n, var_ui_drawins_p, 15, for167_t
-for167_e:
+			; Ui.cls 317: Next
+			dw kw_next1l_n, var_ui_drawins_p, 15, for168_t
+for168_e:
 
-			; Ui.cls 317: Screen.Text 2, 20, Left$(HelpOf(parm) + Space$(78), 78), 0
+			; Ui.cls 318: Screen.Text 2, 20, Left$(HelpOf(parm) + Space$(78), 78), 0
 			dw p_ui_helpof_c, var_ui_parm
 			dw kw_strcpy, stmp2, var_ui_helpof_helpof
 			dw kw_strspace, stmp3, lit_78
@@ -3690,166 +3701,166 @@ ntc_rg67:
 
 p_ui_helpof:
 
-			; Ui.cls 321: Select Case p
-			dw kw_vtov, var_ui_helpof_p, var_ui_helpof___sel168
+			; Ui.cls 322: Select Case p
+			dw kw_vtov, var_ui_helpof_p, var_ui_helpof___sel169
 
-			; Ui.cls 322: Case 0
-			dw kw_cpeqvl, var_ui_helpof___sel168, 0
-			dw kw_goto_iffalse_n, sel168_1
-sel168_b1:
+			; Ui.cls 323: Case 0
+			dw kw_cpeqvl, var_ui_helpof___sel169, 0
+			dw kw_goto_iffalse_n, sel169_1
+sel169_b1:
 
-			; Ui.cls 326: HelpOf = "WAVE 1 pulse 2 saw 4 triangle 8 noise (add them up: SID); AY: any of 1 2 4 is a square"
+			; Ui.cls 327: HelpOf = "WAVE 1 pulse 2 saw 4 triangle 8 noise (add them up: SID); AY: any of 1 2 4 is a square"
 			dw kw_strcpy, var_ui_helpof_helpof, str72
 
-			; Ui.cls 328: Case 1
-			dw sel168_e_go
-sel168_1:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 1
-			dw kw_goto_iffalse_n, sel168_2
-sel168_b2:
+			; Ui.cls 329: Case 1
+			dw sel169_e_go
+sel169_1:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 1
+			dw kw_goto_iffalse_n, sel169_2
+sel169_b2:
 
-			; Ui.cls 329: HelpOf = "ATTACK 0 = at once ... 15 = slowest"
+			; Ui.cls 330: HelpOf = "ATTACK 0 = at once ... 15 = slowest"
 			dw kw_strcpy, var_ui_helpof_helpof, str73
 
-			; Ui.cls 330: Case 2
-			dw sel168_e_go
-sel168_2:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 2
-			dw kw_goto_iffalse_n, sel168_3
-sel168_b3:
+			; Ui.cls 331: Case 2
+			dw sel169_e_go
+sel169_2:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 2
+			dw kw_goto_iffalse_n, sel169_3
+sel169_b3:
 
-			; Ui.cls 331: HelpOf = "DECAY down to the sustain level, 0 = at once ... 15 = slowest"
+			; Ui.cls 332: HelpOf = "DECAY down to the sustain level, 0 = at once ... 15 = slowest"
 			dw kw_strcpy, var_ui_helpof_helpof, str74
 
-			; Ui.cls 332: Case 3
-			dw sel168_e_go
-sel168_3:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 3
-			dw kw_goto_iffalse_n, sel168_4
-sel168_b4:
+			; Ui.cls 333: Case 3
+			dw sel169_e_go
+sel169_3:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 3
+			dw kw_goto_iffalse_n, sel169_4
+sel169_b4:
 
-			; Ui.cls 333: HelpOf = "SUSTAN level held while the key is down 0-15"
+			; Ui.cls 334: HelpOf = "SUSTAN level held while the key is down 0-15"
 			dw kw_strcpy, var_ui_helpof_helpof, str75
 
-			; Ui.cls 334: Case 4
-			dw sel168_e_go
-sel168_4:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 4
-			dw kw_goto_iffalse_n, sel168_5
-sel168_b5:
+			; Ui.cls 335: Case 4
+			dw sel169_e_go
+sel169_4:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 4
+			dw kw_goto_iffalse_n, sel169_5
+sel169_b5:
 
-			; Ui.cls 335: HelpOf = "RELEAS fade after the note off, 0 = at once ... 15 = slowest"
+			; Ui.cls 336: HelpOf = "RELEAS fade after the note off, 0 = at once ... 15 = slowest"
 			dw kw_strcpy, var_ui_helpof_helpof, str76
 
-			; Ui.cls 336: Case 5
-			dw sel168_e_go
-sel168_5:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 5
-			dw kw_goto_iffalse_n, sel168_6
-sel168_b6:
+			; Ui.cls 337: Case 5
+			dw sel169_e_go
+sel169_5:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 5
+			dw kw_goto_iffalse_n, sel169_6
+sel169_b6:
 
-			; Ui.cls 340: HelpOf = "PULSE SID pulse width, 8 = half and half"
+			; Ui.cls 341: HelpOf = "PULSE SID pulse width, 8 = half and half"
 			dw kw_strcpy, var_ui_helpof_helpof, str77
 
-			; Ui.cls 342: Case 6
-			dw sel168_e_go
-sel168_6:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 6
-			dw kw_goto_iffalse_n, sel168_7
-sel168_b7:
+			; Ui.cls 343: Case 6
+			dw sel169_e_go
+sel169_6:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 6
+			dw kw_goto_iffalse_n, sel169_7
+sel169_b7:
 
-			; Ui.cls 343: HelpOf = "PWSWEP SID pulse width sweep: 8 = still, more = widening, less = narrowing"
+			; Ui.cls 344: HelpOf = "PWSWEP SID pulse width sweep: 8 = still, more = widening, less = narrowing"
 			dw kw_strcpy, var_ui_helpof_helpof, str78
 
-			; Ui.cls 344: Case 7
-			dw sel168_e_go
-sel168_7:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 7
-			dw kw_goto_iffalse_n, sel168_8
-sel168_b8:
+			; Ui.cls 345: Case 7
+			dw sel169_e_go
+sel169_7:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 7
+			dw kw_goto_iffalse_n, sel169_8
+sel169_b8:
 
-			; Ui.cls 345: HelpOf = "VIBDEP vibrato depth, 0 = off"
+			; Ui.cls 346: HelpOf = "VIBDEP vibrato depth, 0 = off"
 			dw kw_strcpy, var_ui_helpof_helpof, str79
 
-			; Ui.cls 346: Case 8
-			dw sel168_e_go
-sel168_8:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 8
-			dw kw_goto_iffalse_n, sel168_9
-sel168_b9:
+			; Ui.cls 347: Case 8
+			dw sel169_e_go
+sel169_8:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 8
+			dw kw_goto_iffalse_n, sel169_9
+sel169_b9:
 
-			; Ui.cls 347: HelpOf = "VIBRAT vibrato speed"
+			; Ui.cls 348: HelpOf = "VIBRAT vibrato speed"
 			dw kw_strcpy, var_ui_helpof_helpof, str80
 
-			; Ui.cls 348: Case 9
-			dw sel168_e_go
-sel168_9:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 9
-			dw kw_goto_iffalse_n, sel168_10
-sel168_b10:
+			; Ui.cls 349: Case 9
+			dw sel169_e_go
+sel169_9:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 9
+			dw kw_goto_iffalse_n, sel169_10
+sel169_b10:
 
-			; Ui.cls 349: HelpOf = "ARP 1 arpeggio: semitones above the note (the chord's 2nd note), 0 = no arpeggio"
+			; Ui.cls 350: HelpOf = "ARP 1 arpeggio: semitones above the note (the chord's 2nd note), 0 = no arpeggio"
 			dw kw_strcpy, var_ui_helpof_helpof, str81
 
-			; Ui.cls 350: Case 10
-			dw sel168_e_go
-sel168_10:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 10
-			dw kw_goto_iffalse_n, sel168_11
-sel168_b11:
+			; Ui.cls 351: Case 10
+			dw sel169_e_go
+sel169_10:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 10
+			dw kw_goto_iffalse_n, sel169_11
+sel169_b11:
 
-			; Ui.cls 351: HelpOf = "ARP 2 arpeggio: semitones above the note (the chord's 3rd note)"
+			; Ui.cls 352: HelpOf = "ARP 2 arpeggio: semitones above the note (the chord's 3rd note)"
 			dw kw_strcpy, var_ui_helpof_helpof, str82
 
-			; Ui.cls 352: Case 11
-			dw sel168_e_go
-sel168_11:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 11
-			dw kw_goto_iffalse_n, sel168_12
-sel168_b12:
+			; Ui.cls 353: Case 11
+			dw sel169_e_go
+sel169_11:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 11
+			dw kw_goto_iffalse_n, sel169_12
+sel169_b12:
 
-			; Ui.cls 353: HelpOf = "NOISE noise period 0-31 when the wave has noise (AY: one noise generator a chip); SID, WAVE 0: drum 1-7"
+			; Ui.cls 354: HelpOf = "NOISE noise period 0-31 when the wave has noise (AY: one noise generator a chip); SID, WAVE 0: drum 1-7"
 			dw kw_strcpy, var_ui_helpof_helpof, str83
 
-			; Ui.cls 354: Case 12
-			dw sel168_e_go
-sel168_12:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 12
-			dw kw_goto_iffalse_n, sel168_13
-sel168_b13:
+			; Ui.cls 355: Case 12
+			dw sel169_e_go
+sel169_12:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 12
+			dw kw_goto_iffalse_n, sel169_13
+sel169_b13:
 
-			; Ui.cls 358: HelpOf = "CUTOFF SID filter cutoff"
+			; Ui.cls 359: HelpOf = "CUTOFF SID filter cutoff"
 			dw kw_strcpy, var_ui_helpof_helpof, str84
 
-			; Ui.cls 360: Case 13
-			dw sel168_e_go
-sel168_13:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 13
-			dw kw_goto_iffalse_n, sel168_14
-sel168_b14:
+			; Ui.cls 361: Case 13
+			dw sel169_e_go
+sel169_13:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 13
+			dw kw_goto_iffalse_n, sel169_14
+sel169_b14:
 
-			; Ui.cls 364: HelpOf = "RESON SID filter resonance"
+			; Ui.cls 365: HelpOf = "RESON SID filter resonance"
 			dw kw_strcpy, var_ui_helpof_helpof, str85
 
-			; Ui.cls 366: Case 14
-			dw sel168_e_go
-sel168_14:
-			dw kw_cpeqvl, var_ui_helpof___sel168, 14
-			dw kw_goto_iffalse_n, sel168_15
-sel168_b15:
+			; Ui.cls 367: Case 14
+			dw sel169_e_go
+sel169_14:
+			dw kw_cpeqvl, var_ui_helpof___sel169, 14
+			dw kw_goto_iffalse_n, sel169_15
+sel169_b15:
 
-			; Ui.cls 370: HelpOf = "FILTER SID filter: 0 off  1 low pass  2 band pass  3 high pass"
+			; Ui.cls 371: HelpOf = "FILTER SID filter: 0 off  1 low pass  2 band pass  3 high pass"
 			dw kw_strcpy, var_ui_helpof_helpof, str86
 
-			; Ui.cls 372: Case Else
-			dw sel168_e_go
-sel168_15:
+			; Ui.cls 373: Case Else
+			dw sel169_e_go
+sel169_15:
 
-			; Ui.cls 376: HelpOf = "SLIDE the pitch starts higher and falls: how far, 0 = none; 16-31 fast, deeper on the SID"
+			; Ui.cls 377: HelpOf = "SLIDE the pitch starts higher and falls: how far, 0 = none; 16-31 fast, deeper on the SID"
 			dw kw_strcpy, var_ui_helpof_helpof, str87
 
-			; Ui.cls 378: End Select
-sel168_e:
+			; Ui.cls 379: End Select
+sel169_e:
 			dw p_ui_helpof_r
 
 ntc_rg67_e:
@@ -3864,59 +3875,59 @@ ntc_rg68:
 
 p_ui_drawparm:
 
-			; Ui.cls 382: Dim x As Integer, y As Integer, v As Integer, a As Integer, pix As Integer
+			; Ui.cls 383: Dim x As Integer, y As Integer, v As Integer, a As Integer, pix As Integer
 
-			; Ui.cls 383: x = 2
+			; Ui.cls 384: x = 2
 			dw kw_ltov, 2, var_ui_drawparm_x
 
-			; Ui.cls 384: y = 5 + (p And 7) * 2
+			; Ui.cls 385: y = 5 + (p And 7) * 2
 			dw kw_andvl, var_ui_drawparm_p, 7, tmp1
 			dw kw_2x, tmp1, tmp1
 			dw kw_addl, tmp1, 5, var_ui_drawparm_y
 
-			; Ui.cls 385: If p >= 8 Then x = 42
+			; Ui.cls 386: If p >= 8 Then x = 42
 			dw kw_scpgevl, var_ui_drawparm_p, 8
-			dw kw_goto_iffalse_n, if169_1
+			dw kw_goto_iffalse_n, if170_1
 			dw kw_ltov, 42, var_ui_drawparm_x
-if169_1:
+if170_1:
 
-			; Ui.cls 386: v = Song.Ins(curIns * 16 + p)
+			; Ui.cls 387: v = Song.Ins(curIns * 16 + p)
 			dw kw_mulvl, var_ui_curins, 16, tmp0
 			dw kw_add, tmp0, var_ui_drawparm_p, tmp0
 			dw kw_aget8, arr_song_ins, tmp0, var_ui_drawparm_v
 
-			; Ui.cls 387: a = 0
+			; Ui.cls 388: a = 0
 			dw kw_ztov, var_ui_drawparm_a
 
-			; Ui.cls 388: If p = parm Then a = 1
+			; Ui.cls 389: If p = parm Then a = 1
 			dw kw_cpeqvv, var_ui_drawparm_p, var_ui_parm
-			dw kw_goto_iffalse_n, if170_1
+			dw kw_goto_iffalse_n, if171_1
 			dw kw_ltov, 1, var_ui_drawparm_a
-if170_1:
+if171_1:
 
-			; Ui.cls 389: Screen.Text x, y, pname(p), a
+			; Ui.cls 390: Screen.Text x, y, pname(p), a
 			dw kw_sget, arr_ui_pname, var_ui_drawparm_p, stmp2, 7
 			dw fn_screen_text, var_ui_drawparm_x, var_ui_drawparm_y, stmp2, var_ui_drawparm_a
 
-			; Ui.cls 390: Screen.Text x + 7, y, Left$(Str$(v) + "  ", 3), 0
+			; Ui.cls 391: Screen.Text x + 7, y, Left$(Str$(v) + "  ", 3), 0
 			dw kw_addl, var_ui_drawparm_x, 7, tmp0
 			dw kw_strstr, stmp2, var_ui_drawparm_v
 			dw kw_strcat, stmp2, str88
 			dw kw_strleft, stmp2, stmp2, lit_3
 			dw fn_screen_text, tmp0, var_ui_drawparm_y, stmp2, lit_0
 
-			; Ui.cls 391: pix = 0
+			; Ui.cls 392: pix = 0
 			dw kw_ztov, var_ui_drawparm_pix
 
-			; Ui.cls 392: If v > 0 Then pix = (v * 64) \ pmax(p)
+			; Ui.cls 393: If v > 0 Then pix = (v * 64) \ pmax(p)
 			dw kw_scpgtvl, var_ui_drawparm_v, 0
-			dw kw_goto_iffalse_n, if171_1
+			dw kw_goto_iffalse_n, if172_1
 			dw kw_mulvl, var_ui_drawparm_v, 64, tmp0
 			dw kw_aget8, arr_ui_pmax, var_ui_drawparm_p, tmp1
 			dw kw_divvv, tmp0, tmp1, var_ui_drawparm_pix
-if171_1:
+if172_1:
 
-			; Ui.cls 393: Screen.Bar x + 11, y, 8, pix, 0
+			; Ui.cls 394: Screen.Bar x + 11, y, 8, pix, 0
 			dw kw_addl, var_ui_drawparm_x, 11, tmp0
 			dw p_screen_bar_c, tmp0, var_ui_drawparm_y, lit_8, var_ui_drawparm_pix, lit_0
 			dw p_ui_drawparm_r
@@ -3933,29 +3944,29 @@ ntc_rg69:
 
 p_ui_draword:
 
-			; Ui.cls 397: Dim i As Integer, x As Integer, y As Integer, a As Integer
+			; Ui.cls 398: Dim i As Integer, x As Integer, y As Integer, a As Integer
 
-			; Ui.cls 398: Screen.Text 2, 2, "SONG ORDER  (a pattern number at each position)   SPEED " + Str$(Song.Speed) + " frames a row", 0
+			; Ui.cls 399: Screen.Text 2, 2, "SONG ORDER  (a pattern number at each position)   SPEED " + Str$(Song.Speed) + " frames a row", 0
 			dw kw_strstr, stmp3, var_song_speed
 			dw kw_strcpy, stmp2, str89
 			dw kw_strcat, stmp2, stmp3
 			dw kw_strcat, stmp2, str90
 			dw fn_screen_text, lit_2, lit_2, stmp2, lit_0
 
-			; Ui.cls 399: For i = 0 To Song.OrdLen - 1
+			; Ui.cls 400: For i = 0 To Song.OrdLen - 1
 			dw kw_ztov, var_ui_draword_i
-			dw kw_addl, var_song_ordlen, -1, for172_l
-			dw kw_forupv_n, var_ui_draword_i, for172_l, for172_e
-for172_t:
+			dw kw_addl, var_song_ordlen, -1, for173_l
+			dw kw_forupv_n, var_ui_draword_i, for173_l, for173_e
+for173_t:
 
-			; Ui.cls 400: DrawOrdPos i
+			; Ui.cls 401: DrawOrdPos i
 			dw p_ui_drawordpos_c, var_ui_draword_i
 
-			; Ui.cls 401: Next
-			dw kw_next1v_n, var_ui_draword_i, for172_l, for172_t
-for172_e:
+			; Ui.cls 402: Next
+			dw kw_next1v_n, var_ui_draword_i, for173_l, for173_t
+for173_e:
 
-			; Ui.cls 402: Screen.Text 2, 20, "LEFT/RIGHT pattern at position, RETURN adds a position, DEL removes it", 0
+			; Ui.cls 403: Screen.Text 2, 20, "LEFT/RIGHT pattern at position, RETURN adds a position, DEL removes it", 0
 			dw fn_screen_text, lit_2, lit_20, str91, lit_0
 			dw p_ui_draword_r
 
@@ -3971,28 +3982,28 @@ ntc_rg70:
 
 p_ui_drawordpos:
 
-			; Ui.cls 406: Dim x As Integer, y As Integer, a As Integer
+			; Ui.cls 407: Dim x As Integer, y As Integer, a As Integer
 
-			; Ui.cls 407: x = 2 + (i And 15) * 4
+			; Ui.cls 408: x = 2 + (i And 15) * 4
 			dw kw_andvl, var_ui_drawordpos_i, 15, tmp1
 			dw kw_4x, tmp1, tmp1
 			dw kw_addl, tmp1, 2, var_ui_drawordpos_x
 
-			; Ui.cls 408: y = 5 + (i \ 16) * 2
+			; Ui.cls 409: y = 5 + (i \ 16) * 2
 			dw kw_divvl, var_ui_drawordpos_i, 16, tmp1
 			dw kw_2x, tmp1, tmp1
 			dw kw_addl, tmp1, 5, var_ui_drawordpos_y
 
-			; Ui.cls 409: a = 0
+			; Ui.cls 410: a = 0
 			dw kw_ztov, var_ui_drawordpos_a
 
-			; Ui.cls 410: If i = ordPos Then a = 1
+			; Ui.cls 411: If i = ordPos Then a = 1
 			dw kw_cpeqvv, var_ui_drawordpos_i, var_ui_ordpos
-			dw kw_goto_iffalse_n, if173_1
+			dw kw_goto_iffalse_n, if174_1
 			dw kw_ltov, 1, var_ui_drawordpos_a
-if173_1:
+if174_1:
 
-			; Ui.cls 411: Screen.Text x, y, rowLab(Song.Ord(i)), a
+			; Ui.cls 412: Screen.Text x, y, rowLab(Song.Ord(i)), a
 			dw kw_aget8, arr_song_ord, var_ui_drawordpos_i, tmp2
 			dw kw_sget, arr_ui_rowlab, tmp2, stmp2, 3
 			dw fn_screen_text, var_ui_drawordpos_x, var_ui_drawordpos_y, stmp2, var_ui_drawordpos_a
@@ -4010,37 +4021,37 @@ ntc_rg71:
 
 p_ui_drawhelp:
 
-			; Ui.cls 419: Screen.Text 2, 2, "CYBORG SYNTHESIZER for the ZX Spectrum Next", 0
+			; Ui.cls 420: Screen.Text 2, 2, "CYBORG SYNTHESIZER for the ZX Spectrum Next", 0
 			dw fn_screen_text, lit_2, lit_2, str92, lit_0
 
-			; Ui.cls 420: Screen.Text 2, 3, "12 voices: 3 TurboSound AYs (9) + 3 soft SIDs made in software (DAC)", 0
+			; Ui.cls 421: Screen.Text 2, 3, "12 voices: 3 TurboSound AYs (9) + 3 soft SIDs made in software (DAC)", 0
 			dw fn_screen_text, lit_2, lit_3, str93, lit_0
 
-			; Ui.cls 422: Screen.Text 2, 5, "PIANO   Z S X D C V G B H N J M = octave, Q 2 W 3 E R 5 T 6 Y 7 U I = above", 0
+			; Ui.cls 423: Screen.Text 2, 5, "PIANO   Z S X D C V G B H N J M = octave, Q 2 W 3 E R 5 T 6 Y 7 U I = above", 0
 			dw fn_screen_text, lit_2, lit_5, str94, lit_0
 
-			; Ui.cls 423: Screen.Text 2, 6, "        SYM+N M octave   SYM+Y U instrument   SYM+J H volume", 0
+			; Ui.cls 424: Screen.Text 2, 6, "        SYM+N M octave   SYM+Y U instrument   SYM+J H volume", 0
 			dw fn_screen_text, lit_2, lit_6, str95, lit_0
 
-			; Ui.cls 424: Screen.Text 2, 8, "CURSOR  CAPS+5 6 7 8 move, CAPS+1 next track, SYM+CAPS+UP/DOWN order", 0
+			; Ui.cls 425: Screen.Text 2, 8, "CURSOR  CAPS+5 6 7 8 move, CAPS+1 next track, SYM+CAPS+UP/DOWN order", 0
 			dw fn_screen_text, lit_2, lit_8, str96, lit_0
 
-			; Ui.cls 425: Screen.Text 2, 9, "EDIT    SPACE entry on/off, CAPS+C note off, CAPS+0 clears a cell", 0
+			; Ui.cls 426: Screen.Text 2, 9, "EDIT    SPACE entry on/off, CAPS+C note off, CAPS+0 clears a cell", 0
 			dw fn_screen_text, lit_2, lit_9, str97, lit_0
 
-			; Ui.cls 426: Screen.Text 2, 11, "PLAY    CAPS+P play / stop, CAPS+R loop (both follow); CAPS+ENTER plain player", 0
+			; Ui.cls 427: Screen.Text 2, 11, "PLAY    CAPS+P play / stop, CAPS+R loop (both follow); CAPS+ENTER plain player", 0
 			dw fn_screen_text, lit_2, lit_11, str98, lit_0
 
-			; Ui.cls 427: Screen.Text 2, 12, "VIEWS   CAPS+A pattern  I instrument  O order  M mute track  H help", 0
+			; Ui.cls 428: Screen.Text 2, 12, "VIEWS   CAPS+A pattern  I instrument  O order  M mute track  H help", 0
 			dw fn_screen_text, lit_2, lit_12, str99, lit_0
 
-			; Ui.cls 428: Screen.Text 2, 13, "FILES   CAPS+S save  CAPS+L load  (NAME.CYS, current SD folder)", 0
+			; Ui.cls 429: Screen.Text 2, 13, "FILES   CAPS+S save  CAPS+L load  (NAME.CYS, current SD folder)", 0
 			dw fn_screen_text, lit_2, lit_13, str100, lit_0
 
-			; Ui.cls 429: Screen.Text 2, 14, "NEW     CAPS+N twice = an empty song", 0
+			; Ui.cls 430: Screen.Text 2, 14, "NEW     CAPS+N twice = an empty song", 0
 			dw fn_screen_text, lit_2, lit_14, str101, lit_0
 
-			; Ui.cls 430: Screen.Text 2, 16, "SYM = Symbol Shift, CAPS = Caps Shift  (PC: Ctrl = SYM, Shift = CAPS)", 0
+			; Ui.cls 431: Screen.Text 2, 16, "SYM = Symbol Shift, CAPS = Caps Shift  (PC: Ctrl = SYM, Shift = CAPS)", 0
 			dw fn_screen_text, lit_2, lit_16, str102, lit_0
 			dw p_ui_drawhelp_r
 
@@ -4051,83 +4062,40 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg72:
 ; ============================================================
-; sub follow (normal mode)
+; sub songend (normal mode)
 ; ============================================================
 
-p_ui_follow:
+p_ui_songend:
 
-			; Ui.cls 436: Dim r As Integer
-
-			; Ui.cls 437: If Player.Playing Then
-			dw kw_goto_ifzero_n, var_player_playing, if174_1
+			; Ui.cls 437: Player.Stop
+			dw p_player_stop_c
 
 			; Ui.cls 438: If view = VPat Then
 			dw kw_cpeqvl, var_ui_view, 0
 			dw kw_goto_iffalse_n, if175_1
 
-			; Ui.cls 439: If Player.Pos <> ordPos Or ((Player.Row And 16) <> (curRow And 16)) Then
-			dw kw_cpnevv, var_player_pos, var_ui_ordpos
-			dw kw_ftov, tmp0
-			dw kw_andvl, var_player_row, 16, tmp1
-			dw kw_andvl, var_ui_currow, 16, tmp2
-			dw kw_cpnevv, tmp1, tmp2
-			dw kw_ftov, tmp1
-			dw kw_orvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if176_1
-
-			; Ui.cls 440: r = 0
-			dw kw_ztov, var_ui_follow_r
-
-			; Ui.cls 441: If Player.Pos <> ordPos Then r = 1
-			dw kw_cpnevv, var_player_pos, var_ui_ordpos
-			dw kw_goto_iffalse_n, if177_1
-			dw kw_ltov, 1, var_ui_follow_r
-if177_1:
-
-			; Ui.cls 442: ordPos = Player.Pos
+			; Ui.cls 439: ordPos = Player.Pos
 			dw kw_vtov, var_player_pos, var_ui_ordpos
 
-			; Ui.cls 443: SetPattern
+			; Ui.cls 440: curRow = 0
+			dw kw_ztov, var_ui_currow
+
+			; Ui.cls 441: SetPattern
 			dw p_ui_setpattern_c
 
-			; Ui.cls 444: curRow = Player.Row
-			dw kw_vtov, var_player_row, var_ui_currow
+			; Ui.cls 442: DrawAll
+			dw p_ui_drawall_c
 
-			; Ui.cls 445: FlipPage r
-			dw p_ui_flippage_c, var_ui_follow_r
-
-			; Ui.cls 446: ElseIf Player.Row <> curRow Then
-			dw if176_e_go
-if176_1:
-			dw kw_cpnevv, var_player_row, var_ui_currow
-			dw kw_goto_iffalse_n, if176_2
-
-			; Ui.cls 447: r = curRow
-			dw kw_vtov, var_ui_currow, var_ui_follow_r
-
-			; Ui.cls 448: curRow = Player.Row
-			dw kw_vtov, var_player_row, var_ui_currow
-
-			; Ui.cls 449: DrawRow r
-			dw p_ui_drawrow_c, var_ui_follow_r
-
-			; Ui.cls 450: DrawRow curRow
-			dw p_ui_drawrow_c, var_ui_currow
-
-			; Ui.cls 451: Screen.Text 21, 20, rowLab(curRow), 0       ' only the row number of the info line
-			dw kw_sget, arr_ui_rowlab, var_ui_currow, stmp2, 3
-			dw fn_screen_text, lit_21, lit_20, stmp2, lit_0
-
-			; Ui.cls 452: End If
-if176_2:
-if176_e:
-
-			; Ui.cls 453: End If
+			; Ui.cls 443: Else
+			dw if175_e_go
 if175_1:
 
-			; Ui.cls 454: End If
-if174_1:
-			dw p_ui_follow_r
+			; Ui.cls 444: DrawState
+			dw p_ui_drawstate_c
+
+			; Ui.cls 445: End If
+if175_e:
+			dw p_ui_songend_r
 
 ntc_rg72_e:
 			IF ($ < 65536) && (ntc_rg73_e - ntc_rg73 + $ > 47616)	; fwdref-ok
@@ -4136,34 +4104,119 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg73:
 ; ============================================================
+; sub follow (normal mode)
+; ============================================================
+
+p_ui_follow:
+
+			; Ui.cls 450: Dim r As Integer
+
+			; Ui.cls 451: If Player.Playing Then
+			dw kw_goto_ifzero_n, var_player_playing, if176_1
+
+			; Ui.cls 452: If view = VPat Then
+			dw kw_cpeqvl, var_ui_view, 0
+			dw kw_goto_iffalse_n, if177_1
+
+			; Ui.cls 453: If Player.Pos <> ordPos Or ((Player.Row And 16) <> (curRow And 16)) Then
+			dw kw_cpnevv, var_player_pos, var_ui_ordpos
+			dw kw_ftov, tmp0
+			dw kw_andvl, var_player_row, 16, tmp1
+			dw kw_andvl, var_ui_currow, 16, tmp2
+			dw kw_cpnevv, tmp1, tmp2
+			dw kw_ftov, tmp1
+			dw kw_orvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if178_1
+
+			; Ui.cls 454: r = 0
+			dw kw_ztov, var_ui_follow_r
+
+			; Ui.cls 455: If Player.Pos <> ordPos Then r = 1
+			dw kw_cpnevv, var_player_pos, var_ui_ordpos
+			dw kw_goto_iffalse_n, if179_1
+			dw kw_ltov, 1, var_ui_follow_r
+if179_1:
+
+			; Ui.cls 456: ordPos = Player.Pos
+			dw kw_vtov, var_player_pos, var_ui_ordpos
+
+			; Ui.cls 457: SetPattern
+			dw p_ui_setpattern_c
+
+			; Ui.cls 458: curRow = Player.Row
+			dw kw_vtov, var_player_row, var_ui_currow
+
+			; Ui.cls 459: FlipPage r
+			dw p_ui_flippage_c, var_ui_follow_r
+
+			; Ui.cls 460: ElseIf Player.Row <> curRow Then
+			dw if178_e_go
+if178_1:
+			dw kw_cpnevv, var_player_row, var_ui_currow
+			dw kw_goto_iffalse_n, if178_2
+
+			; Ui.cls 461: r = curRow
+			dw kw_vtov, var_ui_currow, var_ui_follow_r
+
+			; Ui.cls 462: curRow = Player.Row
+			dw kw_vtov, var_player_row, var_ui_currow
+
+			; Ui.cls 463: DrawRow r
+			dw p_ui_drawrow_c, var_ui_follow_r
+
+			; Ui.cls 464: DrawRow curRow
+			dw p_ui_drawrow_c, var_ui_currow
+
+			; Ui.cls 465: Screen.Text 21, 20, rowLab(curRow), 0       ' only the row number of the info line
+			dw kw_sget, arr_ui_rowlab, var_ui_currow, stmp2, 3
+			dw fn_screen_text, lit_21, lit_20, stmp2, lit_0
+
+			; Ui.cls 466: End If
+if178_2:
+if178_e:
+
+			; Ui.cls 467: End If
+if177_1:
+
+			; Ui.cls 468: End If
+if176_1:
+			dw p_ui_follow_r
+
+ntc_rg73_e:
+			IF ($ < 65536) && (ntc_rg74_e - ntc_rg74 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg74:
+; ============================================================
 ; sub realplay (normal mode)
 ; ============================================================
 
 p_ui_realplay:
 
-			; Ui.cls 462: If Player.Playing Then Player.Stop
-			dw kw_goto_ifzero_n, var_player_playing, if178_1
+			; Ui.cls 476: If Player.Playing Then Player.Stop
+			dw kw_goto_ifzero_n, var_player_playing, if180_1
 			dw p_player_stop_c
-if178_1:
+if180_1:
 
-			; Ui.cls 463: Cls
+			; Ui.cls 477: Cls
 			dw kw_cls
 
-			; Ui.cls 464: Screen.Text 0, 10, Space$(80), 1
+			; Ui.cls 478: Screen.Text 0, 10, Space$(80), 1
 			dw kw_strspace, stmp2, lit_80
 			dw fn_screen_text, lit_0, lit_10, stmp2, lit_1
 
-			; Ui.cls 465: Screen.Text 27, 11, "  PLAYING  -  ESC TO STOP  ", 1
+			; Ui.cls 479: Screen.Text 27, 11, "  PLAYING  -  ESC TO STOP  ", 1
 			dw fn_screen_text, lit_27, lit_11, str103, lit_1
 
-			; Ui.cls 466: Screen.Text 0, 12, Space$(80), 1
+			; Ui.cls 480: Screen.Text 0, 12, Space$(80), 1
 			dw kw_strspace, stmp2, lit_80
 			dw fn_screen_text, lit_0, lit_12, stmp2, lit_1
 
-			; Ui.cls 467: Screen.Text 24, 16, "ESC = CAPS+SPACE", 0
+			; Ui.cls 481: Screen.Text 24, 16, "ESC = CAPS+SPACE", 0
 			dw fn_screen_text, lit_24, lit_16, str104, lit_0
 
-			; Ui.cls 468: Screen.Text 36, 14, "ORD " + Mid$(hexd, (ordPos \ 16) + 1, 1) + Mid$(hexd, (ordPos And 15) + 1, 1), 0
+			; Ui.cls 482: Screen.Text 36, 14, "ORD " + Mid$(hexd, (ordPos \ 16) + 1, 1) + Mid$(hexd, (ordPos And 15) + 1, 1), 0
 			dw kw_divvl, var_ui_ordpos, 16, tmp4
 			dw kw_inc, tmp4
 			dw kw_strmid, stmp3, var_ui_hexd, tmp4, lit_1
@@ -4175,90 +4228,27 @@ if178_1:
 			dw kw_strcat, stmp2, stmp3
 			dw fn_screen_text, lit_36, lit_14, stmp2, lit_0
 
-			; Ui.cls 469: Player.Play ordPos, 0
+			; Ui.cls 483: Player.Play ordPos, 0
 			dw p_player_play_c, var_ui_ordpos, lit_0
 
-			; Ui.cls 470: Player.PlainRun                     ' <--- the assembler player owns the machine until Esc or the song's end
+			; Ui.cls 484: Player.PlainRun                     ' <--- the assembler player owns the machine until Esc or the song's end
 			dw fn_player_plainrun
 
-			; Ui.cls 471: ordPos = Player.Pos
+			; Ui.cls 485: ordPos = Player.Pos
 			dw kw_vtov, var_player_pos, var_ui_ordpos
 
-			; Ui.cls 472: curRow = Player.Row
+			; Ui.cls 486: curRow = Player.Row                 ' (at the song's end: where it was started from, row 0)
 			dw kw_vtov, var_player_row, var_ui_currow
 
-			; Ui.cls 473: Player.Stop
+			; Ui.cls 487: Player.Stop
 			dw p_player_stop_c
 
-			; Ui.cls 474: SetPattern
+			; Ui.cls 488: SetPattern
 			dw p_ui_setpattern_c
 
-			; Ui.cls 475: DrawAll
+			; Ui.cls 489: DrawAll
 			dw p_ui_drawall_c
 			dw p_ui_realplay_r
-
-ntc_rg73_e:
-			IF ($ < 65536) && (ntc_rg74_e - ntc_rg74 + $ > 47616)	; fwdref-ok
-			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
-ntc_oom = 1		; (said once: the parts after this one reach it too)
-			ENDIF
-ntc_rg74:
-; ============================================================
-; function rep (normal mode)
-; ============================================================
-
-p_ui_rep:
-
-			; Ui.cls 482: Dim r As Integer
-
-			; Ui.cls 483: r = 0
-			dw kw_ztov, var_ui_rep_r
-
-			; Ui.cls 484: If Kbd.Held(key) Then
-			dw fn_kbd_held, var_ui_rep_key, var_kbd_held_held
-			dw kw_goto_ifzero_n, var_kbd_held_held, if179_1
-
-			; Ui.cls 485: repc(n) = repc(n) + 1
-			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp1
-			dw kw_inc, tmp1
-			dw kw_aset, arr_ui_repc, var_ui_rep_n, tmp1
-
-			; Ui.cls 486: If repc(n) = 1 Then r = -1
-			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp0
-			dw kw_cpeqvl, tmp0, 1
-			dw kw_goto_iffalse_n, if180_1
-			dw kw_ltov, -1, var_ui_rep_r
-if180_1:
-
-			; Ui.cls 487: If repc(n) > 12 Then
-			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp0
-			dw kw_scpgtvl, tmp0, 12
-			dw kw_goto_iffalse_n, if179_e
-
-			; Ui.cls 488: If (repc(n) Mod 3) = 0 Then r = -1
-			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp0
-			dw kw_modvl, tmp0, 3, tmp0
-			dw kw_cpeqvl, tmp0, 0
-			dw kw_goto_iffalse_n, if179_e
-			dw kw_ltov, -1, var_ui_rep_r
-if182_1:
-
-			; Ui.cls 489: End If
-if181_1:
-
-			; Ui.cls 490: Else
-			dw if179_e_go
-if179_1:
-
-			; Ui.cls 491: repc(n) = 0
-			dw kw_asetl, arr_ui_repc, var_ui_rep_n, 0
-
-			; Ui.cls 492: End If
-if179_e:
-
-			; Ui.cls 493: Rep = r
-			dw kw_vtov, var_ui_rep_r, var_ui_rep_rep
-			dw p_ui_rep_r
 
 ntc_rg74_e:
 			IF ($ < 65536) && (ntc_rg75_e - ntc_rg75 + $ > 47616)	; fwdref-ok
@@ -4267,221 +4257,61 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg75:
 ; ============================================================
-; sub handlekeys (normal mode)
+; function rep (normal mode)
 ; ============================================================
 
-p_ui_handlekeys:
+p_ui_rep:
 
-			; Ui.cls 497: Dim shift As Integer
+			; Ui.cls 496: Dim r As Integer
 
-			; Ui.cls 498: shift = Kbd.Held(Kbd.KShift)
-			dw fn_kbd_held, lit_21, var_ui_handlekeys_shift
+			; Ui.cls 497: r = 0
+			dw kw_ztov, var_ui_rep_r
 
-			; Ui.cls 500: If Kbd.Hit(Kbd.KF3) Then SetView VPat
-			dw fn_kbd_hit, lit_5, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if183_1
-			dw p_ui_setview_c, lit_0
-if183_1:
+			; Ui.cls 498: If Kbd.Held(key) Then
+			dw fn_kbd_held, var_ui_rep_key, var_kbd_held_held
+			dw kw_goto_ifzero_n, var_kbd_held_held, if181_1
 
-			; Ui.cls 501: If Kbd.Hit(Kbd.KF4) Then SetView VIns
-			dw fn_kbd_hit, lit_20, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if184_1
-			dw p_ui_setview_c, lit_1
+			; Ui.cls 499: repc(n) = repc(n) + 1
+			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp1
+			dw kw_inc, tmp1
+			dw kw_aset, arr_ui_repc, var_ui_rep_n, tmp1
+
+			; Ui.cls 500: If repc(n) = 1 Then r = -1
+			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp0
+			dw kw_cpeqvl, tmp0, 1
+			dw kw_goto_iffalse_n, if182_1
+			dw kw_ltov, -1, var_ui_rep_r
+if182_1:
+
+			; Ui.cls 501: If repc(n) > 12 Then
+			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp0
+			dw kw_scpgtvl, tmp0, 12
+			dw kw_goto_iffalse_n, if181_e
+
+			; Ui.cls 502: If (repc(n) Mod 3) = 0 Then r = -1
+			dw kw_aget, arr_ui_repc, var_ui_rep_n, tmp0
+			dw kw_modvl, tmp0, 3, tmp0
+			dw kw_cpeqvl, tmp0, 0
+			dw kw_goto_iffalse_n, if181_e
+			dw kw_ltov, -1, var_ui_rep_r
 if184_1:
 
-			; Ui.cls 502: If Kbd.Hit(Kbd.KF5) Then SetView VOrd
-			dw fn_kbd_hit, lit_12, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if185_1
-			dw p_ui_setview_c, lit_2
-if185_1:
+			; Ui.cls 503: End If
+if183_1:
 
-			; Ui.cls 503: If Kbd.Hit(Kbd.KF0) Then SetView VHelp
-			dw fn_kbd_hit, lit_15, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if186_1
-			dw p_ui_setview_c, lit_3
-if186_1:
+			; Ui.cls 504: Else
+			dw if181_e_go
+if181_1:
 
-			; Ui.cls 505: If Kbd.Hit(Kbd.KF1) Then
-			dw fn_kbd_hit, lit_13, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if187_1
+			; Ui.cls 505: repc(n) = 0
+			dw kw_asetl, arr_ui_repc, var_ui_rep_n, 0
 
-			; Ui.cls 506: If Player.Playing Then
-			dw kw_goto_ifzero_n, var_player_playing, if188_1
+			; Ui.cls 506: End If
+if181_e:
 
-			; Ui.cls 507: Player.Stop
-			dw p_player_stop_c
-
-			; Ui.cls 508: Else
-			dw if188_e_go
-if188_1:
-
-			; Ui.cls 509: Player.Play ordPos, 0
-			dw p_player_play_c, var_ui_ordpos, lit_0
-
-			; Ui.cls 510: End If
-if188_e:
-
-			; Ui.cls 511: DrawState
-			dw p_ui_drawstate_c
-
-			; Ui.cls 512: End If
-if187_1:
-
-			; Ui.cls 513: If Kbd.Hit(Kbd.KF2) Then
-			dw fn_kbd_hit, lit_14, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if189_1
-
-			; Ui.cls 514: If Player.Playing Then
-			dw kw_goto_ifzero_n, var_player_playing, if190_1
-
-			; Ui.cls 515: Player.Stop
-			dw p_player_stop_c
-
-			; Ui.cls 516: Else
-			dw if190_e_go
-if190_1:
-
-			; Ui.cls 517: Player.Play ordPos, -1
-			dw p_player_play_c, var_ui_ordpos, lit_m1
-
-			; Ui.cls 518: End If
-if190_e:
-
-			; Ui.cls 519: DrawState
-			dw p_ui_drawstate_c
-
-			; Ui.cls 520: End If
-if189_1:
-
-			; Ui.cls 521: If Kbd.Hit(Kbd.KEnterPad) Then RealPlay         ' <--- NEW  CAPS+ENTER: the plain player
-			dw fn_kbd_hit, lit_6, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if191_1
-			dw p_ui_realplay_c
-if191_1:
-
-			; Ui.cls 522: If Kbd.Hit(Kbd.KF7) Then FileDialog -1
-			dw fn_kbd_hit, lit_10, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if192_1
-			dw p_ui_filedialog_c, lit_m1
-if192_1:
-
-			; Ui.cls 523: If Kbd.Hit(Kbd.KF8) Then FileDialog 0
-			dw fn_kbd_hit, lit_11, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if193_1
-			dw p_ui_filedialog_c, lit_0
-if193_1:
-
-			; Ui.cls 524: If Kbd.Hit(Kbd.KF9) Then NewSong
-			dw fn_kbd_hit, lit_3, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if194_1
-			dw p_ui_newsong_c
-if194_1:
-
-			; Ui.cls 525: If Kbd.Hit(Kbd.KFDot) Then
-			dw fn_kbd_hit, lit_7, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if195_1
-
-			; Ui.cls 526: Chips.TogglePlayCity
-			dw p_chips_toggleplaycity_c
-
-			; Ui.cls 527: DrawAll
-			dw p_ui_drawall_c
-
-			; Ui.cls 528: End If
-if195_1:
-
-			; Ui.cls 529: Piano
-			dw p_ui_piano_c
-
-			; Ui.cls 530: Select Case view
-			dw kw_vtov, var_ui_view, var_ui_handlekeys___sel196
-
-			; Ui.cls 531: Case VPat
-			dw kw_cpeqvl, var_ui_handlekeys___sel196, 0
-			dw kw_goto_iffalse_n, sel196_1
-sel196_b1:
-
-			; Ui.cls 532: KeysPat shift
-			dw p_ui_keyspat_c, var_ui_handlekeys_shift
-
-			; Ui.cls 533: Case VIns
-			dw sel196_e_go
-sel196_1:
-			dw kw_cpeqvl, var_ui_handlekeys___sel196, 1
-			dw kw_goto_iffalse_n, sel196_2
-sel196_b2:
-
-			; Ui.cls 534: KeysIns
-			dw p_ui_keysins_c
-
-			; Ui.cls 535: Case VOrd
-			dw sel196_e_go
-sel196_2:
-			dw kw_cpeqvl, var_ui_handlekeys___sel196, 2
-			dw kw_goto_iffalse_n, sel196_3
-sel196_b3:
-
-			; Ui.cls 536: KeysOrd
-			dw p_ui_keysord_c
-
-			; Ui.cls 537: Case VHelp
-			dw sel196_e_go
-sel196_3:
-			dw kw_cpeqvl, var_ui_handlekeys___sel196, 3
-			dw kw_goto_iffalse_n, sel196_4
-sel196_b4:
-
-			; Ui.cls 538: If Kbd.Hit(Kbd.KSpace) Or Kbd.Hit(Kbd.KReturn) Or Kbd.Hit(Kbd.KEsc) Then SetView VPat
-			dw fn_kbd_hit, lit_47, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw fn_kbd_hit, lit_18, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp1
-			dw kw_orvv, tmp0, tmp1, tmp0
-			dw fn_kbd_hit, lit_66, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp1
-			dw kw_orvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if197_1
-			dw p_ui_setview_c, lit_0
-if197_1:
-
-			; Ui.cls 539: End Select
-sel196_4:
-sel196_e:
-
-			; Ui.cls 541: If Kbd.Hit(17) And curIns > 0 Then
-			dw fn_kbd_hit, lit_17, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpgtvl, var_ui_curins, 0
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if198_1
-
-			; Ui.cls 542: curIns = curIns - 1
-			dw kw_dec, var_ui_curins
-
-			; Ui.cls 543: InsChanged
-			dw p_ui_inschanged_c
-
-			; Ui.cls 544: End If
-if198_1:
-
-			; Ui.cls 545: If Kbd.Hit(19) And curIns < 15 Then
-			dw fn_kbd_hit, lit_19, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpltvl, var_ui_curins, 15
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if199_1
-
-			; Ui.cls 546: curIns = curIns + 1
-			dw kw_inc, var_ui_curins
-
-			; Ui.cls 547: InsChanged
-			dw p_ui_inschanged_c
-
-			; Ui.cls 548: End If
-if199_1:
-			dw p_ui_handlekeys_r
+			; Ui.cls 507: Rep = r
+			dw kw_vtov, var_ui_rep_r, var_ui_rep_rep
+			dw p_ui_rep_r
 
 ntc_rg75_e:
 			IF ($ < 65536) && (ntc_rg76_e - ntc_rg76 + $ > 47616)	; fwdref-ok
@@ -4490,28 +4320,221 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg76:
 ; ============================================================
-; sub inschanged (normal mode)
+; sub handlekeys (normal mode)
 ; ============================================================
 
-p_ui_inschanged:
+p_ui_handlekeys:
 
-			; Ui.cls 552: If view = VIns Then
-			dw kw_cpeqvl, var_ui_view, 1
-			dw kw_goto_iffalse_n, if200_1
+			; Ui.cls 511: Dim shift As Integer
 
-			; Ui.cls 553: DrawIns
-			dw p_ui_drawins_c
+			; Ui.cls 512: shift = Kbd.Held(Kbd.KShift)
+			dw fn_kbd_held, lit_21, var_ui_handlekeys_shift
 
-			; Ui.cls 554: Else
-			dw if200_e_go
+			; Ui.cls 514: If Kbd.Hit(Kbd.KF3) Then SetView VPat
+			dw fn_kbd_hit, lit_5, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if185_1
+			dw p_ui_setview_c, lit_0
+if185_1:
+
+			; Ui.cls 515: If Kbd.Hit(Kbd.KF4) Then SetView VIns
+			dw fn_kbd_hit, lit_20, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if186_1
+			dw p_ui_setview_c, lit_1
+if186_1:
+
+			; Ui.cls 516: If Kbd.Hit(Kbd.KF5) Then SetView VOrd
+			dw fn_kbd_hit, lit_12, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if187_1
+			dw p_ui_setview_c, lit_2
+if187_1:
+
+			; Ui.cls 517: If Kbd.Hit(Kbd.KF0) Then SetView VHelp
+			dw fn_kbd_hit, lit_15, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if188_1
+			dw p_ui_setview_c, lit_3
+if188_1:
+
+			; Ui.cls 519: If Kbd.Hit(Kbd.KF1) Then
+			dw fn_kbd_hit, lit_13, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if189_1
+
+			; Ui.cls 520: If Player.Playing Then
+			dw kw_goto_ifzero_n, var_player_playing, if190_1
+
+			; Ui.cls 521: Player.Stop
+			dw p_player_stop_c
+
+			; Ui.cls 522: Else
+			dw if190_e_go
+if190_1:
+
+			; Ui.cls 523: Player.Play ordPos, 0
+			dw p_player_play_c, var_ui_ordpos, lit_0
+
+			; Ui.cls 524: End If
+if190_e:
+
+			; Ui.cls 525: DrawState
+			dw p_ui_drawstate_c
+
+			; Ui.cls 526: End If
+if189_1:
+
+			; Ui.cls 527: If Kbd.Hit(Kbd.KF2) Then
+			dw fn_kbd_hit, lit_14, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if191_1
+
+			; Ui.cls 528: If Player.Playing Then
+			dw kw_goto_ifzero_n, var_player_playing, if192_1
+
+			; Ui.cls 529: Player.Stop
+			dw p_player_stop_c
+
+			; Ui.cls 530: Else
+			dw if192_e_go
+if192_1:
+
+			; Ui.cls 531: Player.Play ordPos, -1
+			dw p_player_play_c, var_ui_ordpos, lit_m1
+
+			; Ui.cls 532: End If
+if192_e:
+
+			; Ui.cls 533: DrawState
+			dw p_ui_drawstate_c
+
+			; Ui.cls 534: End If
+if191_1:
+
+			; Ui.cls 535: If Kbd.Hit(Kbd.KEnterPad) Then RealPlay         ' <--- NEW  CAPS+ENTER: the plain player
+			dw fn_kbd_hit, lit_6, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if193_1
+			dw p_ui_realplay_c
+if193_1:
+
+			; Ui.cls 536: If Kbd.Hit(Kbd.KF7) Then FileDialog -1
+			dw fn_kbd_hit, lit_10, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if194_1
+			dw p_ui_filedialog_c, lit_m1
+if194_1:
+
+			; Ui.cls 537: If Kbd.Hit(Kbd.KF8) Then FileDialog 0
+			dw fn_kbd_hit, lit_11, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if195_1
+			dw p_ui_filedialog_c, lit_0
+if195_1:
+
+			; Ui.cls 538: If Kbd.Hit(Kbd.KF9) Then NewSong
+			dw fn_kbd_hit, lit_3, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if196_1
+			dw p_ui_newsong_c
+if196_1:
+
+			; Ui.cls 539: If Kbd.Hit(Kbd.KFDot) Then
+			dw fn_kbd_hit, lit_7, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if197_1
+
+			; Ui.cls 540: Chips.TogglePlayCity
+			dw p_chips_toggleplaycity_c
+
+			; Ui.cls 541: DrawAll
+			dw p_ui_drawall_c
+
+			; Ui.cls 542: End If
+if197_1:
+
+			; Ui.cls 543: Piano
+			dw p_ui_piano_c
+
+			; Ui.cls 544: Select Case view
+			dw kw_vtov, var_ui_view, var_ui_handlekeys___sel198
+
+			; Ui.cls 545: Case VPat
+			dw kw_cpeqvl, var_ui_handlekeys___sel198, 0
+			dw kw_goto_iffalse_n, sel198_1
+sel198_b1:
+
+			; Ui.cls 546: KeysPat shift
+			dw p_ui_keyspat_c, var_ui_handlekeys_shift
+
+			; Ui.cls 547: Case VIns
+			dw sel198_e_go
+sel198_1:
+			dw kw_cpeqvl, var_ui_handlekeys___sel198, 1
+			dw kw_goto_iffalse_n, sel198_2
+sel198_b2:
+
+			; Ui.cls 548: KeysIns
+			dw p_ui_keysins_c
+
+			; Ui.cls 549: Case VOrd
+			dw sel198_e_go
+sel198_2:
+			dw kw_cpeqvl, var_ui_handlekeys___sel198, 2
+			dw kw_goto_iffalse_n, sel198_3
+sel198_b3:
+
+			; Ui.cls 550: KeysOrd
+			dw p_ui_keysord_c
+
+			; Ui.cls 551: Case VHelp
+			dw sel198_e_go
+sel198_3:
+			dw kw_cpeqvl, var_ui_handlekeys___sel198, 3
+			dw kw_goto_iffalse_n, sel198_4
+sel198_b4:
+
+			; Ui.cls 552: If Kbd.Hit(Kbd.KSpace) Or Kbd.Hit(Kbd.KReturn) Or Kbd.Hit(Kbd.KEsc) Then SetView VPat
+			dw fn_kbd_hit, lit_47, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw fn_kbd_hit, lit_18, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp1
+			dw kw_orvv, tmp0, tmp1, tmp0
+			dw fn_kbd_hit, lit_66, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp1
+			dw kw_orvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if199_1
+			dw p_ui_setview_c, lit_0
+if199_1:
+
+			; Ui.cls 553: End Select
+sel198_4:
+sel198_e:
+
+			; Ui.cls 555: If Kbd.Hit(17) And curIns > 0 Then
+			dw fn_kbd_hit, lit_17, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpgtvl, var_ui_curins, 0
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if200_1
+
+			; Ui.cls 556: curIns = curIns - 1
+			dw kw_dec, var_ui_curins
+
+			; Ui.cls 557: InsChanged
+			dw p_ui_inschanged_c
+
+			; Ui.cls 558: End If
 if200_1:
 
-			; Ui.cls 555: DrawInfo
-			dw p_ui_drawinfo_c
+			; Ui.cls 559: If Kbd.Hit(19) And curIns < 15 Then
+			dw fn_kbd_hit, lit_19, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpltvl, var_ui_curins, 15
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if201_1
 
-			; Ui.cls 556: End If
-if200_e:
-			dw p_ui_inschanged_r
+			; Ui.cls 560: curIns = curIns + 1
+			dw kw_inc, var_ui_curins
+
+			; Ui.cls 561: InsChanged
+			dw p_ui_inschanged_c
+
+			; Ui.cls 562: End If
+if201_1:
+			dw p_ui_handlekeys_r
 
 ntc_rg76_e:
 			IF ($ < 65536) && (ntc_rg77_e - ntc_rg77 + $ > 47616)	; fwdref-ok
@@ -4520,24 +4543,28 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg77:
 ; ============================================================
-; sub setview (normal mode)
+; sub inschanged (normal mode)
 ; ============================================================
 
-p_ui_setview:
+p_ui_inschanged:
 
-			; Ui.cls 560: If v <> view Then
-			dw kw_cpnevv, var_ui_setview_v, var_ui_view
-			dw kw_goto_iffalse_n, if201_1
+			; Ui.cls 566: If view = VIns Then
+			dw kw_cpeqvl, var_ui_view, 1
+			dw kw_goto_iffalse_n, if202_1
 
-			; Ui.cls 561: view = v
-			dw kw_vtov, var_ui_setview_v, var_ui_view
+			; Ui.cls 567: DrawIns
+			dw p_ui_drawins_c
 
-			; Ui.cls 562: DrawAll
-			dw p_ui_drawall_c
+			; Ui.cls 568: Else
+			dw if202_e_go
+if202_1:
 
-			; Ui.cls 563: End If
-if201_1:
-			dw p_ui_setview_r
+			; Ui.cls 569: DrawInfo
+			dw p_ui_drawinfo_c
+
+			; Ui.cls 570: End If
+if202_e:
+			dw p_ui_inschanged_r
 
 ntc_rg77_e:
 			IF ($ < 65536) && (ntc_rg78_e - ntc_rg78 + $ > 47616)	; fwdref-ok
@@ -4546,180 +4573,24 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg78:
 ; ============================================================
-; sub piano (normal mode)
+; sub setview (normal mode)
 ; ============================================================
 
-p_ui_piano:
+p_ui_setview:
 
-			; Ui.cls 568: Dim i As Integer, n As Integer, ix As Integer
+			; Ui.cls 574: If v <> view Then
+			dw kw_cpnevv, var_ui_setview_v, var_ui_view
+			dw kw_goto_iffalse_n, if203_1
 
-			; Ui.cls 570: If livev >= 0 Then
-			dw kw_scpgevl, var_ui_livev, 0
-			dw kw_goto_iffalse_n, if202_1
+			; Ui.cls 575: view = v
+			dw kw_vtov, var_ui_setview_v, var_ui_view
 
-			; Ui.cls 571: If Not Kbd.Held(livek) Then
-			dw fn_kbd_held, var_ui_livek, var_kbd_held_held
-			dw kw_vtov, var_kbd_held_held, tmp0
-			dw kw_notv, tmp0, tmp0
-			dw kw_goto_ifzero_n, tmp0, if203_1
+			; Ui.cls 576: DrawAll
+			dw p_ui_drawall_c
 
-			; Ui.cls 572: Player.NoteOff livev
-			dw p_player_noteoff_c, var_ui_livev
-
-			; Ui.cls 573: livev = -1
-			dw kw_ltov, -1, var_ui_livev
-
-			; Ui.cls 574: End If
+			; Ui.cls 577: End If
 if203_1:
-
-			; Ui.cls 575: End If
-if202_1:
-
-			; Ui.cls 576: If view <> VHelp Then
-			dw kw_cpnevl, var_ui_view, 3
-			dw kw_goto_iffalse_n, if204_1
-
-			; Ui.cls 577: For i = 0 To 28
-			dw kw_ztov, var_ui_piano_i
-for205_t:
-
-			; Ui.cls 578: If Kbd.Hit(pk(i)) Then
-			dw kw_aget8, arr_ui_pk, var_ui_piano_i, tmp0
-			dw fn_kbd_hit, tmp0, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if206_1
-
-			; Ui.cls 579: n = oct * 12 + i + 1
-			dw kw_mulvl, var_ui_oct, 12, tmp0
-			dw kw_add, tmp0, var_ui_piano_i, tmp0
-			dw kw_addl, tmp0, 1, var_ui_piano_n
-
-			; Ui.cls 580: If n < 97 Then
-			dw kw_scpltvl, var_ui_piano_n, 97
-			dw kw_goto_iffalse_n, if207_1
-
-			; Ui.cls 581: livev = curTrk
-			dw kw_vtov, var_ui_curtrk, var_ui_livev
-
-			; Ui.cls 582: livek = pk(i)
-			dw kw_aget8, arr_ui_pk, var_ui_piano_i, var_ui_livek
-
-			; Ui.cls 583: Player.NoteOn curTrk, n, curIns * 16 + curVol
-			dw kw_mulvl, var_ui_curins, 16, tmp2
-			dw kw_add, tmp2, var_ui_curvol, tmp2
-			dw p_player_noteon_c, var_ui_curtrk, var_ui_piano_n, tmp2
-
-			; Ui.cls 584: If edit And view = VPat Then
-			dw kw_cpeqvl, var_ui_view, 0
-			dw kw_ftov, tmp1
-			dw kw_andvv, var_ui_edit, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if208_1
-
-			; Ui.cls 585: ix = pb + curRow * Song.NTRK + curTrk
-			dw kw_mulvl, var_ui_currow, 12, tmp1
-			dw kw_add, var_ui_pb, tmp1, tmp0
-			dw kw_add, tmp0, var_ui_curtrk, var_ui_piano_ix
-
-			; Ui.cls 586: Song.Cn(ix) = n
-			dw kw_aset8, arr_song_cn, var_ui_piano_ix, var_ui_piano_n
-
-			; Ui.cls 587: Song.Cx(ix) = curIns * 16 + curVol
-			dw kw_mulvl, var_ui_curins, 16, tmp1
-			dw kw_add, tmp1, var_ui_curvol, tmp1
-			dw kw_aset8, arr_song_cx, var_ui_piano_ix, tmp1
-
-			; Ui.cls 588: Song.Edited ptn
-			dw p_song_edited_c, var_ui_ptn
-
-			; Ui.cls 589: DrawCell curRow, curTrk
-			dw p_ui_drawcell_c, var_ui_currow, var_ui_curtrk
-
-			; Ui.cls 590: MoveRow stp
-			dw p_ui_moverow_c, var_ui_stp
-
-			; Ui.cls 591: End If
-if208_1:
-
-			; Ui.cls 592: End If
-if207_1:
-
-			; Ui.cls 593: End If
-if206_1:
-
-			; Ui.cls 594: Next
-			dw kw_next1l_n, var_ui_piano_i, 28, for205_t
-for205_e:
-
-			; Ui.cls 595: End If
-if204_1:
-
-			; Ui.cls 596: If Kbd.Hit(39) And oct > 0 Then
-			dw fn_kbd_hit, lit_39, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpgtvl, var_ui_oct, 0
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if209_1
-
-			; Ui.cls 597: oct = oct - 1
-			dw kw_dec, var_ui_oct
-
-			; Ui.cls 598: DrawInfo
-			dw p_ui_drawinfo_c
-
-			; Ui.cls 599: End If
-if209_1:
-
-			; Ui.cls 600: If Kbd.Hit(31) And oct < 7 Then
-			dw fn_kbd_hit, lit_31, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpltvl, var_ui_oct, 7
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if210_1
-
-			; Ui.cls 601: oct = oct + 1
-			dw kw_inc, var_ui_oct
-
-			; Ui.cls 602: DrawInfo
-			dw p_ui_drawinfo_c
-
-			; Ui.cls 603: End If
-if210_1:
-
-			; Ui.cls 604: If Kbd.Hit(25) And curVol > 0 Then
-			dw fn_kbd_hit, lit_25, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpgtvl, var_ui_curvol, 0
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if211_1
-
-			; Ui.cls 605: curVol = curVol - 1
-			dw kw_dec, var_ui_curvol
-
-			; Ui.cls 606: DrawInfo
-			dw p_ui_drawinfo_c
-
-			; Ui.cls 607: End If
-if211_1:
-
-			; Ui.cls 608: If Kbd.Hit(24) And curVol < 15 Then
-			dw fn_kbd_hit, lit_24, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpltvl, var_ui_curvol, 15
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if212_1
-
-			; Ui.cls 609: curVol = curVol + 1
-			dw kw_inc, var_ui_curvol
-
-			; Ui.cls 610: DrawInfo
-			dw p_ui_drawinfo_c
-
-			; Ui.cls 611: End If
-if212_1:
-			dw p_ui_piano_r
+			dw p_ui_setview_r
 
 ntc_rg78_e:
 			IF ($ < 65536) && (ntc_rg79_e - ntc_rg79 + $ > 47616)	; fwdref-ok
@@ -4728,66 +4599,180 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg79:
 ; ============================================================
-; sub moverow (normal mode)
+; sub piano (normal mode)
 ; ============================================================
 
-p_ui_moverow:
+p_ui_piano:
 
-			; Ui.cls 616: Dim r As Integer, o As Integer
+			; Ui.cls 582: Dim i As Integer, n As Integer, ix As Integer
 
-			; Ui.cls 617: o = curRow
-			dw kw_vtov, var_ui_currow, var_ui_moverow_o
+			; Ui.cls 584: If livev >= 0 Then
+			dw kw_scpgevl, var_ui_livev, 0
+			dw kw_goto_iffalse_n, if204_1
 
-			; Ui.cls 618: r = curRow + n
-			dw kw_add, var_ui_currow, var_ui_moverow_n, var_ui_moverow_r
+			; Ui.cls 585: If Not Kbd.Held(livek) Then
+			dw fn_kbd_held, var_ui_livek, var_kbd_held_held
+			dw kw_vtov, var_kbd_held_held, tmp0
+			dw kw_notv, tmp0, tmp0
+			dw kw_goto_ifzero_n, tmp0, if205_1
 
-			; Ui.cls 619: If r < 0 Then r = 0
-			dw kw_scpltvl, var_ui_moverow_r, 0
-			dw kw_goto_iffalse_n, if213_1
-			dw kw_ztov, var_ui_moverow_r
-if213_1:
+			; Ui.cls 586: Player.NoteOff livev
+			dw p_player_noteoff_c, var_ui_livev
 
-			; Ui.cls 620: If r > 31 Then r = 31
-			dw kw_scpgtvl, var_ui_moverow_r, 31
-			dw kw_goto_iffalse_n, if214_1
-			dw kw_ltov, 31, var_ui_moverow_r
-if214_1:
+			; Ui.cls 587: livev = -1
+			dw kw_ltov, -1, var_ui_livev
 
-			; Ui.cls 621: If r <> o Then
-			dw kw_cpnevv, var_ui_moverow_r, var_ui_moverow_o
-			dw kw_goto_iffalse_n, if215_1
+			; Ui.cls 588: End If
+if205_1:
 
-			; Ui.cls 622: curRow = r
-			dw kw_vtov, var_ui_moverow_r, var_ui_currow
+			; Ui.cls 589: End If
+if204_1:
 
-			; Ui.cls 623: If (r And 16) <> (o And 16) Then
-			dw kw_andvl, var_ui_moverow_r, 16, tmp0
-			dw kw_andvl, var_ui_moverow_o, 16, tmp1
-			dw kw_cpnevv, tmp0, tmp1
-			dw kw_goto_iffalse_n, if216_1
+			; Ui.cls 590: If view <> VHelp Then
+			dw kw_cpnevl, var_ui_view, 3
+			dw kw_goto_iffalse_n, if206_1
 
-			; Ui.cls 624: DrawPattern
-			dw p_ui_drawpattern_c
+			; Ui.cls 591: For i = 0 To 28
+			dw kw_ztov, var_ui_piano_i
+for207_t:
 
-			; Ui.cls 625: Else
-			dw if216_e_go
-if216_1:
+			; Ui.cls 592: If Kbd.Hit(pk(i)) Then
+			dw kw_aget8, arr_ui_pk, var_ui_piano_i, tmp0
+			dw fn_kbd_hit, tmp0, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if208_1
 
-			; Ui.cls 626: DrawRow o
-			dw p_ui_drawrow_c, var_ui_moverow_o
+			; Ui.cls 593: n = oct * 12 + i + 1
+			dw kw_mulvl, var_ui_oct, 12, tmp0
+			dw kw_add, tmp0, var_ui_piano_i, tmp0
+			dw kw_addl, tmp0, 1, var_ui_piano_n
 
-			; Ui.cls 627: DrawRow r
-			dw p_ui_drawrow_c, var_ui_moverow_r
+			; Ui.cls 594: If n < 97 Then
+			dw kw_scpltvl, var_ui_piano_n, 97
+			dw kw_goto_iffalse_n, if209_1
 
-			; Ui.cls 628: DrawInfo
+			; Ui.cls 595: livev = curTrk
+			dw kw_vtov, var_ui_curtrk, var_ui_livev
+
+			; Ui.cls 596: livek = pk(i)
+			dw kw_aget8, arr_ui_pk, var_ui_piano_i, var_ui_livek
+
+			; Ui.cls 597: Player.NoteOn curTrk, n, curIns * 16 + curVol
+			dw kw_mulvl, var_ui_curins, 16, tmp2
+			dw kw_add, tmp2, var_ui_curvol, tmp2
+			dw p_player_noteon_c, var_ui_curtrk, var_ui_piano_n, tmp2
+
+			; Ui.cls 598: If edit And view = VPat Then
+			dw kw_cpeqvl, var_ui_view, 0
+			dw kw_ftov, tmp1
+			dw kw_andvv, var_ui_edit, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if210_1
+
+			; Ui.cls 599: ix = pb + curRow * Song.NTRK + curTrk
+			dw kw_mulvl, var_ui_currow, 12, tmp1
+			dw kw_add, var_ui_pb, tmp1, tmp0
+			dw kw_add, tmp0, var_ui_curtrk, var_ui_piano_ix
+
+			; Ui.cls 600: Song.Cn(ix) = n
+			dw kw_aset8, arr_song_cn, var_ui_piano_ix, var_ui_piano_n
+
+			; Ui.cls 601: Song.Cx(ix) = curIns * 16 + curVol
+			dw kw_mulvl, var_ui_curins, 16, tmp1
+			dw kw_add, tmp1, var_ui_curvol, tmp1
+			dw kw_aset8, arr_song_cx, var_ui_piano_ix, tmp1
+
+			; Ui.cls 602: Song.Edited ptn
+			dw p_song_edited_c, var_ui_ptn
+
+			; Ui.cls 603: DrawCell curRow, curTrk
+			dw p_ui_drawcell_c, var_ui_currow, var_ui_curtrk
+
+			; Ui.cls 604: MoveRow stp
+			dw p_ui_moverow_c, var_ui_stp
+
+			; Ui.cls 605: End If
+if210_1:
+
+			; Ui.cls 606: End If
+if209_1:
+
+			; Ui.cls 607: End If
+if208_1:
+
+			; Ui.cls 608: Next
+			dw kw_next1l_n, var_ui_piano_i, 28, for207_t
+for207_e:
+
+			; Ui.cls 609: End If
+if206_1:
+
+			; Ui.cls 610: If Kbd.Hit(39) And oct > 0 Then
+			dw fn_kbd_hit, lit_39, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpgtvl, var_ui_oct, 0
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if211_1
+
+			; Ui.cls 611: oct = oct - 1
+			dw kw_dec, var_ui_oct
+
+			; Ui.cls 612: DrawInfo
 			dw p_ui_drawinfo_c
 
-			; Ui.cls 629: End If
-if216_e:
+			; Ui.cls 613: End If
+if211_1:
 
-			; Ui.cls 630: End If
-if215_1:
-			dw p_ui_moverow_r
+			; Ui.cls 614: If Kbd.Hit(31) And oct < 7 Then
+			dw fn_kbd_hit, lit_31, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpltvl, var_ui_oct, 7
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if212_1
+
+			; Ui.cls 615: oct = oct + 1
+			dw kw_inc, var_ui_oct
+
+			; Ui.cls 616: DrawInfo
+			dw p_ui_drawinfo_c
+
+			; Ui.cls 617: End If
+if212_1:
+
+			; Ui.cls 618: If Kbd.Hit(25) And curVol > 0 Then
+			dw fn_kbd_hit, lit_25, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpgtvl, var_ui_curvol, 0
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if213_1
+
+			; Ui.cls 619: curVol = curVol - 1
+			dw kw_dec, var_ui_curvol
+
+			; Ui.cls 620: DrawInfo
+			dw p_ui_drawinfo_c
+
+			; Ui.cls 621: End If
+if213_1:
+
+			; Ui.cls 622: If Kbd.Hit(24) And curVol < 15 Then
+			dw fn_kbd_hit, lit_24, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpltvl, var_ui_curvol, 15
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if214_1
+
+			; Ui.cls 623: curVol = curVol + 1
+			dw kw_inc, var_ui_curvol
+
+			; Ui.cls 624: DrawInfo
+			dw p_ui_drawinfo_c
+
+			; Ui.cls 625: End If
+if214_1:
+			dw p_ui_piano_r
 
 ntc_rg79_e:
 			IF ($ < 65536) && (ntc_rg80_e - ntc_rg80 + $ > 47616)	; fwdref-ok
@@ -4796,53 +4781,66 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg80:
 ; ============================================================
-; sub movetrk (normal mode)
+; sub moverow (normal mode)
 ; ============================================================
 
-p_ui_movetrk:
+p_ui_moverow:
 
-			; Ui.cls 634: Dim t As Integer, o As Integer
+			; Ui.cls 630: Dim r As Integer, o As Integer
 
-			; Ui.cls 635: o = curTrk
-			dw kw_vtov, var_ui_curtrk, var_ui_movetrk_o
+			; Ui.cls 631: o = curRow
+			dw kw_vtov, var_ui_currow, var_ui_moverow_o
 
-			; Ui.cls 636: t = SlotOf(curTrk) + n
-			dw p_ui_slotof_c, var_ui_curtrk
-			dw kw_vtov, var_ui_slotof_slotof, tmp0
-			dw kw_add, tmp0, var_ui_movetrk_n, var_ui_movetrk_t
+			; Ui.cls 632: r = curRow + n
+			dw kw_add, var_ui_currow, var_ui_moverow_n, var_ui_moverow_r
 
-			; Ui.cls 641: If t < 0 Then t = 0
-			dw kw_scpltvl, var_ui_movetrk_t, 0
+			; Ui.cls 633: If r < 0 Then r = 0
+			dw kw_scpltvl, var_ui_moverow_r, 0
+			dw kw_goto_iffalse_n, if215_1
+			dw kw_ztov, var_ui_moverow_r
+if215_1:
+
+			; Ui.cls 634: If r > 31 Then r = 31
+			dw kw_scpgtvl, var_ui_moverow_r, 31
+			dw kw_goto_iffalse_n, if216_1
+			dw kw_ltov, 31, var_ui_moverow_r
+if216_1:
+
+			; Ui.cls 635: If r <> o Then
+			dw kw_cpnevv, var_ui_moverow_r, var_ui_moverow_o
 			dw kw_goto_iffalse_n, if217_1
-			dw kw_ztov, var_ui_movetrk_t
-if217_1:
 
-			; Ui.cls 642: If t > Screen.Nv - 1 Then t = Screen.Nv - 1
-			dw kw_addl, var_screen_nv, -1, tmp1
-			dw kw_scpgtvv, var_ui_movetrk_t, tmp1
+			; Ui.cls 636: curRow = r
+			dw kw_vtov, var_ui_moverow_r, var_ui_currow
+
+			; Ui.cls 637: If (r And 16) <> (o And 16) Then
+			dw kw_andvl, var_ui_moverow_r, 16, tmp0
+			dw kw_andvl, var_ui_moverow_o, 16, tmp1
+			dw kw_cpnevv, tmp0, tmp1
 			dw kw_goto_iffalse_n, if218_1
-			dw kw_addl, var_screen_nv, -1, var_ui_movetrk_t
+
+			; Ui.cls 638: DrawPattern
+			dw p_ui_drawpattern_c
+
+			; Ui.cls 639: Else
+			dw if218_e_go
 if218_1:
 
-			; Ui.cls 643: t = Screen.Vt(t)
-			dw kw_aget8, arr_screen_vt, var_ui_movetrk_t, var_ui_movetrk_t
+			; Ui.cls 640: DrawRow o
+			dw p_ui_drawrow_c, var_ui_moverow_o
 
-			; Ui.cls 644: curTrk = t
-			dw kw_vtov, var_ui_movetrk_t, var_ui_curtrk
+			; Ui.cls 641: DrawRow r
+			dw p_ui_drawrow_c, var_ui_moverow_r
 
-			; Ui.cls 645: If t <> o Then
-			dw kw_cpnevv, var_ui_movetrk_t, var_ui_movetrk_o
-			dw kw_goto_iffalse_n, if219_1
+			; Ui.cls 642: DrawInfo
+			dw p_ui_drawinfo_c
 
-			; Ui.cls 646: DrawCell curRow, o
-			dw p_ui_drawcell_c, var_ui_currow, var_ui_movetrk_o
+			; Ui.cls 643: End If
+if218_e:
 
-			; Ui.cls 647: DrawCell curRow, t
-			dw p_ui_drawcell_c, var_ui_currow, var_ui_movetrk_t
-
-			; Ui.cls 648: End If
-if219_1:
-			dw p_ui_movetrk_r
+			; Ui.cls 644: End If
+if217_1:
+			dw p_ui_moverow_r
 
 ntc_rg80_e:
 			IF ($ < 65536) && (ntc_rg81_e - ntc_rg81 + $ > 47616)	; fwdref-ok
@@ -4851,164 +4849,53 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg81:
 ; ============================================================
-; sub keyspat (normal mode)
+; sub movetrk (normal mode)
 ; ============================================================
 
-p_ui_keyspat:
+p_ui_movetrk:
 
-			; Ui.cls 666: Dim ix As Integer
+			; Ui.cls 648: Dim t As Integer, o As Integer
 
-			; Ui.cls 667: If Rep(0, Kbd.KUp) Then
-			dw p_ui_rep_c, lit_0, lit_0
-			dw kw_goto_ifzero_n, var_ui_rep_rep, if220_1
+			; Ui.cls 649: o = curTrk
+			dw kw_vtov, var_ui_curtrk, var_ui_movetrk_o
 
-			; Ui.cls 668: If shift Then
-			dw kw_goto_ifzero_n, var_ui_keyspat_shift, if221_1
-
-			; Ui.cls 669: MoveOrd -1
-			dw p_ui_moveord_c, lit_m1
-
-			; Ui.cls 670: Else
-			dw if221_e_go
-if221_1:
-
-			; Ui.cls 671: MoveRow -1
-			dw p_ui_moverow_c, lit_m1
-
-			; Ui.cls 672: End If
-if221_e:
-
-			; Ui.cls 673: End If
-if220_1:
-
-			; Ui.cls 674: If Rep(1, Kbd.KDown) Then
-			dw p_ui_rep_c, lit_1, lit_2
-			dw kw_goto_ifzero_n, var_ui_rep_rep, if222_1
-
-			; Ui.cls 675: If shift Then
-			dw kw_goto_ifzero_n, var_ui_keyspat_shift, if223_1
-
-			; Ui.cls 676: MoveOrd 1
-			dw p_ui_moveord_c, lit_1
-
-			; Ui.cls 677: Else
-			dw if223_e_go
-if223_1:
-
-			; Ui.cls 678: MoveRow 1
-			dw p_ui_moverow_c, lit_1
-
-			; Ui.cls 679: End If
-if223_e:
-
-			; Ui.cls 680: End If
-if222_1:
-
-			; Ui.cls 681: If Rep(2, Kbd.KLeft) Then MoveTrk -1
-			dw p_ui_rep_c, lit_2, lit_8
-			dw kw_goto_ifzero_n, var_ui_rep_rep, if224_1
-			dw p_ui_movetrk_c, lit_m1
-if224_1:
-
-			; Ui.cls 682: If Rep(3, Kbd.KRight) Then MoveTrk 1
-			dw p_ui_rep_c, lit_3, lit_1
-			dw kw_goto_ifzero_n, var_ui_rep_rep, if225_1
-			dw p_ui_movetrk_c, lit_1
-if225_1:
-
-			; Ui.cls 683: If Kbd.Hit(Kbd.KTab) Then MoveTrk 1
-			dw fn_kbd_hit, lit_68, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if226_1
-			dw p_ui_movetrk_c, lit_1
-if226_1:
-
-			; Ui.cls 684: If Kbd.Hit(Kbd.KSpace) Then
-			dw fn_kbd_hit, lit_47, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if227_1
-
-			; Ui.cls 685: edit = Not edit
-			dw kw_notv, var_ui_edit, var_ui_edit
-
-			; Ui.cls 686: DrawState
-			dw p_ui_drawstate_c
-
-			; Ui.cls 687: End If
-if227_1:
-
-			; Ui.cls 688: If Kbd.Hit(Kbd.KCopy) Then
-			dw fn_kbd_hit, lit_9, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if228_1
-
-			; Ui.cls 689: ix = pb + curRow * Song.NTRK + curTrk
-			dw kw_mulvl, var_ui_currow, 12, tmp1
-			dw kw_add, var_ui_pb, tmp1, tmp0
-			dw kw_add, tmp0, var_ui_curtrk, var_ui_keyspat_ix
-
-			; Ui.cls 690: Song.Cn(ix) = 97
-			dw kw_aset8, arr_song_cn, var_ui_keyspat_ix, lit_97
-
-			; Ui.cls 691: Song.Edited ptn
-			dw p_song_edited_c, var_ui_ptn
-
-			; Ui.cls 692: DrawCell curRow, curTrk
-			dw p_ui_drawcell_c, var_ui_currow, var_ui_curtrk
-
-			; Ui.cls 693: MoveRow stp
-			dw p_ui_moverow_c, var_ui_stp
-
-			; Ui.cls 694: End If
-if228_1:
-
-			; Ui.cls 695: If Kbd.Hit(Kbd.KDel) Then
-			dw fn_kbd_hit, lit_79, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if229_1
-
-			; Ui.cls 696: ix = pb + curRow * Song.NTRK + curTrk
-			dw kw_mulvl, var_ui_currow, 12, tmp1
-			dw kw_add, var_ui_pb, tmp1, tmp0
-			dw kw_add, tmp0, var_ui_curtrk, var_ui_keyspat_ix
-
-			; Ui.cls 697: Song.Cn(ix) = 0
-			dw kw_aset8, arr_song_cn, var_ui_keyspat_ix, lit_0
-
-			; Ui.cls 698: Song.Cx(ix) = 15
-			dw kw_aset8, arr_song_cx, var_ui_keyspat_ix, lit_15
-
-			; Ui.cls 699: Song.Edited ptn
-			dw p_song_edited_c, var_ui_ptn
-
-			; Ui.cls 700: DrawCell curRow, curTrk
-			dw p_ui_drawcell_c, var_ui_currow, var_ui_curtrk
-
-			; Ui.cls 701: MoveRow stp
-			dw p_ui_moverow_c, var_ui_stp
-
-			; Ui.cls 702: End If
-if229_1:
-
-			; Ui.cls 703: If Kbd.Hit(Kbd.KF6) Then
-			dw fn_kbd_hit, lit_4, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if230_1
-
-			; Ui.cls 704: Player.Mute(curTrk) = 1 - Player.Mute(curTrk)
-			dw kw_aget8, arr_player_mute, var_ui_curtrk, tmp2
-			dw kw_sublv, 1, tmp2, tmp1
-			dw kw_aset8, arr_player_mute, var_ui_curtrk, tmp1
-
-			; Ui.cls 705: If Player.Mute(curTrk) Then Player.NoteOff curTrk
-			dw kw_aget8, arr_player_mute, var_ui_curtrk, tmp0
-			dw kw_goto_ifzero_n, tmp0, if231_1
-			dw p_player_noteoff_c, var_ui_curtrk
-if231_1:
-
-			; Ui.cls 706: DrawTrkName SlotOf(curTrk)
+			; Ui.cls 650: t = SlotOf(curTrk) + n
 			dw p_ui_slotof_c, var_ui_curtrk
 			dw kw_vtov, var_ui_slotof_slotof, tmp0
-			dw p_ui_drawtrkname_c, tmp0
+			dw kw_add, tmp0, var_ui_movetrk_n, var_ui_movetrk_t
 
-			; Ui.cls 707: End If
-if230_1:
-			dw p_ui_keyspat_r
+			; Ui.cls 655: If t < 0 Then t = 0
+			dw kw_scpltvl, var_ui_movetrk_t, 0
+			dw kw_goto_iffalse_n, if219_1
+			dw kw_ztov, var_ui_movetrk_t
+if219_1:
+
+			; Ui.cls 656: If t > Screen.Nv - 1 Then t = Screen.Nv - 1
+			dw kw_addl, var_screen_nv, -1, tmp1
+			dw kw_scpgtvv, var_ui_movetrk_t, tmp1
+			dw kw_goto_iffalse_n, if220_1
+			dw kw_addl, var_screen_nv, -1, var_ui_movetrk_t
+if220_1:
+
+			; Ui.cls 657: t = Screen.Vt(t)
+			dw kw_aget8, arr_screen_vt, var_ui_movetrk_t, var_ui_movetrk_t
+
+			; Ui.cls 658: curTrk = t
+			dw kw_vtov, var_ui_movetrk_t, var_ui_curtrk
+
+			; Ui.cls 659: If t <> o Then
+			dw kw_cpnevv, var_ui_movetrk_t, var_ui_movetrk_o
+			dw kw_goto_iffalse_n, if221_1
+
+			; Ui.cls 660: DrawCell curRow, o
+			dw p_ui_drawcell_c, var_ui_currow, var_ui_movetrk_o
+
+			; Ui.cls 661: DrawCell curRow, t
+			dw p_ui_drawcell_c, var_ui_currow, var_ui_movetrk_t
+
+			; Ui.cls 662: End If
+if221_1:
+			dw p_ui_movetrk_r
 
 ntc_rg81_e:
 			IF ($ < 65536) && (ntc_rg82_e - ntc_rg82 + $ > 47616)	; fwdref-ok
@@ -5017,48 +4904,164 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg82:
 ; ============================================================
-; sub moveord (normal mode)
+; sub keyspat (normal mode)
 ; ============================================================
 
-p_ui_moveord:
+p_ui_keyspat:
 
-			; Ui.cls 711: Dim p As Integer
+			; Ui.cls 680: Dim ix As Integer
 
-			; Ui.cls 712: p = ordPos + n
-			dw kw_add, var_ui_ordpos, var_ui_moveord_n, var_ui_moveord_p
+			; Ui.cls 681: If Rep(0, Kbd.KUp) Then
+			dw p_ui_rep_c, lit_0, lit_0
+			dw kw_goto_ifzero_n, var_ui_rep_rep, if222_1
 
-			; Ui.cls 713: If p < 0 Then p = 0
-			dw kw_scpltvl, var_ui_moveord_p, 0
-			dw kw_goto_iffalse_n, if232_1
-			dw kw_ztov, var_ui_moveord_p
-if232_1:
+			; Ui.cls 682: If shift Then
+			dw kw_goto_ifzero_n, var_ui_keyspat_shift, if223_1
 
-			; Ui.cls 714: If p > Song.OrdLen - 1 Then p = Song.OrdLen - 1
-			dw kw_addl, var_song_ordlen, -1, tmp1
-			dw kw_scpgtvv, var_ui_moveord_p, tmp1
-			dw kw_goto_iffalse_n, if233_1
-			dw kw_addl, var_song_ordlen, -1, var_ui_moveord_p
+			; Ui.cls 683: MoveOrd -1
+			dw p_ui_moveord_c, lit_m1
+
+			; Ui.cls 684: Else
+			dw if223_e_go
+if223_1:
+
+			; Ui.cls 685: MoveRow -1
+			dw p_ui_moverow_c, lit_m1
+
+			; Ui.cls 686: End If
+if223_e:
+
+			; Ui.cls 687: End If
+if222_1:
+
+			; Ui.cls 688: If Rep(1, Kbd.KDown) Then
+			dw p_ui_rep_c, lit_1, lit_2
+			dw kw_goto_ifzero_n, var_ui_rep_rep, if224_1
+
+			; Ui.cls 689: If shift Then
+			dw kw_goto_ifzero_n, var_ui_keyspat_shift, if225_1
+
+			; Ui.cls 690: MoveOrd 1
+			dw p_ui_moveord_c, lit_1
+
+			; Ui.cls 691: Else
+			dw if225_e_go
+if225_1:
+
+			; Ui.cls 692: MoveRow 1
+			dw p_ui_moverow_c, lit_1
+
+			; Ui.cls 693: End If
+if225_e:
+
+			; Ui.cls 694: End If
+if224_1:
+
+			; Ui.cls 695: If Rep(2, Kbd.KLeft) Then MoveTrk -1
+			dw p_ui_rep_c, lit_2, lit_8
+			dw kw_goto_ifzero_n, var_ui_rep_rep, if226_1
+			dw p_ui_movetrk_c, lit_m1
+if226_1:
+
+			; Ui.cls 696: If Rep(3, Kbd.KRight) Then MoveTrk 1
+			dw p_ui_rep_c, lit_3, lit_1
+			dw kw_goto_ifzero_n, var_ui_rep_rep, if227_1
+			dw p_ui_movetrk_c, lit_1
+if227_1:
+
+			; Ui.cls 697: If Kbd.Hit(Kbd.KTab) Then MoveTrk 1
+			dw fn_kbd_hit, lit_68, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if228_1
+			dw p_ui_movetrk_c, lit_1
+if228_1:
+
+			; Ui.cls 698: If Kbd.Hit(Kbd.KSpace) Then
+			dw fn_kbd_hit, lit_47, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if229_1
+
+			; Ui.cls 699: edit = Not edit
+			dw kw_notv, var_ui_edit, var_ui_edit
+
+			; Ui.cls 700: DrawState
+			dw p_ui_drawstate_c
+
+			; Ui.cls 701: End If
+if229_1:
+
+			; Ui.cls 702: If Kbd.Hit(Kbd.KCopy) Then
+			dw fn_kbd_hit, lit_9, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if230_1
+
+			; Ui.cls 703: ix = pb + curRow * Song.NTRK + curTrk
+			dw kw_mulvl, var_ui_currow, 12, tmp1
+			dw kw_add, var_ui_pb, tmp1, tmp0
+			dw kw_add, tmp0, var_ui_curtrk, var_ui_keyspat_ix
+
+			; Ui.cls 704: Song.Cn(ix) = 97
+			dw kw_aset8, arr_song_cn, var_ui_keyspat_ix, lit_97
+
+			; Ui.cls 705: Song.Edited ptn
+			dw p_song_edited_c, var_ui_ptn
+
+			; Ui.cls 706: DrawCell curRow, curTrk
+			dw p_ui_drawcell_c, var_ui_currow, var_ui_curtrk
+
+			; Ui.cls 707: MoveRow stp
+			dw p_ui_moverow_c, var_ui_stp
+
+			; Ui.cls 708: End If
+if230_1:
+
+			; Ui.cls 709: If Kbd.Hit(Kbd.KDel) Then
+			dw fn_kbd_hit, lit_79, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if231_1
+
+			; Ui.cls 710: ix = pb + curRow * Song.NTRK + curTrk
+			dw kw_mulvl, var_ui_currow, 12, tmp1
+			dw kw_add, var_ui_pb, tmp1, tmp0
+			dw kw_add, tmp0, var_ui_curtrk, var_ui_keyspat_ix
+
+			; Ui.cls 711: Song.Cn(ix) = 0
+			dw kw_aset8, arr_song_cn, var_ui_keyspat_ix, lit_0
+
+			; Ui.cls 712: Song.Cx(ix) = 15
+			dw kw_aset8, arr_song_cx, var_ui_keyspat_ix, lit_15
+
+			; Ui.cls 713: Song.Edited ptn
+			dw p_song_edited_c, var_ui_ptn
+
+			; Ui.cls 714: DrawCell curRow, curTrk
+			dw p_ui_drawcell_c, var_ui_currow, var_ui_curtrk
+
+			; Ui.cls 715: MoveRow stp
+			dw p_ui_moverow_c, var_ui_stp
+
+			; Ui.cls 716: End If
+if231_1:
+
+			; Ui.cls 717: If Kbd.Hit(Kbd.KF6) Then
+			dw fn_kbd_hit, lit_4, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if232_1
+
+			; Ui.cls 718: Player.Mute(curTrk) = 1 - Player.Mute(curTrk)
+			dw kw_aget8, arr_player_mute, var_ui_curtrk, tmp2
+			dw kw_sublv, 1, tmp2, tmp1
+			dw kw_aset8, arr_player_mute, var_ui_curtrk, tmp1
+
+			; Ui.cls 719: If Player.Mute(curTrk) Then Player.NoteOff curTrk
+			dw kw_aget8, arr_player_mute, var_ui_curtrk, tmp0
+			dw kw_goto_ifzero_n, tmp0, if233_1
+			dw p_player_noteoff_c, var_ui_curtrk
 if233_1:
 
-			; Ui.cls 715: If p <> ordPos Then
-			dw kw_cpnevv, var_ui_moveord_p, var_ui_ordpos
-			dw kw_goto_iffalse_n, if234_1
+			; Ui.cls 720: DrawTrkName SlotOf(curTrk)
+			dw p_ui_slotof_c, var_ui_curtrk
+			dw kw_vtov, var_ui_slotof_slotof, tmp0
+			dw p_ui_drawtrkname_c, tmp0
 
-			; Ui.cls 716: ordPos = p
-			dw kw_vtov, var_ui_moveord_p, var_ui_ordpos
-
-			; Ui.cls 717: SetPattern
-			dw p_ui_setpattern_c
-
-			; Ui.cls 718: If view = VPat Then DrawPattern
-			dw kw_cpeqvl, var_ui_view, 0
-			dw kw_goto_iffalse_n, if235_1
-			dw p_ui_drawpattern_c
-if235_1:
-
-			; Ui.cls 719: End If
-if234_1:
-			dw p_ui_moveord_r
+			; Ui.cls 721: End If
+if232_1:
+			dw p_ui_keyspat_r
 
 ntc_rg82_e:
 			IF ($ < 65536) && (ntc_rg83_e - ntc_rg83 + $ > 47616)	; fwdref-ok
@@ -5067,128 +5070,48 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg83:
 ; ============================================================
-; sub keysins (normal mode)
+; sub moveord (normal mode)
 ; ============================================================
 
-p_ui_keysins:
+p_ui_moveord:
 
-			; Ui.cls 723: Dim o As Integer, v As Integer, ix As Integer, t As Integer
+			; Ui.cls 725: Dim p As Integer
 
-			; Ui.cls 724: o = parm
-			dw kw_vtov, var_ui_parm, var_ui_keysins_o
+			; Ui.cls 726: p = ordPos + n
+			dw kw_add, var_ui_ordpos, var_ui_moveord_n, var_ui_moveord_p
 
-			; Ui.cls 725: If Rep(0, Kbd.KUp) And parm > 0 Then parm = parm - 1
-			dw p_ui_rep_c, lit_0, lit_0
-			dw kw_vtov, var_ui_rep_rep, tmp0
-			dw kw_scpgtvl, var_ui_parm, 0
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if236_1
-			dw kw_dec, var_ui_parm
-if236_1:
+			; Ui.cls 727: If p < 0 Then p = 0
+			dw kw_scpltvl, var_ui_moveord_p, 0
+			dw kw_goto_iffalse_n, if234_1
+			dw kw_ztov, var_ui_moveord_p
+if234_1:
 
-			; Ui.cls 726: If Rep(1, Kbd.KDown) And parm < 15 Then parm = parm + 1
-			dw p_ui_rep_c, lit_1, lit_2
-			dw kw_vtov, var_ui_rep_rep, tmp0
-			dw kw_scpltvl, var_ui_parm, 15
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if237_1
-			dw kw_inc, var_ui_parm
+			; Ui.cls 728: If p > Song.OrdLen - 1 Then p = Song.OrdLen - 1
+			dw kw_addl, var_song_ordlen, -1, tmp1
+			dw kw_scpgtvv, var_ui_moveord_p, tmp1
+			dw kw_goto_iffalse_n, if235_1
+			dw kw_addl, var_song_ordlen, -1, var_ui_moveord_p
+if235_1:
+
+			; Ui.cls 729: If p <> ordPos Then
+			dw kw_cpnevv, var_ui_moveord_p, var_ui_ordpos
+			dw kw_goto_iffalse_n, if236_1
+
+			; Ui.cls 730: ordPos = p
+			dw kw_vtov, var_ui_moveord_p, var_ui_ordpos
+
+			; Ui.cls 731: SetPattern
+			dw p_ui_setpattern_c
+
+			; Ui.cls 732: If view = VPat Then DrawPattern
+			dw kw_cpeqvl, var_ui_view, 0
+			dw kw_goto_iffalse_n, if237_1
+			dw p_ui_drawpattern_c
 if237_1:
 
-			; Ui.cls 727: If parm <> o Then
-			dw kw_cpnevv, var_ui_parm, var_ui_keysins_o
-			dw kw_goto_iffalse_n, if238_1
-
-			; Ui.cls 728: DrawParm o
-			dw p_ui_drawparm_c, var_ui_keysins_o
-
-			; Ui.cls 729: DrawParm parm
-			dw p_ui_drawparm_c, var_ui_parm
-
-			; Ui.cls 730: Screen.Text 2, 20, Left$(HelpOf(parm) + Space$(78), 78), 0
-			dw p_ui_helpof_c, var_ui_parm
-			dw kw_strcpy, stmp2, var_ui_helpof_helpof
-			dw kw_strspace, stmp3, lit_78
-			dw kw_strcat, stmp2, stmp3
-			dw kw_strleft, stmp2, stmp2, lit_78
-			dw fn_screen_text, lit_2, lit_20, stmp2, lit_0
-
-			; Ui.cls 731: End If
-if238_1:
-
-			; Ui.cls 732: ix = curIns * 16 + parm
-			dw kw_mulvl, var_ui_curins, 16, tmp0
-			dw kw_add, tmp0, var_ui_parm, var_ui_keysins_ix
-
-			; Ui.cls 733: v = Song.Ins(ix)
-			dw kw_aget8, arr_song_ins, var_ui_keysins_ix, var_ui_keysins_v
-
-			; Ui.cls 734: If Rep(2, Kbd.KLeft) And v > 0 Then
-			dw p_ui_rep_c, lit_2, lit_8
-			dw kw_vtov, var_ui_rep_rep, tmp0
-			dw kw_scpgtvl, var_ui_keysins_v, 0
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if239_1
-
-			; Ui.cls 735: Song.Ins(ix) = v - 1
-			dw kw_addl, var_ui_keysins_v, -1, tmp1
-			dw kw_aset8, arr_song_ins, var_ui_keysins_ix, tmp1
-
-			; Ui.cls 736: DrawParm parm
-			dw p_ui_drawparm_c, var_ui_parm
-
-			; Ui.cls 737: End If
-if239_1:
-
-			; Ui.cls 738: If Rep(3, Kbd.KRight) And v < pmax(parm) Then
-			dw p_ui_rep_c, lit_3, lit_1
-			dw kw_vtov, var_ui_rep_rep, tmp0
-			dw kw_aget8, arr_ui_pmax, var_ui_parm, tmp2
-			dw kw_scpltvv, var_ui_keysins_v, tmp2
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if240_1
-
-			; Ui.cls 739: Song.Ins(ix) = v + 1
-			dw kw_addl, var_ui_keysins_v, 1, tmp1
-			dw kw_aset8, arr_song_ins, var_ui_keysins_ix, tmp1
-
-			; Ui.cls 740: DrawParm parm
-			dw p_ui_drawparm_c, var_ui_parm
-
-			; Ui.cls 741: End If
-if240_1:
-
-			; Ui.cls 742: If Kbd.Hit(Kbd.KTab) Then
-			dw fn_kbd_hit, lit_68, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if241_1
-
-			; Ui.cls 743: t = SlotOf(curTrk) + 1
-			dw p_ui_slotof_c, var_ui_curtrk
-			dw kw_vtov, var_ui_slotof_slotof, tmp0
-			dw kw_addl, tmp0, 1, var_ui_keysins_t
-
-			; Ui.cls 744: If t >= Screen.Nv Then t = 0
-			dw kw_scpgevv, var_ui_keysins_t, var_screen_nv
-			dw kw_goto_iffalse_n, if242_1
-			dw kw_ztov, var_ui_keysins_t
-if242_1:
-
-			; Ui.cls 745: curTrk = Screen.Vt(t)
-			dw kw_aget8, arr_screen_vt, var_ui_keysins_t, var_ui_curtrk
-
-			; Ui.cls 746: Screen.Text 2, 22, "audition on track " + trkName(curTrk), 0
-			dw kw_sget, arr_ui_trkname, var_ui_curtrk, stmp3, 8
-			dw kw_strcpy, stmp2, str105
-			dw kw_strcat, stmp2, stmp3
-			dw fn_screen_text, lit_2, lit_22, stmp2, lit_0
-
-			; Ui.cls 747: End If
-if241_1:
-			dw p_ui_keysins_r
+			; Ui.cls 733: End If
+if236_1:
+			dw p_ui_moveord_r
 
 ntc_rg83_e:
 			IF ($ < 65536) && (ntc_rg84_e - ntc_rg84 + $ > 47616)	; fwdref-ok
@@ -5197,188 +5120,128 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg84:
 ; ============================================================
-; sub keysord (normal mode)
+; sub keysins (normal mode)
 ; ============================================================
 
-p_ui_keysord:
+p_ui_keysins:
 
-			; Ui.cls 751: Dim i As Integer, p As Integer
+			; Ui.cls 737: Dim o As Integer, v As Integer, ix As Integer, t As Integer
 
-			; Ui.cls 752: If Rep(0, Kbd.KUp) Then MoveOrdCursor -1
+			; Ui.cls 738: o = parm
+			dw kw_vtov, var_ui_parm, var_ui_keysins_o
+
+			; Ui.cls 739: If Rep(0, Kbd.KUp) And parm > 0 Then parm = parm - 1
 			dw p_ui_rep_c, lit_0, lit_0
-			dw kw_goto_ifzero_n, var_ui_rep_rep, if243_1
-			dw p_ui_moveordcursor_c, lit_m1
-if243_1:
+			dw kw_vtov, var_ui_rep_rep, tmp0
+			dw kw_scpgtvl, var_ui_parm, 0
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if238_1
+			dw kw_dec, var_ui_parm
+if238_1:
 
-			; Ui.cls 753: If Rep(1, Kbd.KDown) Then MoveOrdCursor 1
+			; Ui.cls 740: If Rep(1, Kbd.KDown) And parm < 15 Then parm = parm + 1
 			dw p_ui_rep_c, lit_1, lit_2
-			dw kw_goto_ifzero_n, var_ui_rep_rep, if244_1
-			dw p_ui_moveordcursor_c, lit_1
-if244_1:
+			dw kw_vtov, var_ui_rep_rep, tmp0
+			dw kw_scpltvl, var_ui_parm, 15
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if239_1
+			dw kw_inc, var_ui_parm
+if239_1:
 
-			; Ui.cls 754: If Rep(2, Kbd.KLeft) And Song.Ord(ordPos) > 0 Then
+			; Ui.cls 741: If parm <> o Then
+			dw kw_cpnevv, var_ui_parm, var_ui_keysins_o
+			dw kw_goto_iffalse_n, if240_1
+
+			; Ui.cls 742: DrawParm o
+			dw p_ui_drawparm_c, var_ui_keysins_o
+
+			; Ui.cls 743: DrawParm parm
+			dw p_ui_drawparm_c, var_ui_parm
+
+			; Ui.cls 744: Screen.Text 2, 20, Left$(HelpOf(parm) + Space$(78), 78), 0
+			dw p_ui_helpof_c, var_ui_parm
+			dw kw_strcpy, stmp2, var_ui_helpof_helpof
+			dw kw_strspace, stmp3, lit_78
+			dw kw_strcat, stmp2, stmp3
+			dw kw_strleft, stmp2, stmp2, lit_78
+			dw fn_screen_text, lit_2, lit_20, stmp2, lit_0
+
+			; Ui.cls 745: End If
+if240_1:
+
+			; Ui.cls 746: ix = curIns * 16 + parm
+			dw kw_mulvl, var_ui_curins, 16, tmp0
+			dw kw_add, tmp0, var_ui_parm, var_ui_keysins_ix
+
+			; Ui.cls 747: v = Song.Ins(ix)
+			dw kw_aget8, arr_song_ins, var_ui_keysins_ix, var_ui_keysins_v
+
+			; Ui.cls 748: If Rep(2, Kbd.KLeft) And v > 0 Then
 			dw p_ui_rep_c, lit_2, lit_8
 			dw kw_vtov, var_ui_rep_rep, tmp0
-			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
-			dw kw_scpgtvl, tmp1, 0
+			dw kw_scpgtvl, var_ui_keysins_v, 0
 			dw kw_ftov, tmp1
 			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if245_1
+			dw kw_goto_ifzero_n, tmp0, if241_1
 
-			; Ui.cls 755: Song.Ord(ordPos) = Song.Ord(ordPos) - 1
-			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
-			dw kw_dec, tmp1
-			dw kw_aset8, arr_song_ord, var_ui_ordpos, tmp1
+			; Ui.cls 749: Song.Ins(ix) = v - 1
+			dw kw_addl, var_ui_keysins_v, -1, tmp1
+			dw kw_aset8, arr_song_ins, var_ui_keysins_ix, tmp1
 
-			; Ui.cls 756: SetPattern
-			dw p_ui_setpattern_c
+			; Ui.cls 750: DrawParm parm
+			dw p_ui_drawparm_c, var_ui_parm
 
-			; Ui.cls 757: DrawOrdPos ordPos
-			dw p_ui_drawordpos_c, var_ui_ordpos
+			; Ui.cls 751: End If
+if241_1:
 
-			; Ui.cls 758: End If
-if245_1:
-
-			; Ui.cls 759: If Rep(3, Kbd.KRight) And Song.Ord(ordPos) < Song.NPAT - 1 Then
+			; Ui.cls 752: If Rep(3, Kbd.KRight) And v < pmax(parm) Then
 			dw p_ui_rep_c, lit_3, lit_1
 			dw kw_vtov, var_ui_rep_rep, tmp0
-			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
-			dw kw_scpltvl, tmp1, 63
+			dw kw_aget8, arr_ui_pmax, var_ui_parm, tmp2
+			dw kw_scpltvv, var_ui_keysins_v, tmp2
 			dw kw_ftov, tmp1
 			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if246_1
+			dw kw_goto_ifzero_n, tmp0, if242_1
 
-			; Ui.cls 760: Song.Ord(ordPos) = Song.Ord(ordPos) + 1
-			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
-			dw kw_inc, tmp1
-			dw kw_aset8, arr_song_ord, var_ui_ordpos, tmp1
+			; Ui.cls 753: Song.Ins(ix) = v + 1
+			dw kw_addl, var_ui_keysins_v, 1, tmp1
+			dw kw_aset8, arr_song_ins, var_ui_keysins_ix, tmp1
 
-			; Ui.cls 761: SetPattern
-			dw p_ui_setpattern_c
+			; Ui.cls 754: DrawParm parm
+			dw p_ui_drawparm_c, var_ui_parm
 
-			; Ui.cls 762: DrawOrdPos ordPos
-			dw p_ui_drawordpos_c, var_ui_ordpos
+			; Ui.cls 755: End If
+if242_1:
 
-			; Ui.cls 763: End If
-if246_1:
+			; Ui.cls 756: If Kbd.Hit(Kbd.KTab) Then
+			dw fn_kbd_hit, lit_68, var_kbd_hit_hit
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if243_1
 
-			; Ui.cls 764: If Kbd.Hit(Kbd.KReturn) And Song.OrdLen < 64 Then
-			dw fn_kbd_hit, lit_18, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpltvl, var_song_ordlen, 64
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if247_1
+			; Ui.cls 757: t = SlotOf(curTrk) + 1
+			dw p_ui_slotof_c, var_ui_curtrk
+			dw kw_vtov, var_ui_slotof_slotof, tmp0
+			dw kw_addl, tmp0, 1, var_ui_keysins_t
 
-			; Ui.cls 765: For i = Song.OrdLen To ordPos + 2 Step -1
-			dw kw_vtov, var_song_ordlen, var_ui_keysord_i
-			dw kw_addl, var_ui_ordpos, 2, for248_l
-			dw kw_fordnv_n, var_ui_keysord_i, for248_l, for248_e
-for248_t:
+			; Ui.cls 758: If t >= Screen.Nv Then t = 0
+			dw kw_scpgevv, var_ui_keysins_t, var_screen_nv
+			dw kw_goto_iffalse_n, if244_1
+			dw kw_ztov, var_ui_keysins_t
+if244_1:
 
-			; Ui.cls 766: Song.Ord(i) = Song.Ord(i - 1)
-			dw kw_addl, var_ui_keysord_i, -1, tmp1
-			dw kw_aget8, arr_song_ord, tmp1, tmp1
-			dw kw_aset8, arr_song_ord, var_ui_keysord_i, tmp1
+			; Ui.cls 759: curTrk = Screen.Vt(t)
+			dw kw_aget8, arr_screen_vt, var_ui_keysins_t, var_ui_curtrk
 
-			; Ui.cls 767: Next
-			dw kw_nextdnv_n, var_ui_keysord_i, -1, for248_l, for248_t
-for248_e:
+			; Ui.cls 760: Screen.Text 2, 22, "audition on track " + trkName(curTrk), 0
+			dw kw_sget, arr_ui_trkname, var_ui_curtrk, stmp3, 8
+			dw kw_strcpy, stmp2, str105
+			dw kw_strcat, stmp2, stmp3
+			dw fn_screen_text, lit_2, lit_22, stmp2, lit_0
 
-			; Ui.cls 768: Song.OrdLen = Song.OrdLen + 1
-			dw kw_inc, var_song_ordlen
-
-			; Ui.cls 769: If ordPos + 1 < Song.OrdLen Then Song.Ord(ordPos + 1) = Song.Ord(ordPos)
-			dw kw_addl, var_ui_ordpos, 1, tmp0
-			dw kw_scpltvv, tmp0, var_song_ordlen
-			dw kw_goto_iffalse_n, if249_1
-			dw kw_addl, var_ui_ordpos, 1, tmp0
-			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
-			dw kw_aset8, arr_song_ord, tmp0, tmp1
-if249_1:
-
-			; Ui.cls 770: DrawOrd
-			dw p_ui_draword_c
-
-			; Ui.cls 771: End If
-if247_1:
-
-			; Ui.cls 772: If Kbd.Hit(Kbd.KDel) And Song.OrdLen > 1 Then
-			dw fn_kbd_hit, lit_79, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpgtvl, var_song_ordlen, 1
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if250_1
-
-			; Ui.cls 773: For i = ordPos To Song.OrdLen - 2
-			dw kw_vtov, var_ui_ordpos, var_ui_keysord_i
-			dw kw_addl, var_song_ordlen, -2, for251_l
-			dw kw_forupv_n, var_ui_keysord_i, for251_l, for251_e
-for251_t:
-
-			; Ui.cls 774: Song.Ord(i) = Song.Ord(i + 1)
-			dw kw_addl, var_ui_keysord_i, 1, tmp1
-			dw kw_aget8, arr_song_ord, tmp1, tmp1
-			dw kw_aset8, arr_song_ord, var_ui_keysord_i, tmp1
-
-			; Ui.cls 775: Next
-			dw kw_next1v_n, var_ui_keysord_i, for251_l, for251_t
-for251_e:
-
-			; Ui.cls 776: Song.OrdLen = Song.OrdLen - 1
-			dw kw_dec, var_song_ordlen
-
-			; Ui.cls 777: If ordPos > Song.OrdLen - 1 Then ordPos = Song.OrdLen - 1
-			dw kw_addl, var_song_ordlen, -1, tmp1
-			dw kw_scpgtvv, var_ui_ordpos, tmp1
-			dw kw_goto_iffalse_n, if252_1
-			dw kw_addl, var_song_ordlen, -1, var_ui_ordpos
-if252_1:
-
-			; Ui.cls 778: SetPattern
-			dw p_ui_setpattern_c
-
-			; Ui.cls 779: DrawAll
-			dw p_ui_drawall_c
-
-			; Ui.cls 780: End If
-if250_1:
-
-			; Ui.cls 782: If Kbd.Hit(25) And Song.Speed > 1 Then
-			dw fn_kbd_hit, lit_25, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpgtvl, var_song_speed, 1
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if253_1
-
-			; Ui.cls 783: Song.Speed = Song.Speed - 1
-			dw kw_dec, var_song_speed
-
-			; Ui.cls 784: DrawOrd
-			dw p_ui_draword_c
-
-			; Ui.cls 785: End If
-if253_1:
-
-			; Ui.cls 786: If Kbd.Hit(24) And Song.Speed < 31 Then
-			dw fn_kbd_hit, lit_24, var_kbd_hit_hit
-			dw kw_vtov, var_kbd_hit_hit, tmp0
-			dw kw_scpltvl, var_song_speed, 31
-			dw kw_ftov, tmp1
-			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if254_1
-
-			; Ui.cls 787: Song.Speed = Song.Speed + 1
-			dw kw_inc, var_song_speed
-
-			; Ui.cls 788: DrawOrd
-			dw p_ui_draword_c
-
-			; Ui.cls 789: End If
-if254_1:
-			dw p_ui_keysord_r
+			; Ui.cls 761: End If
+if243_1:
+			dw p_ui_keysins_r
 
 ntc_rg84_e:
 			IF ($ < 65536) && (ntc_rg85_e - ntc_rg85 + $ > 47616)	; fwdref-ok
@@ -5387,43 +5250,188 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg85:
 ; ============================================================
-; sub moveordcursor (normal mode)
+; sub keysord (normal mode)
 ; ============================================================
 
-p_ui_moveordcursor:
+p_ui_keysord:
 
-			; Ui.cls 793: Dim o As Integer, p As Integer
+			; Ui.cls 765: Dim i As Integer, p As Integer
 
-			; Ui.cls 794: o = ordPos
-			dw kw_vtov, var_ui_ordpos, var_ui_moveordcursor_o
+			; Ui.cls 766: If Rep(0, Kbd.KUp) Then MoveOrdCursor -1
+			dw p_ui_rep_c, lit_0, lit_0
+			dw kw_goto_ifzero_n, var_ui_rep_rep, if245_1
+			dw p_ui_moveordcursor_c, lit_m1
+if245_1:
 
-			; Ui.cls 795: p = ordPos + n * 16
-			dw kw_mulvl, var_ui_moveordcursor_n, 16, tmp1
-			dw kw_add, var_ui_ordpos, tmp1, var_ui_moveordcursor_p
+			; Ui.cls 767: If Rep(1, Kbd.KDown) Then MoveOrdCursor 1
+			dw p_ui_rep_c, lit_1, lit_2
+			dw kw_goto_ifzero_n, var_ui_rep_rep, if246_1
+			dw p_ui_moveordcursor_c, lit_1
+if246_1:
 
-			; Ui.cls 796: If p >= 0 And p < Song.OrdLen Then
-			dw kw_scpgevl, var_ui_moveordcursor_p, 0
-			dw kw_ftov, tmp0
-			dw kw_scpltvv, var_ui_moveordcursor_p, var_song_ordlen
+			; Ui.cls 768: If Rep(2, Kbd.KLeft) And Song.Ord(ordPos) > 0 Then
+			dw p_ui_rep_c, lit_2, lit_8
+			dw kw_vtov, var_ui_rep_rep, tmp0
+			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
+			dw kw_scpgtvl, tmp1, 0
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if247_1
+
+			; Ui.cls 769: Song.Ord(ordPos) = Song.Ord(ordPos) - 1
+			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
+			dw kw_dec, tmp1
+			dw kw_aset8, arr_song_ord, var_ui_ordpos, tmp1
+
+			; Ui.cls 770: SetPattern
+			dw p_ui_setpattern_c
+
+			; Ui.cls 771: DrawOrdPos ordPos
+			dw p_ui_drawordpos_c, var_ui_ordpos
+
+			; Ui.cls 772: End If
+if247_1:
+
+			; Ui.cls 773: If Rep(3, Kbd.KRight) And Song.Ord(ordPos) < Song.NPAT - 1 Then
+			dw p_ui_rep_c, lit_3, lit_1
+			dw kw_vtov, var_ui_rep_rep, tmp0
+			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
+			dw kw_scpltvl, tmp1, 63
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if248_1
+
+			; Ui.cls 774: Song.Ord(ordPos) = Song.Ord(ordPos) + 1
+			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
+			dw kw_inc, tmp1
+			dw kw_aset8, arr_song_ord, var_ui_ordpos, tmp1
+
+			; Ui.cls 775: SetPattern
+			dw p_ui_setpattern_c
+
+			; Ui.cls 776: DrawOrdPos ordPos
+			dw p_ui_drawordpos_c, var_ui_ordpos
+
+			; Ui.cls 777: End If
+if248_1:
+
+			; Ui.cls 778: If Kbd.Hit(Kbd.KReturn) And Song.OrdLen < 64 Then
+			dw fn_kbd_hit, lit_18, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpltvl, var_song_ordlen, 64
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if249_1
+
+			; Ui.cls 779: For i = Song.OrdLen To ordPos + 2 Step -1
+			dw kw_vtov, var_song_ordlen, var_ui_keysord_i
+			dw kw_addl, var_ui_ordpos, 2, for250_l
+			dw kw_fordnv_n, var_ui_keysord_i, for250_l, for250_e
+for250_t:
+
+			; Ui.cls 780: Song.Ord(i) = Song.Ord(i - 1)
+			dw kw_addl, var_ui_keysord_i, -1, tmp1
+			dw kw_aget8, arr_song_ord, tmp1, tmp1
+			dw kw_aset8, arr_song_ord, var_ui_keysord_i, tmp1
+
+			; Ui.cls 781: Next
+			dw kw_nextdnv_n, var_ui_keysord_i, -1, for250_l, for250_t
+for250_e:
+
+			; Ui.cls 782: Song.OrdLen = Song.OrdLen + 1
+			dw kw_inc, var_song_ordlen
+
+			; Ui.cls 783: If ordPos + 1 < Song.OrdLen Then Song.Ord(ordPos + 1) = Song.Ord(ordPos)
+			dw kw_addl, var_ui_ordpos, 1, tmp0
+			dw kw_scpltvv, tmp0, var_song_ordlen
+			dw kw_goto_iffalse_n, if251_1
+			dw kw_addl, var_ui_ordpos, 1, tmp0
+			dw kw_aget8, arr_song_ord, var_ui_ordpos, tmp1
+			dw kw_aset8, arr_song_ord, tmp0, tmp1
+if251_1:
+
+			; Ui.cls 784: DrawOrd
+			dw p_ui_draword_c
+
+			; Ui.cls 785: End If
+if249_1:
+
+			; Ui.cls 786: If Kbd.Hit(Kbd.KDel) And Song.OrdLen > 1 Then
+			dw fn_kbd_hit, lit_79, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpgtvl, var_song_ordlen, 1
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if252_1
+
+			; Ui.cls 787: For i = ordPos To Song.OrdLen - 2
+			dw kw_vtov, var_ui_ordpos, var_ui_keysord_i
+			dw kw_addl, var_song_ordlen, -2, for253_l
+			dw kw_forupv_n, var_ui_keysord_i, for253_l, for253_e
+for253_t:
+
+			; Ui.cls 788: Song.Ord(i) = Song.Ord(i + 1)
+			dw kw_addl, var_ui_keysord_i, 1, tmp1
+			dw kw_aget8, arr_song_ord, tmp1, tmp1
+			dw kw_aset8, arr_song_ord, var_ui_keysord_i, tmp1
+
+			; Ui.cls 789: Next
+			dw kw_next1v_n, var_ui_keysord_i, for253_l, for253_t
+for253_e:
+
+			; Ui.cls 790: Song.OrdLen = Song.OrdLen - 1
+			dw kw_dec, var_song_ordlen
+
+			; Ui.cls 791: If ordPos > Song.OrdLen - 1 Then ordPos = Song.OrdLen - 1
+			dw kw_addl, var_song_ordlen, -1, tmp1
+			dw kw_scpgtvv, var_ui_ordpos, tmp1
+			dw kw_goto_iffalse_n, if254_1
+			dw kw_addl, var_song_ordlen, -1, var_ui_ordpos
+if254_1:
+
+			; Ui.cls 792: SetPattern
+			dw p_ui_setpattern_c
+
+			; Ui.cls 793: DrawAll
+			dw p_ui_drawall_c
+
+			; Ui.cls 794: End If
+if252_1:
+
+			; Ui.cls 796: If Kbd.Hit(25) And Song.Speed > 1 Then
+			dw fn_kbd_hit, lit_25, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpgtvl, var_song_speed, 1
 			dw kw_ftov, tmp1
 			dw kw_andvv, tmp0, tmp1, tmp0
 			dw kw_goto_ifzero_n, tmp0, if255_1
 
-			; Ui.cls 797: ordPos = p
-			dw kw_vtov, var_ui_moveordcursor_p, var_ui_ordpos
+			; Ui.cls 797: Song.Speed = Song.Speed - 1
+			dw kw_dec, var_song_speed
 
-			; Ui.cls 798: SetPattern
-			dw p_ui_setpattern_c
+			; Ui.cls 798: DrawOrd
+			dw p_ui_draword_c
 
-			; Ui.cls 799: DrawOrdPos o
-			dw p_ui_drawordpos_c, var_ui_moveordcursor_o
-
-			; Ui.cls 800: DrawOrdPos p
-			dw p_ui_drawordpos_c, var_ui_moveordcursor_p
-
-			; Ui.cls 801: End If
+			; Ui.cls 799: End If
 if255_1:
-			dw p_ui_moveordcursor_r
+
+			; Ui.cls 800: If Kbd.Hit(24) And Song.Speed < 31 Then
+			dw fn_kbd_hit, lit_24, var_kbd_hit_hit
+			dw kw_vtov, var_kbd_hit_hit, tmp0
+			dw kw_scpltvl, var_song_speed, 31
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if256_1
+
+			; Ui.cls 801: Song.Speed = Song.Speed + 1
+			dw kw_inc, var_song_speed
+
+			; Ui.cls 802: DrawOrd
+			dw p_ui_draword_c
+
+			; Ui.cls 803: End If
+if256_1:
+			dw p_ui_keysord_r
 
 ntc_rg85_e:
 			IF ($ < 65536) && (ntc_rg86_e - ntc_rg86 + $ > 47616)	; fwdref-ok
@@ -5432,99 +5440,144 @@ ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg86:
 ; ============================================================
+; sub moveordcursor (normal mode)
+; ============================================================
+
+p_ui_moveordcursor:
+
+			; Ui.cls 807: Dim o As Integer, p As Integer
+
+			; Ui.cls 808: o = ordPos
+			dw kw_vtov, var_ui_ordpos, var_ui_moveordcursor_o
+
+			; Ui.cls 809: p = ordPos + n * 16
+			dw kw_mulvl, var_ui_moveordcursor_n, 16, tmp1
+			dw kw_add, var_ui_ordpos, tmp1, var_ui_moveordcursor_p
+
+			; Ui.cls 810: If p >= 0 And p < Song.OrdLen Then
+			dw kw_scpgevl, var_ui_moveordcursor_p, 0
+			dw kw_ftov, tmp0
+			dw kw_scpltvv, var_ui_moveordcursor_p, var_song_ordlen
+			dw kw_ftov, tmp1
+			dw kw_andvv, tmp0, tmp1, tmp0
+			dw kw_goto_ifzero_n, tmp0, if257_1
+
+			; Ui.cls 811: ordPos = p
+			dw kw_vtov, var_ui_moveordcursor_p, var_ui_ordpos
+
+			; Ui.cls 812: SetPattern
+			dw p_ui_setpattern_c
+
+			; Ui.cls 813: DrawOrdPos o
+			dw p_ui_drawordpos_c, var_ui_moveordcursor_o
+
+			; Ui.cls 814: DrawOrdPos p
+			dw p_ui_drawordpos_c, var_ui_moveordcursor_p
+
+			; Ui.cls 815: End If
+if257_1:
+			dw p_ui_moveordcursor_r
+
+ntc_rg86_e:
+			IF ($ < 65536) && (ntc_rg87_e - ntc_rg87 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg87:
+; ============================================================
 ; sub filedialog (normal mode)
 ; ============================================================
 
 p_ui_filedialog:
 
-			; Ui.cls 808: Dim k As Integer, n As String Max 8, fresh As Integer, go As Integer, w As Integer, r As Integer, c As String Max 1, nm As String Max 12
+			; Ui.cls 822: Dim k As Integer, n As String Max 8, fresh As Integer, go As Integer, w As Integer, r As Integer, c As String Max 1, nm As String Max 12
 
-			; Ui.cls 809: n = fname
+			; Ui.cls 823: n = fname
 			dw kw_strcpy, var_ui_filedialog_n, var_ui_fname
 
-			; Ui.cls 810: go = 0
+			; Ui.cls 824: go = 0
 			dw kw_ztov, var_ui_filedialog_go
 
-			; Ui.cls 811: fresh = -1
+			; Ui.cls 825: fresh = -1
 			dw kw_ltov, -1, var_ui_filedialog_fresh
 
-			; Ui.cls 812: Player.Stop
+			; Ui.cls 826: Player.Stop
 			dw p_player_stop_c
 
-			; Ui.cls 813: DrawState
+			; Ui.cls 827: DrawState
 			dw p_ui_drawstate_c
 
-			; Ui.cls 814: w = 0
+			; Ui.cls 828: w = 0
 			dw kw_ztov, var_ui_filedialog_w
 
-			; Ui.cls 815: Do                                  ' wait until every key is up (at most 2 seconds), and forget what was typed
-do256_t:
+			; Ui.cls 829: Do                                  ' wait until every key is up (at most 2 seconds), and forget what was typed
+do258_t:
 
-			; Ui.cls 816: Frame
+			; Ui.cls 830: Frame
 			dw kw_frame
 
-			; Ui.cls 817: Kbd.Scan
+			; Ui.cls 831: Kbd.Scan
 			dw fn_kbd_scan
 
-			; Ui.cls 818: k = Inkey
+			; Ui.cls 832: k = Inkey
 			dw kw_inkey, tmp0
 			dw kw_vtov, tmp0, var_ui_filedialog_k
 
-			; Ui.cls 819: w = w + 1
+			; Ui.cls 833: w = w + 1
 			dw kw_inc, var_ui_filedialog_w
 
-			; Ui.cls 820: Loop Until Kbd.Idle() Or w > 100
+			; Ui.cls 834: Loop Until Kbd.Idle() Or w > 100
 			dw fn_kbd_idle, var_kbd_idle_idle
 			dw kw_vtov, var_kbd_idle_idle, tmp0
 			dw kw_scpgtvl, var_ui_filedialog_w, 100
 			dw kw_ftov, tmp1
 			dw kw_orvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, do256_t
-do256_e:
+			dw kw_goto_ifzero_n, tmp0, do258_t
+do258_e:
 
-			; Ui.cls 821: Screen.Text 2, 21, Left$("                                                                          ", 76), 0
+			; Ui.cls 835: Screen.Text 2, 21, Left$("                                                                          ", 76), 0
 			dw kw_strleft, stmp2, str106, lit_76
 			dw fn_screen_text, lit_2, lit_21, stmp2, lit_0
 
-			; Ui.cls 822: Do
-do257_t:
+			; Ui.cls 836: Do
+do259_t:
 
-			; Ui.cls 823: If saving Then
-			dw kw_goto_ifzero_n, var_ui_filedialog_saving, if258_1
+			; Ui.cls 837: If saving Then
+			dw kw_goto_ifzero_n, var_ui_filedialog_saving, if260_1
 
-			; Ui.cls 824: Screen.Text 2, 21, "SAVE as: " + n + "_     (RETURN saves, ESC cancels)    ", 0
+			; Ui.cls 838: Screen.Text 2, 21, "SAVE as: " + n + "_     (RETURN saves, ESC cancels)    ", 0
 			dw kw_strcpy, stmp2, str107
 			dw kw_strcat, stmp2, var_ui_filedialog_n
 			dw kw_strcat, stmp2, str108
 			dw fn_screen_text, lit_2, lit_21, stmp2, lit_0
 
-			; Ui.cls 825: Else
-			dw if258_e_go
-if258_1:
+			; Ui.cls 839: Else
+			dw if260_e_go
+if260_1:
 
-			; Ui.cls 826: Screen.Text 2, 21, "LOAD: " + n + "_     (RETURN loads, ESC cancels)        ", 0
+			; Ui.cls 840: Screen.Text 2, 21, "LOAD: " + n + "_     (RETURN loads, ESC cancels)        ", 0
 			dw kw_strcpy, stmp2, str109
 			dw kw_strcat, stmp2, var_ui_filedialog_n
 			dw kw_strcat, stmp2, str110
 			dw fn_screen_text, lit_2, lit_21, stmp2, lit_0
 
-			; Ui.cls 827: End If
-if258_e:
+			; Ui.cls 841: End If
+if260_e:
 
-			; Ui.cls 828: Do
-do259_t:
+			; Ui.cls 842: Do
+do261_t:
 
-			; Ui.cls 829: Frame
+			; Ui.cls 843: Frame
 			dw kw_frame
 
-			; Ui.cls 830: Kbd.Scan
+			; Ui.cls 844: Kbd.Scan
 			dw fn_kbd_scan
 
-			; Ui.cls 831: k = Inkey
+			; Ui.cls 845: k = Inkey
 			dw kw_inkey, tmp0
 			dw kw_vtov, tmp0, var_ui_filedialog_k
 
-			; Ui.cls 832: Loop Until k <> 0 Or Kbd.Hit(Kbd.KEsc) Or Kbd.Hit(Kbd.KReturn)
+			; Ui.cls 846: Loop Until k <> 0 Or Kbd.Hit(Kbd.KEsc) Or Kbd.Hit(Kbd.KReturn)
 			dw kw_cpnevl, var_ui_filedialog_k, 0
 			dw kw_ftov, tmp0
 			dw fn_kbd_hit, lit_66, var_kbd_hit_hit
@@ -5533,60 +5586,60 @@ do259_t:
 			dw fn_kbd_hit, lit_18, var_kbd_hit_hit
 			dw kw_vtov, var_kbd_hit_hit, tmp1
 			dw kw_orvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, do259_t
-do259_e:
+			dw kw_goto_ifzero_n, tmp0, do261_t
+do261_e:
 
-			; Ui.cls 833: If Kbd.Hit(Kbd.KEsc) Then
+			; Ui.cls 847: If Kbd.Hit(Kbd.KEsc) Then
 			dw fn_kbd_hit, lit_66, var_kbd_hit_hit
-			dw kw_goto_ifzero_n, var_kbd_hit_hit, if260_1
+			dw kw_goto_ifzero_n, var_kbd_hit_hit, if262_1
 
-			; Ui.cls 834: go = -1
+			; Ui.cls 848: go = -1
 			dw kw_ltov, -1, var_ui_filedialog_go
 
-			; Ui.cls 835: ElseIf k = 13 Or Kbd.Hit(Kbd.KReturn) Then
-			dw if260_e_go
-if260_1:
+			; Ui.cls 849: ElseIf k = 13 Or Kbd.Hit(Kbd.KReturn) Then
+			dw if262_e_go
+if262_1:
 			dw kw_cpeqvl, var_ui_filedialog_k, 13
 			dw kw_ftov, tmp0
 			dw fn_kbd_hit, lit_18, var_kbd_hit_hit
 			dw kw_vtov, var_kbd_hit_hit, tmp1
 			dw kw_orvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if260_2
+			dw kw_goto_ifzero_n, tmp0, if262_2
 
-			; Ui.cls 836: go = 1
+			; Ui.cls 850: go = 1
 			dw kw_ltov, 1, var_ui_filedialog_go
 
-			; Ui.cls 837: ElseIf k = 127 Then
-			dw if260_e_go
-if260_2:
+			; Ui.cls 851: ElseIf k = 127 Then
+			dw if262_e_go
+if262_2:
 			dw kw_cpeqvl, var_ui_filedialog_k, 127
-			dw kw_goto_iffalse_n, if260_3
+			dw kw_goto_iffalse_n, if262_3
 
-			; Ui.cls 838: If Len(n) > 0 Then n = Left$(n, Len(n) - 1)
+			; Ui.cls 852: If Len(n) > 0 Then n = Left$(n, Len(n) - 1)
 			dw kw_strlen, var_ui_filedialog_n, tmp0
 			dw kw_scpgtvl, tmp0, 0
-			dw kw_goto_iffalse_n, if260_e
+			dw kw_goto_iffalse_n, if262_e
 			dw kw_strlen, var_ui_filedialog_n, tmp1
 			dw kw_dec, tmp1
 			dw kw_strleft, stmp0, var_ui_filedialog_n, tmp1
 			dw kw_strcpy, var_ui_filedialog_n, stmp0
-if261_1:
+if263_1:
 
-			; Ui.cls 839: Else
-			dw if260_e_go
-if260_3:
+			; Ui.cls 853: Else
+			dw if262_e_go
+if262_3:
 
-			; Ui.cls 840: If k >= 97 And k <= 122 Then k = k - 32
+			; Ui.cls 854: If k >= 97 And k <= 122 Then k = k - 32
 			dw kw_scpgevl, var_ui_filedialog_k, 97
 			dw kw_ftov, tmp0
 			dw kw_scplevl, var_ui_filedialog_k, 122
 			dw kw_ftov, tmp1
 			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if262_1
+			dw kw_goto_ifzero_n, tmp0, if264_1
 			dw kw_addl, var_ui_filedialog_k, -32, var_ui_filedialog_k
-if262_1:
+if264_1:
 
-			; Ui.cls 841: If (k >= 65 And k <= 90) Or (k >= 48 And k <= 57) Then
+			; Ui.cls 855: If (k >= 65 And k <= 90) Or (k >= 48 And k <= 57) Then
 			dw kw_scpgevl, var_ui_filedialog_k, 65
 			dw kw_ftov, tmp0
 			dw kw_scplevl, var_ui_filedialog_k, 90
@@ -5598,233 +5651,174 @@ if262_1:
 			dw kw_ftov, tmp2
 			dw kw_andvv, tmp1, tmp2, tmp1
 			dw kw_orvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if263_1
+			dw kw_goto_ifzero_n, tmp0, if265_1
 
-			; Ui.cls 842: If fresh Then n = ""
-			dw kw_goto_ifzero_n, var_ui_filedialog_fresh, if264_1
+			; Ui.cls 856: If fresh Then n = ""
+			dw kw_goto_ifzero_n, var_ui_filedialog_fresh, if266_1
 			dw kw_strcpy, var_ui_filedialog_n, str18
-if264_1:
+if266_1:
 
-			; Ui.cls 843: fresh = 0
+			; Ui.cls 857: fresh = 0
 			dw kw_ztov, var_ui_filedialog_fresh
 
-			; Ui.cls 844: If Len(n) < 8 Then n = n + Chr$(k)
+			; Ui.cls 858: If Len(n) < 8 Then n = n + Chr$(k)
 			dw kw_strlen, var_ui_filedialog_n, tmp0
 			dw kw_scpltvl, tmp0, 8
-			dw kw_goto_iffalse_n, if265_1
+			dw kw_goto_iffalse_n, if267_1
 			dw kw_strchr, stmp1, var_ui_filedialog_k
 			dw kw_strcat, var_ui_filedialog_n, stmp1
+if267_1:
+
+			; Ui.cls 859: End If
 if265_1:
 
-			; Ui.cls 845: End If
-if263_1:
+			; Ui.cls 860: End If
+if262_e:
 
-			; Ui.cls 846: End If
-if260_e:
-
-			; Ui.cls 847: Loop Until go <> 0
+			; Ui.cls 861: Loop Until go <> 0
 			dw kw_cpnevl, var_ui_filedialog_go, 0
-			dw kw_goto_iffalse_n, do257_t
-do257_e:
+			dw kw_goto_iffalse_n, do259_t
+do259_e:
 
-			; Ui.cls 848: status = ""
+			; Ui.cls 862: status = ""
 			dw kw_strcpy, var_ui_status, str18
 
-			; Ui.cls 849: If go = 1 And Len(n) > 0 Then
+			; Ui.cls 863: If go = 1 And Len(n) > 0 Then
 			dw kw_cpeqvl, var_ui_filedialog_go, 1
 			dw kw_ftov, tmp0
 			dw kw_strlen, var_ui_filedialog_n, tmp1
 			dw kw_scpgtvl, tmp1, 0
 			dw kw_ftov, tmp1
 			dw kw_andvv, tmp0, tmp1, tmp0
-			dw kw_goto_ifzero_n, tmp0, if266_1
+			dw kw_goto_ifzero_n, tmp0, if268_1
 
-			; Ui.cls 850: fname = n
+			; Ui.cls 864: fname = n
 			dw kw_strcpy, var_ui_fname, var_ui_filedialog_n
 
-			; Ui.cls 851: nm = n + ".CYS"
+			; Ui.cls 865: nm = n + ".CYS"
 			dw kw_strcpy, var_ui_filedialog_nm, var_ui_filedialog_n
 			dw kw_strcat, var_ui_filedialog_nm, str111
 
-			; Ui.cls 852: If saving Then
-			dw kw_goto_ifzero_n, var_ui_filedialog_saving, if267_1
+			; Ui.cls 866: If saving Then
+			dw kw_goto_ifzero_n, var_ui_filedialog_saving, if269_1
 
-			; Ui.cls 853: Player.FileBegin
+			; Ui.cls 867: Player.FileBegin
 			dw p_player_filebegin_c
 
-			; Ui.cls 854: r = Song.Save(nm)
+			; Ui.cls 868: r = Song.Save(nm)
 			dw p_song_save_c, var_ui_filedialog_nm
 			dw kw_vtov, var_song_save_save, var_ui_filedialog_r
 
-			; Ui.cls 855: Player.FileEnd
+			; Ui.cls 869: Player.FileEnd
 			dw p_player_fileend_c
 
-			; Ui.cls 856: SetPattern
+			; Ui.cls 870: SetPattern
 			dw p_ui_setpattern_c
 
-			; Ui.cls 857: If r = 0 Then
+			; Ui.cls 871: If r = 0 Then
 			dw kw_cpeqvl, var_ui_filedialog_r, 0
-			dw kw_goto_iffalse_n, if268_1
+			dw kw_goto_iffalse_n, if270_1
 
-			; Ui.cls 858: status = "SAVED " + nm
+			; Ui.cls 872: status = "SAVED " + nm
 			dw kw_strcpy, var_ui_status, str112
 			dw kw_strcat, var_ui_status, var_ui_filedialog_nm
 
-			; Ui.cls 859: Else
-			dw if267_e_go
-if268_1:
+			; Ui.cls 873: Else
+			dw if269_e_go
+if270_1:
 
-			; Ui.cls 860: status = "SAVE FAILED " + Str$(r)
+			; Ui.cls 874: status = "SAVE FAILED " + Str$(r)
 			dw kw_strstr, stmp1, var_ui_filedialog_r
 			dw kw_strcpy, var_ui_status, str113
 			dw kw_strcat, var_ui_status, stmp1
 
-			; Ui.cls 861: End If
-if268_e:
+			; Ui.cls 875: End If
+if270_e:
 
-			; Ui.cls 862: Else
-			dw if267_e_go
-if267_1:
+			; Ui.cls 876: Else
+			dw if269_e_go
+if269_1:
 
-			; Ui.cls 863: Player.FileBegin
+			; Ui.cls 877: Player.FileBegin
 			dw p_player_filebegin_c
 
-			; Ui.cls 864: r = Song.Load(nm)
+			; Ui.cls 878: r = Song.Load(nm)
 			dw p_song_load_c, var_ui_filedialog_nm
 			dw kw_vtov, var_song_load_load, var_ui_filedialog_r
 
-			; Ui.cls 865: Player.FileEnd
+			; Ui.cls 882: Player.FileEnd
 			dw p_player_fileend_c
 
-			; Ui.cls 866: If r = 0 Then
+			; Ui.cls 883: If r = 0 Then
 			dw kw_cpeqvl, var_ui_filedialog_r, 0
-			dw kw_goto_iffalse_n, if269_1
+			dw kw_goto_iffalse_n, if271_1
 
-			; Ui.cls 867: ordPos = 0
+			; Ui.cls 884: ordPos = 0
 			dw kw_ztov, var_ui_ordpos
 
-			; Ui.cls 868: curRow = 0
+			; Ui.cls 885: curRow = 0
 			dw kw_ztov, var_ui_currow
 
-			; Ui.cls 869: SetPattern
+			; Ui.cls 886: SetPattern
 			dw p_ui_setpattern_c
 
-			; Ui.cls 870: status = "LOADED " + nm
+			; Ui.cls 887: status = "LOADED " + nm
 			dw kw_strcpy, var_ui_status, str114
 			dw kw_strcat, var_ui_status, var_ui_filedialog_nm
 
-			; Ui.cls 871: ElseIf r = -2 Then
-			dw if269_e_go
-if269_1:
+			; Ui.cls 888: ElseIf r = -2 Then
+			dw if271_e_go
+if271_1:
 			dw kw_cpeqvl, var_ui_filedialog_r, -2
-			dw kw_goto_iffalse_n, if269_2
+			dw kw_goto_iffalse_n, if271_2
 
-			; Ui.cls 872: status = nm + " NOT FOUND"
+			; Ui.cls 889: status = nm + " NOT FOUND"
 			dw kw_strcpy, var_ui_status, var_ui_filedialog_nm
 			dw kw_strcat, var_ui_status, str115
 
-			; Ui.cls 873: ElseIf r = -101 Then
-			dw if269_e_go
-if269_2:
+			; Ui.cls 890: ElseIf r = -101 Then
+			dw if271_e_go
+if271_2:
 			dw kw_cpeqvl, var_ui_filedialog_r, -101
-			dw kw_goto_iffalse_n, if269_3
+			dw kw_goto_iffalse_n, if271_3
 
-			; Ui.cls 874: status = nm + " IS A SONG FOR ZXN+"
+			; Ui.cls 891: status = nm + " IS A SONG FOR ZXN+"
 			dw kw_strcpy, var_ui_status, var_ui_filedialog_nm
 			dw kw_strcat, var_ui_status, str116
 
-			; Ui.cls 875: Else
-			dw if269_e_go
-if269_3:
+			; Ui.cls 892: Else
+			dw if271_e_go
+if271_3:
 
-			; Ui.cls 876: status = "LOAD FAILED " + Str$(r)
+			; Ui.cls 893: status = "LOAD FAILED " + Str$(r)
 			dw kw_strstr, stmp1, var_ui_filedialog_r
 			dw kw_strcpy, var_ui_status, str117
 			dw kw_strcat, var_ui_status, stmp1
 
-			; Ui.cls 877: End If
+			; Ui.cls 894: End If
+if271_e:
+
+			; Ui.cls 895: If r <> 0 Then SetPattern
+			dw kw_cpnevl, var_ui_filedialog_r, 0
+			dw kw_goto_iffalse_n, if272_1
+			dw p_ui_setpattern_c
+if272_1:
+
+			; Ui.cls 896: End If
 if269_e:
 
-			; Ui.cls 878: If r <> 0 Then SetPattern
-			dw kw_cpnevl, var_ui_filedialog_r, 0
-			dw kw_goto_iffalse_n, if270_1
-			dw p_ui_setpattern_c
-if270_1:
+			; Ui.cls 897: End If
+if268_1:
 
-			; Ui.cls 879: End If
-if267_e:
-
-			; Ui.cls 880: End If
-if266_1:
-
-			; Ui.cls 881: Mode 2                              ' the firmware's disc calls put its mode and colours back
+			; Ui.cls 898: Mode 2                              ' the firmware's disc calls put its mode and colours back
 			dw kw_model, 2
 
-			; Ui.cls 882: Screen.Colours
+			; Ui.cls 899: Screen.Colours
 			dw fn_screen_colours
 
-			; Ui.cls 883: DrawAll
+			; Ui.cls 900: DrawAll
 			dw p_ui_drawall_c
 			dw p_ui_filedialog_r
-
-ntc_rg86_e:
-			IF ($ < 65536) && (ntc_rg87_e - ntc_rg87 + $ > 47616)	; fwdref-ok
-			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
-ntc_oom = 1		; (said once: the parts after this one reach it too)
-			ENDIF
-ntc_rg87:
-; ============================================================
-; sub newsong (normal mode)
-; ============================================================
-
-p_ui_newsong:
-
-			; Ui.cls 889: If sure Then
-			dw kw_goto_ifzero_n, var_ui_sure, if271_1
-
-			; Ui.cls 890: sure = 0
-			dw kw_ztov, var_ui_sure
-
-			; Ui.cls 891: Player.Stop
-			dw p_player_stop_c
-
-			; Ui.cls 892: Song.Clear
-			dw p_song_clear_c
-
-			; Ui.cls 893: ordPos = 0
-			dw kw_ztov, var_ui_ordpos
-
-			; Ui.cls 894: curRow = 0
-			dw kw_ztov, var_ui_currow
-
-			; Ui.cls 895: curTrk = 0
-			dw kw_ztov, var_ui_curtrk
-
-			; Ui.cls 896: SetPattern
-			dw p_ui_setpattern_c
-
-			; Ui.cls 897: status = "NEW SONG"
-			dw kw_strcpy, var_ui_status, str118
-
-			; Ui.cls 898: DrawAll
-			dw p_ui_drawall_c
-
-			; Ui.cls 899: Else
-			dw if271_e_go
-if271_1:
-
-			; Ui.cls 900: sure = -1
-			dw kw_ltov, -1, var_ui_sure
-
-			; Ui.cls 901: status = "PRESS CAPS+N AGAIN TO CLEAR THE SONG"
-			dw kw_strcpy, var_ui_status, str119
-
-			; Ui.cls 902: DrawInfo
-			dw p_ui_drawinfo_c
-
-			; Ui.cls 903: End If
-if271_e:
-			dw p_ui_newsong_r
 
 ntc_rg87_e:
 			IF ($ < 65536) && (ntc_rg88_e - ntc_rg88 + $ > 47616)	; fwdref-ok
@@ -5832,6 +5826,65 @@ ntc_rg87_e:
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg88:
+; ============================================================
+; sub newsong (normal mode)
+; ============================================================
+
+p_ui_newsong:
+
+			; Ui.cls 906: If sure Then
+			dw kw_goto_ifzero_n, var_ui_sure, if273_1
+
+			; Ui.cls 907: sure = 0
+			dw kw_ztov, var_ui_sure
+
+			; Ui.cls 908: Player.Stop
+			dw p_player_stop_c
+
+			; Ui.cls 909: Song.Clear
+			dw p_song_clear_c
+
+			; Ui.cls 913: ordPos = 0
+			dw kw_ztov, var_ui_ordpos
+
+			; Ui.cls 914: curRow = 0
+			dw kw_ztov, var_ui_currow
+
+			; Ui.cls 915: curTrk = 0
+			dw kw_ztov, var_ui_curtrk
+
+			; Ui.cls 916: SetPattern
+			dw p_ui_setpattern_c
+
+			; Ui.cls 917: status = "NEW SONG"
+			dw kw_strcpy, var_ui_status, str118
+
+			; Ui.cls 918: DrawAll
+			dw p_ui_drawall_c
+
+			; Ui.cls 919: Else
+			dw if273_e_go
+if273_1:
+
+			; Ui.cls 920: sure = -1
+			dw kw_ltov, -1, var_ui_sure
+
+			; Ui.cls 921: status = "PRESS CAPS+N AGAIN TO CLEAR THE SONG"
+			dw kw_strcpy, var_ui_status, str119
+
+			; Ui.cls 922: DrawInfo
+			dw p_ui_drawinfo_c
+
+			; Ui.cls 923: End If
+if273_e:
+			dw p_ui_newsong_r
+
+ntc_rg88_e:
+			IF ($ < 65536) && (ntc_rg89_e - ntc_rg89 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg89:
 ; ============================================================
 ; Jump stubs (code, ROMable)
 ;   label_go: GOTO label
@@ -5881,47 +5934,49 @@ if132_e_go:			ld sp, if132_e
 			jp ntc_xn
 if130_e_go:			ld sp, if130_e
 			jp ntc_xn
-do148_t_go:			ld sp, do148_t
+do149_t_go:			ld sp, do149_t
 			jp ntc_xn
-if149_e_go:			ld sp, if149_e
+if150_e_go:			ld sp, if150_e
 			jp ntc_xn
-sel158_e_go:			ld sp, sel158_e
-			jp ntc_xn
-if159_e_go:			ld sp, if159_e
+sel159_e_go:			ld sp, sel159_e
 			jp ntc_xn
 if160_e_go:			ld sp, if160_e
 			jp ntc_xn
-sel161_e_go:			ld sp, sel161_e
+if161_e_go:			ld sp, if161_e
 			jp ntc_xn
-sel168_e_go:			ld sp, sel168_e
+sel162_e_go:			ld sp, sel162_e
 			jp ntc_xn
-if176_e_go:			ld sp, if176_e
+sel169_e_go:			ld sp, sel169_e
 			jp ntc_xn
-if179_e_go:			ld sp, if179_e
+if175_e_go:			ld sp, if175_e
 			jp ntc_xn
-if188_e_go:			ld sp, if188_e
+if178_e_go:			ld sp, if178_e
+			jp ntc_xn
+if181_e_go:			ld sp, if181_e
 			jp ntc_xn
 if190_e_go:			ld sp, if190_e
 			jp ntc_xn
-sel196_e_go:			ld sp, sel196_e
+if192_e_go:			ld sp, if192_e
 			jp ntc_xn
-if200_e_go:			ld sp, if200_e
+sel198_e_go:			ld sp, sel198_e
 			jp ntc_xn
-if216_e_go:			ld sp, if216_e
+if202_e_go:			ld sp, if202_e
 			jp ntc_xn
-if221_e_go:			ld sp, if221_e
+if218_e_go:			ld sp, if218_e
 			jp ntc_xn
 if223_e_go:			ld sp, if223_e
 			jp ntc_xn
-if258_e_go:			ld sp, if258_e
+if225_e_go:			ld sp, if225_e
 			jp ntc_xn
 if260_e_go:			ld sp, if260_e
 			jp ntc_xn
-if267_e_go:			ld sp, if267_e
+if262_e_go:			ld sp, if262_e
 			jp ntc_xn
 if269_e_go:			ld sp, if269_e
 			jp ntc_xn
 if271_e_go:			ld sp, if271_e
+			jp ntc_xn
+if273_e_go:			ld sp, if273_e
 			jp ntc_xn
 
 p_chips_init_c:		; call init (normal)
@@ -6892,6 +6947,13 @@ p_ui_drawhelp_c:		; call drawhelp (normal)
 p_ui_drawhelp_r:		; end of drawhelp
 			ld sp, (p_ui_drawhelp_rs)
 			jp ntc_xn
+p_ui_songend_c:		; call songend (normal)
+			ld (p_ui_songend_rs), sp
+			ld sp, p_ui_songend
+			jp ntc_xn
+p_ui_songend_r:		; end of songend
+			ld sp, (p_ui_songend_rs)
+			jp ntc_xn
 p_ui_follow_c:		; call follow (normal)
 			ld hl, 0
 			ld (var_ui_follow_r), hl
@@ -7091,12 +7153,12 @@ p_ui_newsong_r:		; end of newsong
 			ld sp, (p_ui_newsong_rs)
 			jp ntc_xn
 
-ntc_rg88_e:
-			IF ($ < 65536) && (ntc_rg89_e - ntc_rg89 + $ > 47616)	; fwdref-ok
+ntc_rg89_e:
+			IF ($ < 65536) && (ntc_rg90_e - ntc_rg90 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg89:
+ntc_rg90:
 ; ============================================================
 ; Inline assembly (#asm ... #endasm)
 ; ============================================================
@@ -7515,1564 +7577,1569 @@ fn_kbd_idle_id_set:     ld (ix+0), e		; Kbd.cls 306
             ld (ix+1), d		; Kbd.cls 307
 			ret			; end of #asm
 
-asm_5_91_n:		; #asm, Player.cls line 91 (normal)
-            ld (ntc_ip), sp             ; the player's own interrupt handler while a song plays (PlainRun, below): NTC's takes a frame for 312 lines, [92]
-            ld sp, (ntc_csp)            ; and with a 60 Hz display (262) a tick that came a little late near the frame's end lost it a whole frame [93]
-            call pr_on		; Player.cls 94
-            ld sp, (ntc_ip)		; Player.cls 95
+asm_5_94_n:		; #asm, Player.cls line 94 (normal)
+            ld (ntc_ip), sp             ; the player's own interrupt handler while a song plays (PlainRun, below): NTC's takes a frame for 312 lines, [95]
+            ld sp, (ntc_csp)            ; and with a 60 Hz display (262) a tick that came a little late near the frame's end lost it a whole frame [96]
+            call pr_on		; Player.cls 97
+            ld sp, (ntc_ip)		; Player.cls 98
 			ret			; end of #asm
 
-asm_5_102_n:		; #asm, Player.cls line 102 (normal)
-            ld (ntc_ip), sp		; Player.cls 103
-            ld sp, (ntc_csp)		; Player.cls 104
-            call pr_off		; Player.cls 105
-            ld sp, (ntc_ip)		; Player.cls 106
+asm_5_106_n:		; #asm, Player.cls line 106 (normal)
+            ld (ntc_ip), sp		; Player.cls 107
+            ld sp, (ntc_csp)		; Player.cls 108
+            call pr_off		; Player.cls 109
+            ld sp, (ntc_ip)		; Player.cls 110
 			ret			; end of #asm
 
-fn_player_filterset:		; sub filterset (asm keyword), Player.cls line 124
-            ld (var_player_spsave), sp		; Player.cls 125
-            ld sp, (ntc_csp)		; Player.cls 126
-            call pl_filter		; Player.cls 127
-            ld sp, (var_player_spsave)		; Player.cls 128
+fn_player_filterset:		; sub filterset (asm keyword), Player.cls line 128
+            ld (var_player_spsave), sp		; Player.cls 129
+            ld sp, (ntc_csp)		; Player.cls 130
+            call pl_filter		; Player.cls 131
+            ld sp, (var_player_spsave)		; Player.cls 132
 			ret			; end of #asm
 
-asm_5_142_n:		; #asm, Player.cls line 142 (normal)
-            ld a, (var_player_noteona_v)		; Player.cls 143
-            ld (var_player_cv), a		; Player.cls 144
-            ld a, (var_player_noteona_note)		; Player.cls 145
-            ld (var_player_pnote), a		; Player.cls 146
-            ld a, (var_player_noteona_iv)		; Player.cls 147
-            ld b, a		; Player.cls 148
-            rrca		; Player.cls 149
-            rrca		; Player.cls 150
-            rrca		; Player.cls 151
-            rrca		; Player.cls 152
-            and 15		; Player.cls 153
-            ld (var_player_pins), a		; Player.cls 154
-            ld a, b		; Player.cls 155
-            and 15		; Player.cls 156
-            ld (var_player_pvol), a		; Player.cls 157
-            ld (var_player_spsave), sp		; Player.cls 158
-            ld sp, (ntc_csp)		; Player.cls 159
-            call pl_noteon		; Player.cls 160
-            ld sp, (var_player_spsave)		; Player.cls 161
-            jp asm_5_142_n_fin		; Player.cls 162
+asm_5_146_n:		; #asm, Player.cls line 146 (normal)
+            ld a, (var_player_noteona_v)		; Player.cls 147
+            ld (var_player_cv), a		; Player.cls 148
+            ld a, (var_player_noteona_note)		; Player.cls 149
+            ld (var_player_pnote), a		; Player.cls 150
+            ld a, (var_player_noteona_iv)		; Player.cls 151
+            ld b, a		; Player.cls 152
+            rrca		; Player.cls 153
+            rrca		; Player.cls 154
+            rrca		; Player.cls 155
+            rrca		; Player.cls 156
+            and 15		; Player.cls 157
+            ld (var_player_pins), a		; Player.cls 158
+            ld a, b		; Player.cls 159
+            and 15		; Player.cls 160
+            ld (var_player_pvol), a		; Player.cls 161
+            ld (var_player_spsave), sp		; Player.cls 162
+            ld sp, (ntc_csp)		; Player.cls 163
+            call pl_noteon		; Player.cls 164
+            ld sp, (var_player_spsave)		; Player.cls 165
+            jp asm_5_146_n_fin		; Player.cls 166
 ; start the voice (cv) with the note (pnote), instrument (pins) and volume (pvol): from the editor or from the event
-@pl_noteon: ld hl, arr_player_vn		; Player.cls 164
-            call asm_5_142_n_idx		; Player.cls 165
-            ld a, (var_player_pnote)		; Player.cls 166
-            ld (hl), a		; Player.cls 167
-            ld hl, arr_player_vi		; Player.cls 168
-            call asm_5_142_n_idx		; Player.cls 169
-            ld a, (var_player_pins)		; Player.cls 170
+@pl_noteon: ld hl, arr_player_vn		; Player.cls 168
+            call asm_5_146_n_idx		; Player.cls 169
+            ld a, (var_player_pnote)		; Player.cls 170
             ld (hl), a		; Player.cls 171
-            ld hl, arr_player_vv		; Player.cls 172
-            call asm_5_142_n_idx		; Player.cls 173
-            ld a, (var_player_pvol)		; Player.cls 174
+            ld hl, arr_player_vi		; Player.cls 172
+            call asm_5_146_n_idx		; Player.cls 173
+            ld a, (var_player_pins)		; Player.cls 174
             ld (hl), a		; Player.cls 175
-            IF 12 > 12		; Player.cls 176
-            ld a, (var_player_cv)                ; the digidrum: the instrument is the sample [177]
-            cp 15		; Player.cls 178
-            jr nz, asm_5_142_n_ns_nd		; Player.cls 179
-            ld hl, arr_player_vs		; Player.cls 180
-            call asm_5_142_n_idx		; Player.cls 181
-            ld (hl), 3		; Player.cls 182
-            ld a, (var_player_pnote)		; Player.cls 183
-            ld b, a		; Player.cls 184
-            ld a, (var_player_pvol)		; Player.cls 185
-            ld c, a		; Player.cls 186
-            ld a, (var_player_pins)		; Player.cls 187
-            call nx_dig		; Player.cls 188
-            jp asm_5_142_n_nsend		; Player.cls 189
-asm_5_142_n_ns_nd:		; Player.cls 190
-            ENDIF		; Player.cls 191
-            ld hl, arr_player_vt                 ; the time, the vibrato's phase and the arpeggio's step start at 0 (idx leaves A = cv + the [192]
-            call asm_5_142_n_idx                    ; address's low byte, not 0: the old code stored that, so the slide, the noise sweep, the [193]
-            ld (hl), 0                  ; vibrato's start and the arpeggio began from garbage) [194]
-            ld hl, arr_player_vph		; Player.cls 195
-            call asm_5_142_n_idx		; Player.cls 196
-            ld (hl), 0		; Player.cls 197
-            ld hl, arr_player_va		; Player.cls 198
-            call asm_5_142_n_idx		; Player.cls 199
-            ld (hl), 0		; Player.cls 200
-            call asm_5_142_n_insptr                 ; ix = the instrument [201]
-            IF 12 > 12		; Player.cls 202
-            ld a, (ix+0)                ; a 303 wave (3, 7) whose cutoff sweeps: the knob goes on from where it is, note after note [203]
-            and 11		; Player.cls 204
-            cp 3		; Player.cls 205
-            jr nz, asm_5_142_n_ns_pw		; Player.cls 206
-            ld a, (ix+6)		; Player.cls 207
-            cp 8		; Player.cls 208
-            jr nz, asm_5_142_n_ns_pk		; Player.cls 209
-asm_5_142_n_ns_pw:		; Player.cls 210
-            ENDIF		; Player.cls 211
-            ld hl, arr_player_vpw		; Player.cls 212
-            call asm_5_142_n_idx2		; Player.cls 213
-            ld (hl), 0		; Player.cls 214
-            inc hl		; Player.cls 215
-            ld a, (ix+5)		; Player.cls 216
-            ld (hl), a		; Player.cls 217
-            IF 12 > 12		; Player.cls 218
-asm_5_142_n_ns_pk:		; Player.cls 219
-            ENDIF		; Player.cls 220
-            ld a, (ix+1)		; Player.cls 221
-            or a		; Player.cls 222
-            jr nz, asm_5_142_n_ns_slow		; Player.cls 223
-            ld de, 4095		; Player.cls 224
-            ld c, 2		; Player.cls 225
-            jr asm_5_142_n_ns_set		; Player.cls 226
-asm_5_142_n_ns_slow:    ld de, 0		; Player.cls 227
-            ld c, 1		; Player.cls 228
-asm_5_142_n_ns_set:     ld hl, arr_player_vl		; Player.cls 229
-            call asm_5_142_n_idx2		; Player.cls 230
-            ld (hl), e		; Player.cls 231
-            inc hl		; Player.cls 232
-            ld (hl), d		; Player.cls 233
-            ld hl, arr_player_vs		; Player.cls 234
-            call asm_5_142_n_idx		; Player.cls 235
-            ld (hl), c		; Player.cls 236
-            ld a, (var_player_cv)		; Player.cls 237
-            cp 9		; Player.cls 238
-            jp c, asm_5_142_n_nsend		; Player.cls 239
+            ld hl, arr_player_vv		; Player.cls 176
+            call asm_5_146_n_idx		; Player.cls 177
+            ld a, (var_player_pvol)		; Player.cls 178
+            ld (hl), a		; Player.cls 179
+            IF 12 > 12		; Player.cls 180
+            ld a, (var_player_cv)                ; the digidrum: the instrument is the sample [181]
+            cp 15		; Player.cls 182
+            jr nz, asm_5_146_n_ns_nd		; Player.cls 183
+            ld hl, arr_player_vs		; Player.cls 184
+            call asm_5_146_n_idx		; Player.cls 185
+            ld (hl), 3		; Player.cls 186
+            ld a, (var_player_pnote)		; Player.cls 187
+            ld b, a		; Player.cls 188
+            ld a, (var_player_pvol)		; Player.cls 189
+            ld c, a		; Player.cls 190
+            ld a, (var_player_pins)		; Player.cls 191
+            call nx_dig		; Player.cls 192
+            jp asm_5_146_n_nsend		; Player.cls 193
+asm_5_146_n_ns_nd:		; Player.cls 194
+            ENDIF		; Player.cls 195
+            ld hl, arr_player_vt                 ; the time, the vibrato's phase and the arpeggio's step start at 0 (idx leaves A = cv + the [196]
+            call asm_5_146_n_idx                    ; address's low byte, not 0: the old code stored that, so the slide, the noise sweep, the [197]
+            ld (hl), 0                  ; vibrato's start and the arpeggio began from garbage) [198]
+            ld hl, arr_player_vph		; Player.cls 199
+            call asm_5_146_n_idx		; Player.cls 200
+            ld (hl), 0		; Player.cls 201
+            ld hl, arr_player_va		; Player.cls 202
+            call asm_5_146_n_idx		; Player.cls 203
+            ld (hl), 0		; Player.cls 204
+            call asm_5_146_n_insptr                 ; ix = the instrument [205]
+            IF 12 > 12		; Player.cls 206
+            ld a, (ix+0)                ; a 303 wave (3, 7) whose cutoff sweeps: the knob goes on from where it is, note after note [207]
+            and 11		; Player.cls 208
+            cp 3		; Player.cls 209
+            jr nz, asm_5_146_n_ns_pw		; Player.cls 210
+            ld a, (ix+6)		; Player.cls 211
+            cp 8		; Player.cls 212
+            jr nz, asm_5_146_n_ns_pk		; Player.cls 213
+asm_5_146_n_ns_pw:		; Player.cls 214
+            ENDIF		; Player.cls 215
+            ld hl, arr_player_vpw		; Player.cls 216
+            call asm_5_146_n_idx2		; Player.cls 217
+            ld (hl), 0		; Player.cls 218
+            inc hl		; Player.cls 219
+            ld a, (ix+5)		; Player.cls 220
+            ld (hl), a		; Player.cls 221
+            IF 12 > 12		; Player.cls 222
+asm_5_146_n_ns_pk:		; Player.cls 223
+            ENDIF		; Player.cls 224
+            ld a, (ix+1)		; Player.cls 225
+            or a		; Player.cls 226
+            jr nz, asm_5_146_n_ns_slow		; Player.cls 227
+            ld de, 4095		; Player.cls 228
+            ld c, 2		; Player.cls 229
+            jr asm_5_146_n_ns_set		; Player.cls 230
+asm_5_146_n_ns_slow:    ld de, 0		; Player.cls 231
+            ld c, 1		; Player.cls 232
+asm_5_146_n_ns_set:     ld hl, arr_player_vl		; Player.cls 233
+            call asm_5_146_n_idx2		; Player.cls 234
+            ld (hl), e		; Player.cls 235
+            inc hl		; Player.cls 236
+            ld (hl), d		; Player.cls 237
+            ld hl, arr_player_vs		; Player.cls 238
+            call asm_5_146_n_idx		; Player.cls 239
+            ld (hl), c		; Player.cls 240
+            ld a, (var_player_cv)		; Player.cls 241
+            cp 9		; Player.cls 242
+            jp c, asm_5_146_n_nsend		; Player.cls 243
             ; ---- a SID voice: its wave (gate off), attack/decay, sustain/release, the filter
-            ld hl, arr_player_vtl		; Player.cls 241
-            call asm_5_142_n_idx		; Player.cls 242
-            ld a, (hl)                  ; the voice's first register [243]
-            ld e, a		; Player.cls 244
-            ld d, 0		; Player.cls 245
-            ld hl, arr_chips_rs		; Player.cls 246
-            add hl, de		; Player.cls 247
-            push hl		; Player.cls 248
-            call asm_5_142_n_sidwave		; Player.cls 249
-            pop hl		; Player.cls 250
-            inc hl		; Player.cls 251
-            inc hl		; Player.cls 252
-            inc hl		; Player.cls 253
-            inc hl		; Player.cls 254
-            IF 12 > 12		; Player.cls 255
-            ld b, a		; Player.cls 256
-            ld a, (ix+15)               ; SLIDE 33-47: it glides from the note before, whose gate stays [257]
-            cp 33		; Player.cls 258
-            ld a, 0		; Player.cls 259
-            jr c, asm_5_142_n_ns_gl		; Player.cls 260
-            ld a, (hl)		; Player.cls 261
-            and 1		; Player.cls 262
-asm_5_142_n_ns_gl:      or b		; Player.cls 263
-            ENDIF		; Player.cls 264
-            ld (hl), a                  ; control: the wave, gate off [265]
-            inc hl		; Player.cls 266
-            ld a, (ix+1)		; Player.cls 267
-            add a, a		; Player.cls 268
-            add a, a		; Player.cls 269
-            add a, a		; Player.cls 270
-            add a, a		; Player.cls 271
-            or (ix+2)		; Player.cls 272
-            ld (hl), a                  ; attack, decay [273]
-            inc hl		; Player.cls 274
-            ld a, (ix+3)                ; sustain, scaled by the volume [275]
-            add a, a		; Player.cls 276
-            add a, a		; Player.cls 277
-            add a, a		; Player.cls 278
-            add a, a		; Player.cls 279
-            ld c, a		; Player.cls 280
-            ld a, (var_player_pvol)		; Player.cls 281
-            or c		; Player.cls 282
-            ld e, a		; Player.cls 283
-            ld d, 0		; Player.cls 284
-            push hl		; Player.cls 285
-            ld hl, tab_vtab		; Player.cls 286
-            add hl, de		; Player.cls 287
-            ld a, (hl)		; Player.cls 288
-            pop hl		; Player.cls 289
-            add a, a		; Player.cls 290
-            add a, a		; Player.cls 291
-            add a, a		; Player.cls 292
-            add a, a		; Player.cls 293
-            or (ix+4)		; Player.cls 294
-            ld (hl), a                  ; sustain, release [295]
-            ld a, (var_player_cv)		; Player.cls 296
-            sub 9		; Player.cls 297
-            ld e, a		; Player.cls 298
-            ld d, 0		; Player.cls 299
-            ld hl, arr_player_sflt		; Player.cls 300
-            add hl, de		; Player.cls 301
-            ld a, (ix+14)		; Player.cls 302
-            ld (hl), a		; Player.cls 303
-            or a		; Player.cls 304
-            jr z, asm_5_142_n_nsend		; Player.cls 305
-            ld a, (ix+12)               ; this instrument's cutoff (0-15) to the SID's 8 bits: 5/4 of it (0-18, 30 Hz to 0.9 kHz: where the soft SID's [306]
-            push bc                     ; filter works well; the old x 16 put most instruments above 4 kHz, where the filter was switched off) [307]
-            ld c, a		; Player.cls 308
-            srl a		; Player.cls 309
-            srl a		; Player.cls 310
-            add a, c		; Player.cls 311
-            pop bc		; Player.cls 312
-            ld e, a		; Player.cls 313
-            ld hl, arr_chips_rs + 22		; Player.cls 314
-            IF 12 > 12		; Player.cls 315
-            ld a, (var_player_cv)		; Player.cls 316
-            cp 12		; Player.cls 317
-            jr c, asm_5_142_n_ns_s1		; Player.cls 318
-            ld hl, arr_chips_rs + 32 + 22 ; the second SID's [319]
-asm_5_142_n_ns_s1:		; Player.cls 320
-            ENDIF		; Player.cls 321
-            ld (hl), e		; Player.cls 322
-            inc hl		; Player.cls 323
-            ld a, (ix+13)               ; and its resonance [324]
-            add a, a		; Player.cls 325
-            add a, a		; Player.cls 326
-            add a, a		; Player.cls 327
-            add a, a		; Player.cls 328
-            ld (hl), a		; Player.cls 329
-asm_5_142_n_nsend:      ret		; Player.cls 330
+            ld hl, arr_player_vtl		; Player.cls 245
+            call asm_5_146_n_idx		; Player.cls 246
+            ld a, (hl)                  ; the voice's first register [247]
+            ld e, a		; Player.cls 248
+            ld d, 0		; Player.cls 249
+            ld hl, arr_chips_rs		; Player.cls 250
+            add hl, de		; Player.cls 251
+            push hl		; Player.cls 252
+            call asm_5_146_n_sidwave		; Player.cls 253
+            pop hl		; Player.cls 254
+            inc hl		; Player.cls 255
+            inc hl		; Player.cls 256
+            inc hl		; Player.cls 257
+            inc hl		; Player.cls 258
+            IF 12 > 12		; Player.cls 259
+            ld b, a		; Player.cls 260
+            ld a, (ix+15)               ; SLIDE 33-47: it glides from the note before, whose gate stays [261]
+            cp 33		; Player.cls 262
+            ld a, 0		; Player.cls 263
+            jr c, asm_5_146_n_ns_gl		; Player.cls 264
+            ld a, (hl)		; Player.cls 265
+            and 1		; Player.cls 266
+asm_5_146_n_ns_gl:      or b		; Player.cls 267
+            ENDIF		; Player.cls 268
+            ld (hl), a                  ; control: the wave, gate off [269]
+            inc hl		; Player.cls 270
+            ld a, (ix+1)		; Player.cls 271
+            add a, a		; Player.cls 272
+            add a, a		; Player.cls 273
+            add a, a		; Player.cls 274
+            add a, a		; Player.cls 275
+            or (ix+2)		; Player.cls 276
+            ld (hl), a                  ; attack, decay [277]
+            inc hl		; Player.cls 278
+            ld a, (ix+3)                ; sustain, scaled by the volume [279]
+            add a, a		; Player.cls 280
+            add a, a		; Player.cls 281
+            add a, a		; Player.cls 282
+            add a, a		; Player.cls 283
+            ld c, a		; Player.cls 284
+            ld a, (var_player_pvol)		; Player.cls 285
+            or c		; Player.cls 286
+            ld e, a		; Player.cls 287
+            ld d, 0		; Player.cls 288
+            push hl		; Player.cls 289
+            ld hl, tab_vtab		; Player.cls 290
+            add hl, de		; Player.cls 291
+            ld a, (hl)		; Player.cls 292
+            pop hl		; Player.cls 293
+            add a, a		; Player.cls 294
+            add a, a		; Player.cls 295
+            add a, a		; Player.cls 296
+            add a, a		; Player.cls 297
+            or (ix+4)		; Player.cls 298
+            ld (hl), a                  ; sustain, release [299]
+            ld a, (var_player_cv)		; Player.cls 300
+            sub 9		; Player.cls 301
+            ld e, a		; Player.cls 302
+            ld d, 0		; Player.cls 303
+            ld hl, arr_player_sflt		; Player.cls 304
+            add hl, de		; Player.cls 305
+            ld a, (ix+14)		; Player.cls 306
+            ld (hl), a		; Player.cls 307
+            or a		; Player.cls 308
+            jr z, asm_5_146_n_nsend		; Player.cls 309
+            ld a, (ix+12)               ; this instrument's cutoff (0-15) to the SID's 8 bits: 5/4 of it (0-18, 30 Hz to 0.9 kHz: where the soft SID's [310]
+            push bc                     ; filter works well; the old x 16 put most instruments above 4 kHz, where the filter was switched off) [311]
+            ld c, a		; Player.cls 312
+            srl a		; Player.cls 313
+            srl a		; Player.cls 314
+            add a, c		; Player.cls 315
+            pop bc		; Player.cls 316
+            ld e, a		; Player.cls 317
+            ld hl, arr_chips_rs + 22		; Player.cls 318
+            IF 12 > 12		; Player.cls 319
+            ld a, (var_player_cv)		; Player.cls 320
+            cp 12		; Player.cls 321
+            jr c, asm_5_146_n_ns_s1		; Player.cls 322
+            ld hl, arr_chips_rs + 32 + 22 ; the second SID's [323]
+asm_5_146_n_ns_s1:		; Player.cls 324
+            ENDIF		; Player.cls 325
+            ld (hl), e		; Player.cls 326
+            inc hl		; Player.cls 327
+            ld a, (ix+13)               ; and its resonance [328]
+            add a, a		; Player.cls 329
+            add a, a		; Player.cls 330
+            add a, a		; Player.cls 331
+            add a, a		; Player.cls 332
+            ld (hl), a		; Player.cls 333
+asm_5_146_n_nsend:      ret		; Player.cls 334
 ; HL = HL + cv
-asm_5_142_n_idx:        ld a, (var_player_cv)		; Player.cls 332
-            add a, l		; Player.cls 333
-            ld l, a		; Player.cls 334
-            ret nc		; Player.cls 335
-            inc h		; Player.cls 336
-            ret		; Player.cls 337
+asm_5_146_n_idx:        ld a, (var_player_cv)		; Player.cls 336
+            add a, l		; Player.cls 337
+            ld l, a		; Player.cls 338
+            ret nc		; Player.cls 339
+            inc h		; Player.cls 340
+            ret		; Player.cls 341
 ; HL = HL + cv * 2
-asm_5_142_n_idx2:       ld a, (var_player_cv)		; Player.cls 339
-            add a, a		; Player.cls 340
-            add a, l		; Player.cls 341
-            ld l, a		; Player.cls 342
-            ret nc		; Player.cls 343
-            inc h		; Player.cls 344
-            ret		; Player.cls 345
+asm_5_146_n_idx2:       ld a, (var_player_cv)		; Player.cls 343
+            add a, a		; Player.cls 344
+            add a, l		; Player.cls 345
+            ld l, a		; Player.cls 346
+            ret nc		; Player.cls 347
+            inc h		; Player.cls 348
+            ret		; Player.cls 349
 ; ix = Song.Ins + instrument of voice cv * 16
-asm_5_142_n_insptr:     ld hl, arr_player_vi		; Player.cls 347
-            call asm_5_142_n_idx		; Player.cls 348
-            ld a, (hl)		; Player.cls 349
-            ld l, a		; Player.cls 350
-            ld h, 0		; Player.cls 351
-            add hl, hl		; Player.cls 352
-            add hl, hl		; Player.cls 353
-            add hl, hl		; Player.cls 354
-            add hl, hl		; Player.cls 355
-            ld de, arr_song_ins		; Player.cls 356
-            add hl, de		; Player.cls 357
-            push hl		; Player.cls 358
-            pop ix		; Player.cls 359
-            ret		; Player.cls 360
+asm_5_146_n_insptr:     ld hl, arr_player_vi		; Player.cls 351
+            call asm_5_146_n_idx		; Player.cls 352
+            ld a, (hl)		; Player.cls 353
+            ld l, a		; Player.cls 354
+            ld h, 0		; Player.cls 355
+            add hl, hl		; Player.cls 356
+            add hl, hl		; Player.cls 357
+            add hl, hl		; Player.cls 358
+            add hl, hl		; Player.cls 359
+            ld de, arr_song_ins		; Player.cls 360
+            add hl, de		; Player.cls 361
+            push hl		; Player.cls 362
+            pop ix		; Player.cls 363
+            ret		; Player.cls 364
 ; A = the SID control bits (no gate) for the instrument's wave (ix+0)
-asm_5_142_n_sidwave:    ld b, (ix+0)		; Player.cls 362
-            xor a		; Player.cls 363
-            bit 0, b		; Player.cls 364
-            jr z, asm_5_142_n_sw1		; Player.cls 365
-            or #40		; Player.cls 366
-asm_5_142_n_sw1:        bit 1, b		; Player.cls 367
-            jr z, asm_5_142_n_sw2		; Player.cls 368
-            or #20		; Player.cls 369
-asm_5_142_n_sw2:        bit 2, b		; Player.cls 370
-            jr z, asm_5_142_n_sw3		; Player.cls 371
-            or #10		; Player.cls 372
-asm_5_142_n_sw3:        bit 3, b		; Player.cls 373
-            ret z		; Player.cls 374
-            or #80		; Player.cls 375
-            ret		; Player.cls 376
-asm_5_142_n_fin:		; Player.cls 377
+asm_5_146_n_sidwave:    ld b, (ix+0)		; Player.cls 366
+            xor a		; Player.cls 367
+            bit 0, b		; Player.cls 368
+            jr z, asm_5_146_n_sw1		; Player.cls 369
+            or #40		; Player.cls 370
+asm_5_146_n_sw1:        bit 1, b		; Player.cls 371
+            jr z, asm_5_146_n_sw2		; Player.cls 372
+            or #20		; Player.cls 373
+asm_5_146_n_sw2:        bit 2, b		; Player.cls 374
+            jr z, asm_5_146_n_sw3		; Player.cls 375
+            or #10		; Player.cls 376
+asm_5_146_n_sw3:        bit 3, b		; Player.cls 377
+            ret z		; Player.cls 378
+            or #80		; Player.cls 379
+            ret		; Player.cls 380
+asm_5_146_n_fin:		; Player.cls 381
 			ret			; end of #asm
 
-fn_player_update:		; sub update (asm keyword), Player.cls line 383
-            ld (var_player_spsave), sp		; Player.cls 384
-            ld sp, (ntc_csp)		; Player.cls 385
-            call pl_update		; Player.cls 386
-            ld sp, (var_player_spsave)		; Player.cls 387
-            jp fn_player_update_ufin		; Player.cls 388
+fn_player_update:		; sub update (asm keyword), Player.cls line 387
+            ld (var_player_spsave), sp		; Player.cls 388
+            ld sp, (ntc_csp)		; Player.cls 389
+            call pl_update		; Player.cls 390
+            ld sp, (var_player_spsave)		; Player.cls 391
+            jp fn_player_update_ufin		; Player.cls 392
 ; the 12 voices for this frame, from the editor's tick
-@pl_update: xor a		; Player.cls 390
-            ld (var_player_cv), a		; Player.cls 391
-fn_player_update_vloop:      call fn_player_update_voice		; Player.cls 392
-            ei                          ; let an interrupt in after each voice: Update takes longer than a tick (3.3 ms), [393]
-            nop                         ; and a tick that comes while the interrupts are off is lost, and the song slows [394]
-            di		; Player.cls 395
-            ld a, (var_player_cv)		; Player.cls 396
-            inc a		; Player.cls 397
-            ld (var_player_cv), a		; Player.cls 398
-            cp 12		; Player.cls 399
-            jr nz, fn_player_update_vloop		; Player.cls 400
-            call pl_mix		; Player.cls 401
-            ret		; Player.cls 402
+@pl_update: xor a		; Player.cls 394
+            ld (var_player_cv), a		; Player.cls 395
+fn_player_update_vloop:      call fn_player_update_voice		; Player.cls 396
+            ei                          ; let an interrupt in after each voice: Update takes longer than a tick (3.3 ms), [397]
+            nop                         ; and a tick that comes while the interrupts are off is lost, and the song slows [398]
+            di		; Player.cls 399
+            ld a, (var_player_cv)		; Player.cls 400
+            inc a		; Player.cls 401
+            ld (var_player_cv), a		; Player.cls 402
+            cp 12		; Player.cls 403
+            jr nz, fn_player_update_vloop		; Player.cls 404
+            call pl_mix		; Player.cls 405
+            ret		; Player.cls 406
 ; the voices cv .. A-1 (the event does a few at a time)
-@pl_vr:     ld (var_player_pvend), a		; Player.cls 404
-fn_player_update_pvl:        call fn_player_update_voice		; Player.cls 405
-            ld a, (var_player_cv)		; Player.cls 406
-            inc a		; Player.cls 407
-            ld (var_player_cv), a		; Player.cls 408
-            ld hl, var_player_pvend		; Player.cls 409
-            cp (hl)		; Player.cls 410
-            jr nz, fn_player_update_pvl		; Player.cls 411
-            ret		; Player.cls 412
+@pl_vr:     ld (var_player_pvend), a		; Player.cls 408
+fn_player_update_pvl:        call fn_player_update_voice		; Player.cls 409
+            ld a, (var_player_cv)		; Player.cls 410
+            inc a		; Player.cls 411
+            ld (var_player_cv), a		; Player.cls 412
+            ld hl, var_player_pvend		; Player.cls 413
+            cp (hl)		; Player.cls 414
+            jr nz, fn_player_update_pvl		; Player.cls 415
+            ret		; Player.cls 416
 ; the mixers: each AY's register 7 from its three voices
-@pl_mix:    ld hl, arr_player_vmx		; Player.cls 414
-            ld de, arr_chips_ra+7		; Player.cls 415
-            ld b, 3		; Player.cls 416
-fn_player_update_mxl:        ld a, (hl)		; Player.cls 417
-            inc hl		; Player.cls 418
-            or (hl)		; Player.cls 419
-            inc hl		; Player.cls 420
-            or (hl)		; Player.cls 421
+@pl_mix:    ld hl, arr_player_vmx		; Player.cls 418
+            ld de, arr_chips_ra+7		; Player.cls 419
+            ld b, 3		; Player.cls 420
+fn_player_update_mxl:        ld a, (hl)		; Player.cls 421
             inc hl		; Player.cls 422
-            ld (de), a		; Player.cls 423
-            ld a, e		; Player.cls 424
-            add a, 16		; Player.cls 425
-            ld e, a		; Player.cls 426
-            jr nc, fn_player_update_mxn		; Player.cls 427
-            inc d		; Player.cls 428
-fn_player_update_mxn:        djnz fn_player_update_mxl		; Player.cls 429
-            ret		; Player.cls 430
+            or (hl)		; Player.cls 423
+            inc hl		; Player.cls 424
+            or (hl)		; Player.cls 425
+            inc hl		; Player.cls 426
+            ld (de), a		; Player.cls 427
+            ld a, e		; Player.cls 428
+            add a, 16		; Player.cls 429
+            ld e, a		; Player.cls 430
+            jr nc, fn_player_update_mxn		; Player.cls 431
+            inc d		; Player.cls 432
+fn_player_update_mxn:        djnz fn_player_update_mxl		; Player.cls 433
+            ret		; Player.cls 434
 
 ; ---- helpers
 ; HL = HL + cv
-fn_player_update_idx:        ld a, (var_player_cv)		; Player.cls 434
-            add a, l		; Player.cls 435
-            ld l, a		; Player.cls 436
-            ret nc		; Player.cls 437
-            inc h		; Player.cls 438
-            ret		; Player.cls 439
+fn_player_update_idx:        ld a, (var_player_cv)		; Player.cls 438
+            add a, l		; Player.cls 439
+            ld l, a		; Player.cls 440
+            ret nc		; Player.cls 441
+            inc h		; Player.cls 442
+            ret		; Player.cls 443
 ; HL = HL + cv * 2
-fn_player_update_idx2:       ld a, (var_player_cv)		; Player.cls 441
-            add a, a		; Player.cls 442
-            add a, l		; Player.cls 443
-            ld l, a		; Player.cls 444
-            ret nc		; Player.cls 445
-            inc h		; Player.cls 446
-            ret		; Player.cls 447
+fn_player_update_idx2:       ld a, (var_player_cv)		; Player.cls 445
+            add a, a		; Player.cls 446
+            add a, l		; Player.cls 447
+            ld l, a		; Player.cls 448
+            ret nc		; Player.cls 449
+            inc h		; Player.cls 450
+            ret		; Player.cls 451
 ; HL = HL + A
-fn_player_update_addhl:      add a, l		; Player.cls 449
-            ld l, a		; Player.cls 450
-            ret nc		; Player.cls 451
-            inc h		; Player.cls 452
-            ret		; Player.cls 453
+fn_player_update_addhl:      add a, l		; Player.cls 453
+            ld l, a		; Player.cls 454
+            ret nc		; Player.cls 455
+            inc h		; Player.cls 456
+            ret		; Player.cls 457
 ; HL = A * E (8 x 8 bits); clobbers A, C, D
-fn_player_update_mul8:       ld hl, 0		; Player.cls 455
-            ld d, 0		; Player.cls 456
-            ld c, 8		; Player.cls 457
-fn_player_update_mm1:        add hl, hl		; Player.cls 458
-            rlca		; Player.cls 459
-            jr nc, fn_player_update_mm2		; Player.cls 460
-            add hl, de		; Player.cls 461
-fn_player_update_mm2:        dec c		; Player.cls 462
-            jr nz, fn_player_update_mm1		; Player.cls 463
-            ret		; Player.cls 464
+fn_player_update_mul8:       ld hl, 0		; Player.cls 459
+            ld d, 0		; Player.cls 460
+            ld c, 8		; Player.cls 461
+fn_player_update_mm1:        add hl, hl		; Player.cls 462
+            rlca		; Player.cls 463
+            jr nc, fn_player_update_mm2		; Player.cls 464
+            add hl, de		; Player.cls 465
+fn_player_update_mm2:        dec c		; Player.cls 466
+            jr nz, fn_player_update_mm1		; Player.cls 467
+            ret		; Player.cls 468
 ; HL = (A * E) >> B
-fn_player_update_mulsh:      call fn_player_update_mul8		; Player.cls 466
-            ld a, b		; Player.cls 467
-            or a		; Player.cls 468
-            ret z		; Player.cls 469
-fn_player_update_msh:        srl h		; Player.cls 470
-            rr l		; Player.cls 471
-            djnz fn_player_update_msh		; Player.cls 472
-            ret		; Player.cls 473
+fn_player_update_mulsh:      call fn_player_update_mul8		; Player.cls 470
+            ld a, b		; Player.cls 471
+            or a		; Player.cls 472
+            ret z		; Player.cls 473
+fn_player_update_msh:        srl h		; Player.cls 474
+            rr l		; Player.cls 475
+            djnz fn_player_update_msh		; Player.cls 476
+            ret		; Player.cls 477
 ; BC = Tables.Rate(A)
-fn_player_update_getrate:    ld l, a		; Player.cls 475
-            ld h, 0		; Player.cls 476
-            add hl, hl		; Player.cls 477
-            ld bc, tab_rate		; Player.cls 478
-            add hl, bc		; Player.cls 479
-            ld c, (hl)		; Player.cls 480
-            inc hl		; Player.cls 481
-            ld b, (hl)		; Player.cls 482
-            ret		; Player.cls 483
+fn_player_update_getrate:    ld l, a		; Player.cls 479
+            ld h, 0		; Player.cls 480
+            add hl, hl		; Player.cls 481
+            ld bc, tab_rate		; Player.cls 482
+            add hl, bc		; Player.cls 483
+            ld c, (hl)		; Player.cls 484
+            inc hl		; Player.cls 485
+            ld b, (hl)		; Player.cls 486
+            ret		; Player.cls 487
 ; ix = the voice's instrument
-fn_player_update_insptr:     ld hl, arr_player_vi		; Player.cls 485
-            call fn_player_update_idx		; Player.cls 486
-            ld a, (hl)		; Player.cls 487
-            ld l, a		; Player.cls 488
-            ld h, 0		; Player.cls 489
-            add hl, hl		; Player.cls 490
-            add hl, hl		; Player.cls 491
-            add hl, hl		; Player.cls 492
-            add hl, hl		; Player.cls 493
-            ld de, arr_song_ins		; Player.cls 494
-            add hl, de		; Player.cls 495
-            push hl		; Player.cls 496
-            pop ix		; Player.cls 497
-            ret		; Player.cls 498
+fn_player_update_insptr:     ld hl, arr_player_vi		; Player.cls 489
+            call fn_player_update_idx		; Player.cls 490
+            ld a, (hl)		; Player.cls 491
+            ld l, a		; Player.cls 492
+            ld h, 0		; Player.cls 493
+            add hl, hl		; Player.cls 494
+            add hl, hl		; Player.cls 495
+            add hl, hl		; Player.cls 496
+            add hl, hl		; Player.cls 497
+            ld de, arr_song_ins		; Player.cls 498
+            add hl, de		; Player.cls 499
+            push hl		; Player.cls 500
+            pop ix		; Player.cls 501
+            ret		; Player.cls 502
 ; A = the SID control bits (no gate) for the instrument's wave (ix+0)
-fn_player_update_sd_nf:      db 0                        ; a drum's control byte this frame, #FF = not a drum [500]
-fn_player_update_dr_s:       db 0, 7, 14, 17, 22, 29, 32, 38   ; where each drum starts [501]
-fn_player_update_dr_t:                                   ; control, pitch (the high byte) for each frame: the C64 player's drums [502]
-            db #81, #30, #11, #0E, #11, #0A, #11, #07, #11, #05, #10, #04, #10, #03   ; kick [503]
-            db #81, #34, #11, #10, #81, #28, #81, #24, #80, #22, #80, #20, #80, #20   ; snare [504]
-            db #81, #F8, #80, #F8, #80, #F8   ; hat [505]
-            db #81, #13, #81, #13, #81, #04, #80, #13, #80, #13   ; clap [506]
-            db #81, #D0, #81, #E0, #81, #E8, #80, #E8, #80, #E8, #80, #E8, #80, #E8   ; crash [507]
-            db #81, #58, #11, #3C, #10, #3C   ; rim [508]
-            db #11, #1E, #11, #1A, #11, #16, #11, #13, #10, #10, #10, #0E   ; tom [509]
-            db 0, 0		; Player.cls 510
-fn_player_update_sidwave:    ld b, (ix+0)		; Player.cls 511
-            xor a		; Player.cls 512
-            bit 0, b		; Player.cls 513
-            jr z, fn_player_update_sw1		; Player.cls 514
-            or #40		; Player.cls 515
-fn_player_update_sw1:        bit 1, b		; Player.cls 516
-            jr z, fn_player_update_sw2		; Player.cls 517
-            or #20		; Player.cls 518
-fn_player_update_sw2:        bit 2, b		; Player.cls 519
-            jr z, fn_player_update_sw3		; Player.cls 520
-            or #10		; Player.cls 521
-fn_player_update_sw3:        bit 3, b		; Player.cls 522
-            ret z		; Player.cls 523
-            or #80		; Player.cls 524
-            ret		; Player.cls 525
+fn_player_update_sd_nf:      db 0                        ; a drum's control byte this frame, #FF = not a drum [504]
+fn_player_update_dr_s:       db 0, 7, 14, 17, 22, 29, 32, 38   ; where each drum starts [505]
+fn_player_update_dr_t:                                   ; control, pitch (the high byte) for each frame: the C64 player's drums [506]
+            db #81, #30, #11, #0E, #11, #0A, #11, #07, #11, #05, #10, #04, #10, #03   ; kick [507]
+            db #81, #34, #11, #10, #81, #28, #81, #24, #80, #22, #80, #20, #80, #20   ; snare [508]
+            db #81, #F8, #80, #F8, #80, #F8   ; hat [509]
+            db #81, #13, #81, #13, #81, #04, #80, #13, #80, #13   ; clap [510]
+            db #81, #D0, #81, #E0, #81, #E8, #80, #E8, #80, #E8, #80, #E8, #80, #E8   ; crash [511]
+            db #81, #58, #11, #3C, #10, #3C   ; rim [512]
+            db #11, #1E, #11, #1A, #11, #16, #11, #13, #10, #10, #10, #0E   ; tom [513]
+            db 0, 0		; Player.cls 514
+fn_player_update_sidwave:    ld b, (ix+0)		; Player.cls 515
+            xor a		; Player.cls 516
+            bit 0, b		; Player.cls 517
+            jr z, fn_player_update_sw1		; Player.cls 518
+            or #40		; Player.cls 519
+fn_player_update_sw1:        bit 1, b		; Player.cls 520
+            jr z, fn_player_update_sw2		; Player.cls 521
+            or #20		; Player.cls 522
+fn_player_update_sw2:        bit 2, b		; Player.cls 523
+            jr z, fn_player_update_sw3		; Player.cls 524
+            or #10		; Player.cls 525
+fn_player_update_sw3:        bit 3, b		; Player.cls 526
+            ret z		; Player.cls 527
+            or #80		; Player.cls 528
+            ret		; Player.cls 529
 
 ; ---- one voice
-fn_player_update_voice:      ld hl, arr_player_vs		; Player.cls 528
-            call fn_player_update_idx		; Player.cls 529
-            ld a, (hl)		; Player.cls 530
-            ld (var_player_stg), a		; Player.cls 531
-            IF 12 > 12		; Player.cls 532
-            ld b, a		; Player.cls 533
-            ld a, (var_player_cv)		; Player.cls 534
-            cp 15		; Player.cls 535
-            jr nz, fn_player_update_vo_n		; Player.cls 536
-            ld a, b                     ; the digidrum: it plays by itself (nx_dig). A note off or a mute stops it [537]
-            and 3		; Player.cls 538
-            jr z, fn_player_update_vo_o		; Player.cls 539
-            ld hl, arr_player_mute		; Player.cls 540
-            call fn_player_update_idx		; Player.cls 541
-            ld a, (hl)		; Player.cls 542
-            or a		; Player.cls 543
-            jr nz, fn_player_update_vo_o		; Player.cls 544
-            ld a, (dg_on)		; Player.cls 545
-            or a		; Player.cls 546
-            jr z, fn_player_update_vo_o		; Player.cls 547
-            ld hl, arr_player_vv		; Player.cls 548
-            call fn_player_update_idx		; Player.cls 549
-            ld c, (hl)		; Player.cls 550
-            jr fn_player_update_vo_a		; Player.cls 551
-fn_player_update_vo_o:       xor a		; Player.cls 552
-            ld (dg_on), a		; Player.cls 553
-            ld c, a		; Player.cls 554
-            ld hl, arr_player_vs		; Player.cls 555
-            call fn_player_update_idx		; Player.cls 556
-            ld (hl), c		; Player.cls 557
-fn_player_update_vo_a:       ld hl, arr_player_amp		; Player.cls 558
-            call fn_player_update_idx		; Player.cls 559
-            ld (hl), c		; Player.cls 560
-fn_player_update_vo_r:       ret		; Player.cls 561
-fn_player_update_vo_n:       ld a, b		; Player.cls 562
-            ENDIF		; Player.cls 563
-            or a		; Player.cls 564
-            jp z, fn_player_update_vsilent		; Player.cls 565
-            call fn_player_update_insptr		; Player.cls 566
+fn_player_update_voice:      ld hl, arr_player_vs		; Player.cls 532
+            call fn_player_update_idx		; Player.cls 533
+            ld a, (hl)		; Player.cls 534
+            ld (var_player_stg), a		; Player.cls 535
+            IF 12 > 12		; Player.cls 536
+            ld b, a		; Player.cls 537
+            ld a, (var_player_cv)		; Player.cls 538
+            cp 15		; Player.cls 539
+            jr nz, fn_player_update_vo_n		; Player.cls 540
+            ld a, b                     ; the digidrum: it plays by itself (nx_dig). A note off or a mute stops it [541]
+            and 3		; Player.cls 542
+            jr z, fn_player_update_vo_o		; Player.cls 543
+            ld hl, arr_player_mute		; Player.cls 544
+            call fn_player_update_idx		; Player.cls 545
+            ld a, (hl)		; Player.cls 546
+            or a		; Player.cls 547
+            jr nz, fn_player_update_vo_o		; Player.cls 548
+            ld a, (dg_on)		; Player.cls 549
+            or a		; Player.cls 550
+            jr z, fn_player_update_vo_o		; Player.cls 551
+            ld hl, arr_player_vv		; Player.cls 552
+            call fn_player_update_idx		; Player.cls 553
+            ld c, (hl)		; Player.cls 554
+            jr fn_player_update_vo_a		; Player.cls 555
+fn_player_update_vo_o:       xor a		; Player.cls 556
+            ld (dg_on), a		; Player.cls 557
+            ld c, a		; Player.cls 558
+            ld hl, arr_player_vs		; Player.cls 559
+            call fn_player_update_idx		; Player.cls 560
+            ld (hl), c		; Player.cls 561
+fn_player_update_vo_a:       ld hl, arr_player_amp		; Player.cls 562
+            call fn_player_update_idx		; Player.cls 563
+            ld (hl), c		; Player.cls 564
+fn_player_update_vo_r:       ret		; Player.cls 565
+fn_player_update_vo_n:       ld a, b		; Player.cls 566
+            ENDIF		; Player.cls 567
+            or a		; Player.cls 568
+            jp z, fn_player_update_vsilent		; Player.cls 569
+            call fn_player_update_insptr		; Player.cls 570
             ; ---- the envelope: DE = the level
-            ld hl, arr_player_vl		; Player.cls 568
-            call fn_player_update_idx2		; Player.cls 569
-            ld e, (hl)		; Player.cls 570
-            inc hl		; Player.cls 571
-            ld d, (hl)		; Player.cls 572
-            ld a, (var_player_stg)		; Player.cls 573
-            cp 1		; Player.cls 574
-            jr z, fn_player_update_e_att		; Player.cls 575
-            cp 2		; Player.cls 576
-            jr z, fn_player_update_e_dec		; Player.cls 577
-            cp 3		; Player.cls 578
-            jp z, fn_player_update_e_done		; Player.cls 579
+            ld hl, arr_player_vl		; Player.cls 572
+            call fn_player_update_idx2		; Player.cls 573
+            ld e, (hl)		; Player.cls 574
+            inc hl		; Player.cls 575
+            ld d, (hl)		; Player.cls 576
+            ld a, (var_player_stg)		; Player.cls 577
+            cp 1		; Player.cls 578
+            jr z, fn_player_update_e_att		; Player.cls 579
+            cp 2		; Player.cls 580
+            jr z, fn_player_update_e_dec		; Player.cls 581
+            cp 3		; Player.cls 582
+            jp z, fn_player_update_e_done		; Player.cls 583
             ; release
-            ld a, (ix+4)		; Player.cls 581
-            call fn_player_update_getrate		; Player.cls 582
-            ex de, hl		; Player.cls 583
-            or a		; Player.cls 584
-            sbc hl, bc		; Player.cls 585
-            ex de, hl		; Player.cls 586
-            jr c, fn_player_update_e_rend		; Player.cls 587
-            ld a, d		; Player.cls 588
-            or e		; Player.cls 589
-            jr nz, fn_player_update_e_done		; Player.cls 590
-fn_player_update_e_rend:     ld de, 0		; Player.cls 591
-            xor a		; Player.cls 592
-            ld (var_player_stg), a		; Player.cls 593
-            jr fn_player_update_e_done		; Player.cls 594
-fn_player_update_e_att:      ld a, (ix+1)		; Player.cls 595
-            call fn_player_update_getrate		; Player.cls 596
-            ex de, hl		; Player.cls 597
-            add hl, bc		; Player.cls 598
-            ex de, hl		; Player.cls 599
-            ld a, d		; Player.cls 600
-            cp 16		; Player.cls 601
-            jr c, fn_player_update_e_done		; Player.cls 602
-            ld de, 4095		; Player.cls 603
-            ld a, 2		; Player.cls 604
-            ld (var_player_stg), a		; Player.cls 605
-            jr fn_player_update_e_done		; Player.cls 606
-fn_player_update_e_dec:      ld a, (ix+2)		; Player.cls 607
-            call fn_player_update_getrate		; Player.cls 608
-            ex de, hl		; Player.cls 609
-            or a		; Player.cls 610
-            sbc hl, bc		; Player.cls 611
-            jr c, fn_player_update_e_dhit		; Player.cls 612
+            ld a, (ix+4)		; Player.cls 585
+            call fn_player_update_getrate		; Player.cls 586
+            ex de, hl		; Player.cls 587
+            or a		; Player.cls 588
+            sbc hl, bc		; Player.cls 589
+            ex de, hl		; Player.cls 590
+            jr c, fn_player_update_e_rend		; Player.cls 591
+            ld a, d		; Player.cls 592
+            or e		; Player.cls 593
+            jr nz, fn_player_update_e_done		; Player.cls 594
+fn_player_update_e_rend:     ld de, 0		; Player.cls 595
+            xor a		; Player.cls 596
+            ld (var_player_stg), a		; Player.cls 597
+            jr fn_player_update_e_done		; Player.cls 598
+fn_player_update_e_att:      ld a, (ix+1)		; Player.cls 599
+            call fn_player_update_getrate		; Player.cls 600
+            ex de, hl		; Player.cls 601
+            add hl, bc		; Player.cls 602
+            ex de, hl		; Player.cls 603
+            ld a, d		; Player.cls 604
+            cp 16		; Player.cls 605
+            jr c, fn_player_update_e_done		; Player.cls 606
+            ld de, 4095		; Player.cls 607
+            ld a, 2		; Player.cls 608
+            ld (var_player_stg), a		; Player.cls 609
+            jr fn_player_update_e_done		; Player.cls 610
+fn_player_update_e_dec:      ld a, (ix+2)		; Player.cls 611
+            call fn_player_update_getrate		; Player.cls 612
             ex de, hl		; Player.cls 613
-            ld a, (ix+3)		; Player.cls 614
-            ld h, a		; Player.cls 615
-            ld l, 255		; Player.cls 616
-            or a		; Player.cls 617
-            sbc hl, de                  ; the sustain level - the level [618]
-            jr c, fn_player_update_e_done                ; the level is above it still [619]
-fn_player_update_e_dhit:     ld a, (ix+3)		; Player.cls 620
-            ld d, a		; Player.cls 621
-            ld e, 255		; Player.cls 622
-            ld a, 3		; Player.cls 623
-            ld (var_player_stg), a		; Player.cls 624
-fn_player_update_e_done:     ld (var_player_lvl), de		; Player.cls 625
-            ld hl, arr_player_vl		; Player.cls 626
-            call fn_player_update_idx2		; Player.cls 627
-            ld (hl), e		; Player.cls 628
-            inc hl		; Player.cls 629
-            ld (hl), d		; Player.cls 630
-            ld hl, arr_player_vs		; Player.cls 631
-            call fn_player_update_idx		; Player.cls 632
-            ld a, (var_player_stg)		; Player.cls 633
-            ld (hl), a		; Player.cls 634
+            or a		; Player.cls 614
+            sbc hl, bc		; Player.cls 615
+            jr c, fn_player_update_e_dhit		; Player.cls 616
+            ex de, hl		; Player.cls 617
+            ld a, (ix+3)		; Player.cls 618
+            ld h, a		; Player.cls 619
+            ld l, 255		; Player.cls 620
+            or a		; Player.cls 621
+            sbc hl, de                  ; the sustain level - the level [622]
+            jr c, fn_player_update_e_done                ; the level is above it still [623]
+fn_player_update_e_dhit:     ld a, (ix+3)		; Player.cls 624
+            ld d, a		; Player.cls 625
+            ld e, 255		; Player.cls 626
+            ld a, 3		; Player.cls 627
+            ld (var_player_stg), a		; Player.cls 628
+fn_player_update_e_done:     ld (var_player_lvl), de		; Player.cls 629
+            ld hl, arr_player_vl		; Player.cls 630
+            call fn_player_update_idx2		; Player.cls 631
+            ld (hl), e		; Player.cls 632
+            inc hl		; Player.cls 633
+            ld (hl), d		; Player.cls 634
+            ld hl, arr_player_vs		; Player.cls 635
+            call fn_player_update_idx		; Player.cls 636
+            ld a, (var_player_stg)		; Player.cls 637
+            ld (hl), a		; Player.cls 638
             ; ---- the note after the arpeggio -> nn
-            ld hl, arr_player_vn		; Player.cls 636
-            call fn_player_update_idx		; Player.cls 637
-            ld a, (hl)		; Player.cls 638
-            dec a		; Player.cls 639
-            ld (var_player_nn), a		; Player.cls 640
-            ld a, (ix+9)		; Player.cls 641
-            or (ix+10)		; Player.cls 642
-            jr z, fn_player_update_noarp		; Player.cls 643
-            ld hl, arr_player_va		; Player.cls 644
-            call fn_player_update_idx		; Player.cls 645
-            ld a, (hl)		; Player.cls 646
-            ld b, a		; Player.cls 647
-            inc a		; Player.cls 648
-            cp 3		; Player.cls 649
-            jr c, fn_player_update_ar1		; Player.cls 650
-            xor a		; Player.cls 651
-fn_player_update_ar1:        ld (hl), a		; Player.cls 652
-            ld a, b		; Player.cls 653
-            cp 1		; Player.cls 654
-            jr nz, fn_player_update_ar2		; Player.cls 655
-            ld a, (var_player_nn)		; Player.cls 656
-            add a, (ix+9)		; Player.cls 657
-            ld (var_player_nn), a		; Player.cls 658
-            jr fn_player_update_noarp		; Player.cls 659
-fn_player_update_ar2:        cp 2		; Player.cls 660
-            jr nz, fn_player_update_noarp		; Player.cls 661
-            ld a, (var_player_nn)		; Player.cls 662
-            add a, (ix+10)		; Player.cls 663
-            ld (var_player_nn), a		; Player.cls 664
-fn_player_update_noarp:      ld a, (var_player_nn)		; Player.cls 665
-            cp 96		; Player.cls 666
-            jr c, fn_player_update_nn_ok		; Player.cls 667
-            ld a, 95		; Player.cls 668
-            ld (var_player_nn), a		; Player.cls 669
-fn_player_update_nn_ok:      ld hl, arr_player_vt                 ; the time, kept for the slide, moved on [670]
-            call fn_player_update_idx		; Player.cls 671
-            ld a, (hl)		; Player.cls 672
-            ld (var_player_tt), a		; Player.cls 673
-            inc a		; Player.cls 674
-            jr z, fn_player_update_tt_sat		; Player.cls 675
-            ld (hl), a		; Player.cls 676
-            jr fn_player_update_tt_sat		; Player.cls 677
+            ld hl, arr_player_vn		; Player.cls 640
+            call fn_player_update_idx		; Player.cls 641
+            ld a, (hl)		; Player.cls 642
+            dec a		; Player.cls 643
+            ld (var_player_nn), a		; Player.cls 644
+            ld a, (ix+9)		; Player.cls 645
+            or (ix+10)		; Player.cls 646
+            jr z, fn_player_update_noarp		; Player.cls 647
+            ld hl, arr_player_va		; Player.cls 648
+            call fn_player_update_idx		; Player.cls 649
+            ld a, (hl)		; Player.cls 650
+            ld b, a		; Player.cls 651
+            inc a		; Player.cls 652
+            cp 3		; Player.cls 653
+            jr c, fn_player_update_ar1		; Player.cls 654
+            xor a		; Player.cls 655
+fn_player_update_ar1:        ld (hl), a		; Player.cls 656
+            ld a, b		; Player.cls 657
+            cp 1		; Player.cls 658
+            jr nz, fn_player_update_ar2		; Player.cls 659
+            ld a, (var_player_nn)		; Player.cls 660
+            add a, (ix+9)		; Player.cls 661
+            ld (var_player_nn), a		; Player.cls 662
+            jr fn_player_update_noarp		; Player.cls 663
+fn_player_update_ar2:        cp 2		; Player.cls 664
+            jr nz, fn_player_update_noarp		; Player.cls 665
+            ld a, (var_player_nn)		; Player.cls 666
+            add a, (ix+10)		; Player.cls 667
+            ld (var_player_nn), a		; Player.cls 668
+fn_player_update_noarp:      ld a, (var_player_nn)		; Player.cls 669
+            cp 96		; Player.cls 670
+            jr c, fn_player_update_nn_ok		; Player.cls 671
+            ld a, 95		; Player.cls 672
+            ld (var_player_nn), a		; Player.cls 673
+fn_player_update_nn_ok:      ld hl, arr_player_vt                 ; the time, kept for the slide, moved on [674]
+            call fn_player_update_idx		; Player.cls 675
+            ld a, (hl)		; Player.cls 676
+            ld (var_player_tt), a		; Player.cls 677
+            inc a		; Player.cls 678
+            jr z, fn_player_update_tt_sat		; Player.cls 679
+            ld (hl), a		; Player.cls 680
+            jr fn_player_update_tt_sat		; Player.cls 681
 ; the slide: A = the instrument's field. C = how many semitones, A = the time: 0-15 falls over 16 frames, 16-31 is the same over 4
-fn_player_update_sl_get:     ld c, a		; Player.cls 679
-            ld a, (var_player_tt)		; Player.cls 680
-            bit 4, c		; Player.cls 681
-fn_player_update_sl_rz:      ret z		; Player.cls 682
-            res 4, c		; Player.cls 683
-            cp 4		; Player.cls 684
-            jr c, fn_player_update_sl_1		; Player.cls 685
-            ld a, 4		; Player.cls 686
-fn_player_update_sl_1:       add a, a		; Player.cls 687
-            add a, a		; Player.cls 688
-fn_player_update_sl_rx:      ret		; Player.cls 689
-fn_player_update_tt_sat:     ld a, (var_player_cv)		; Player.cls 690
-            cp 9		; Player.cls 691
-            jp nc, fn_player_update_sidv		; Player.cls 692
+fn_player_update_sl_get:     ld c, a		; Player.cls 683
+            ld a, (var_player_tt)		; Player.cls 684
+            bit 4, c		; Player.cls 685
+fn_player_update_sl_rz:      ret z		; Player.cls 686
+            res 4, c		; Player.cls 687
+            cp 4		; Player.cls 688
+            jr c, fn_player_update_sl_1		; Player.cls 689
+            ld a, 4		; Player.cls 690
+fn_player_update_sl_1:       add a, a		; Player.cls 691
+            add a, a		; Player.cls 692
+fn_player_update_sl_rx:      ret		; Player.cls 693
+fn_player_update_tt_sat:     ld a, (var_player_cv)		; Player.cls 694
+            cp 9		; Player.cls 695
+            jp nc, fn_player_update_sidv		; Player.cls 696
             ; ======== an AY voice: DE = the period
-            ld a, (var_player_nn)		; Player.cls 694
-            ld l, a		; Player.cls 695
-            ld h, 0		; Player.cls 696
-            add hl, hl		; Player.cls 697
-            ld de, tab_per		; Player.cls 698
-            add hl, de		; Player.cls 699
-            ld e, (hl)		; Player.cls 700
-            inc hl		; Player.cls 701
-            ld d, (hl)		; Player.cls 702
-            ld a, (ix+15)               ; the slide: p - ((p >> 4) * s * (16 - t)) >> 4 [703]
-            or a		; Player.cls 704
-            jr z, fn_player_update_ay_nosl		; Player.cls 705
-            IF 12 > 12		; Player.cls 706
-            cp 32                       ; (the glide is the SID's) [707]
-            jr nc, fn_player_update_ay_nosl		; Player.cls 708
-            ENDIF		; Player.cls 709
-            call fn_player_update_sl_get                 ; C = s, A = t [710]
-            cp 16		; Player.cls 711
+            ld a, (var_player_nn)		; Player.cls 698
+            ld l, a		; Player.cls 699
+            ld h, 0		; Player.cls 700
+            add hl, hl		; Player.cls 701
+            ld de, tab_per		; Player.cls 702
+            add hl, de		; Player.cls 703
+            ld e, (hl)		; Player.cls 704
+            inc hl		; Player.cls 705
+            ld d, (hl)		; Player.cls 706
+            ld a, (ix+15)               ; the slide: p - ((p >> 4) * s * (16 - t)) >> 4 [707]
+            or a		; Player.cls 708
+            jr z, fn_player_update_ay_nosl		; Player.cls 709
+            IF 12 > 12		; Player.cls 710
+            cp 32                       ; (the glide is the SID's) [711]
             jr nc, fn_player_update_ay_nosl		; Player.cls 712
-            ld b, a		; Player.cls 713
-            ld a, 16		; Player.cls 714
-            sub b                       ; A = 16 - t [715]
-            push de                     ; the period [716]
-            ld e, c		; Player.cls 717
-            call fn_player_update_mul8                   ; HL = s * (16 - t) [718]
-            ld (var_player_tmpm), hl		; Player.cls 719
-            pop de		; Player.cls 720
-            push de		; Player.cls 721
-            ld b, d		; Player.cls 722
-            ld c, e		; Player.cls 723
-            srl b		; Player.cls 724
-            rr c		; Player.cls 725
-            srl b		; Player.cls 726
-            rr c		; Player.cls 727
+            ENDIF		; Player.cls 713
+            call fn_player_update_sl_get                 ; C = s, A = t [714]
+            cp 16		; Player.cls 715
+            jr nc, fn_player_update_ay_nosl		; Player.cls 716
+            ld b, a		; Player.cls 717
+            ld a, 16		; Player.cls 718
+            sub b                       ; A = 16 - t [719]
+            push de                     ; the period [720]
+            ld e, c		; Player.cls 721
+            call fn_player_update_mul8                   ; HL = s * (16 - t) [722]
+            ld (var_player_tmpm), hl		; Player.cls 723
+            pop de		; Player.cls 724
+            push de		; Player.cls 725
+            ld b, d		; Player.cls 726
+            ld c, e		; Player.cls 727
             srl b		; Player.cls 728
             rr c		; Player.cls 729
             srl b		; Player.cls 730
-            rr c                        ; C = p >> 4 [731]
-            ld e, c		; Player.cls 732
-            ld a, (var_player_tmpm)		; Player.cls 733
-            ld b, 4		; Player.cls 734
-            call fn_player_update_mulsh                  ; HL = the amount [735]
-            pop de		; Player.cls 736
-            ex de, hl		; Player.cls 737
-            or a		; Player.cls 738
-            sbc hl, de		; Player.cls 739
-            ex de, hl                   ; DE = p - the amount [740]
-fn_player_update_ay_nosl:    ld a, (ix+7)                ; the vibrato: p +- ((p >> 6) * |tri| * depth) >> 6 [741]
+            rr c		; Player.cls 731
+            srl b		; Player.cls 732
+            rr c		; Player.cls 733
+            srl b		; Player.cls 734
+            rr c                        ; C = p >> 4 [735]
+            ld e, c		; Player.cls 736
+            ld a, (var_player_tmpm)		; Player.cls 737
+            ld b, 4		; Player.cls 738
+            call fn_player_update_mulsh                  ; HL = the amount [739]
+            pop de		; Player.cls 740
+            ex de, hl		; Player.cls 741
             or a		; Player.cls 742
-            jr z, fn_player_update_ay_novib		; Player.cls 743
-            push de		; Player.cls 744
-            call fn_player_update_vibmag                 ; A = |tri| * depth, ssign = 1 when negative [745]
-            ld c, a		; Player.cls 746
-            pop de		; Player.cls 747
+            sbc hl, de		; Player.cls 743
+            ex de, hl                   ; DE = p - the amount [744]
+fn_player_update_ay_nosl:    ld a, (ix+7)                ; the vibrato: p +- ((p >> 6) * |tri| * depth) >> 6 [745]
+            or a		; Player.cls 746
+            jr z, fn_player_update_ay_novib		; Player.cls 747
             push de		; Player.cls 748
-            ld h, d		; Player.cls 749
-            ld l, e		; Player.cls 750
-            add hl, hl		; Player.cls 751
-            add hl, hl                  ; p << 2: H = p >> 6 [752]
-            ld e, h		; Player.cls 753
-            ld a, c		; Player.cls 754
-            ld b, 6		; Player.cls 755
-            call fn_player_update_mulsh		; Player.cls 756
-            pop de		; Player.cls 757
-            ld a, (var_player_ssign)		; Player.cls 758
-            or a		; Player.cls 759
-            jr nz, fn_player_update_ay_vneg		; Player.cls 760
-            add hl, de		; Player.cls 761
-            ex de, hl		; Player.cls 762
-            jr fn_player_update_ay_novib		; Player.cls 763
-fn_player_update_ay_vneg:    ex de, hl		; Player.cls 764
-            or a		; Player.cls 765
-            sbc hl, de		; Player.cls 766
-            ex de, hl		; Player.cls 767
-fn_player_update_ay_novib:   ld a, d                     ; keep 1 .. 4095 [768]
-            cp #80		; Player.cls 769
-            jr c, fn_player_update_ay_c1		; Player.cls 770
-            ld de, 1		; Player.cls 771
-fn_player_update_ay_c1:      ld a, d		; Player.cls 772
-            cp 16		; Player.cls 773
-            jr c, fn_player_update_ay_c2		; Player.cls 774
-            ld de, 4095		; Player.cls 775
-fn_player_update_ay_c2:      ld a, d		; Player.cls 776
-            or e		; Player.cls 777
-            jr nz, fn_player_update_ay_c3		; Player.cls 778
-            ld e, 1		; Player.cls 779
-fn_player_update_ay_c3:      push de		; Player.cls 780
-            ld hl, arr_player_vtl		; Player.cls 781
-            call fn_player_update_idx		; Player.cls 782
-            ld a, (hl)		; Player.cls 783
-            ld hl, arr_chips_ra		; Player.cls 784
-            call fn_player_update_addhl		; Player.cls 785
-            pop de		; Player.cls 786
-            ld (hl), e		; Player.cls 787
-            inc hl		; Player.cls 788
-            ld (hl), d		; Player.cls 789
+            call fn_player_update_vibmag                 ; A = |tri| * depth, ssign = 1 when negative [749]
+            ld c, a		; Player.cls 750
+            pop de		; Player.cls 751
+            push de		; Player.cls 752
+            ld h, d		; Player.cls 753
+            ld l, e		; Player.cls 754
+            add hl, hl		; Player.cls 755
+            add hl, hl                  ; p << 2: H = p >> 6 [756]
+            ld e, h		; Player.cls 757
+            ld a, c		; Player.cls 758
+            ld b, 6		; Player.cls 759
+            call fn_player_update_mulsh		; Player.cls 760
+            pop de		; Player.cls 761
+            ld a, (var_player_ssign)		; Player.cls 762
+            or a		; Player.cls 763
+            jr nz, fn_player_update_ay_vneg		; Player.cls 764
+            add hl, de		; Player.cls 765
+            ex de, hl		; Player.cls 766
+            jr fn_player_update_ay_novib		; Player.cls 767
+fn_player_update_ay_vneg:    ex de, hl		; Player.cls 768
+            or a		; Player.cls 769
+            sbc hl, de		; Player.cls 770
+            ex de, hl		; Player.cls 771
+fn_player_update_ay_novib:   ld a, d                     ; keep 1 .. 4095 [772]
+            cp #80		; Player.cls 773
+            jr c, fn_player_update_ay_c1		; Player.cls 774
+            ld de, 1		; Player.cls 775
+fn_player_update_ay_c1:      ld a, d		; Player.cls 776
+            cp 16		; Player.cls 777
+            jr c, fn_player_update_ay_c2		; Player.cls 778
+            ld de, 4095		; Player.cls 779
+fn_player_update_ay_c2:      ld a, d		; Player.cls 780
+            or e		; Player.cls 781
+            jr nz, fn_player_update_ay_c3		; Player.cls 782
+            ld e, 1		; Player.cls 783
+fn_player_update_ay_c3:      push de		; Player.cls 784
+            ld hl, arr_player_vtl		; Player.cls 785
+            call fn_player_update_idx		; Player.cls 786
+            ld a, (hl)		; Player.cls 787
+            ld hl, arr_chips_ra		; Player.cls 788
+            call fn_player_update_addhl		; Player.cls 789
+            pop de		; Player.cls 790
+            ld (hl), e		; Player.cls 791
+            inc hl		; Player.cls 792
+            ld (hl), d		; Player.cls 793
             ; the mixer bits, the noise
-            ld hl, arr_player_vbit		; Player.cls 791
-            call fn_player_update_idx		; Player.cls 792
-            ld b, (hl)                  ; the channel's bit [793]
-            ld c, 0                     ; the bits this voice sets [794]
-            ld a, (ix+0)		; Player.cls 795
-            and 7		; Player.cls 796
-            jr nz, fn_player_update_ay_t		; Player.cls 797
-            ld c, b                     ; no tone: tone off [798]
-fn_player_update_ay_t:       ld a, (ix+0)		; Player.cls 799
-            and 8		; Player.cls 800
-            jr nz, fn_player_update_ay_n		; Player.cls 801
-            ld a, b                     ; no noise: noise off (bit * 8) [802]
-            add a, a		; Player.cls 803
-            add a, a		; Player.cls 804
-            add a, a		; Player.cls 805
-            add a, c		; Player.cls 806
-            ld c, a		; Player.cls 807
-            jr fn_player_update_ay_nz		; Player.cls 808
-fn_player_update_ay_n:       ld a, (var_player_tt)                ; the noise period, falling with the slide [809]
-            ld e, (ix+15)		; Player.cls 810
-            bit 4, e		; Player.cls 811
-            jr z, fn_player_update_ay_n0		; Player.cls 812
-            res 4, e		; Player.cls 813
-            add a, a                    ; (the fast ones: four times the time) [814]
-            jr c, fn_player_update_ay_n3		; Player.cls 815
-            add a, a		; Player.cls 816
-            jr nc, fn_player_update_ay_n0		; Player.cls 817
-fn_player_update_ay_n3:      ld a, 16		; Player.cls 818
-fn_player_update_ay_n0:      cp 16		; Player.cls 819
-            jr c, fn_player_update_ay_n1		; Player.cls 820
-            ld a, 16		; Player.cls 821
-fn_player_update_ay_n1:		; Player.cls 822
-            push bc		; Player.cls 823
-            ld b, 3		; Player.cls 824
-            call fn_player_update_mulsh		; Player.cls 825
-            pop bc		; Player.cls 826
-            ld a, l		; Player.cls 827
-            add a, (ix+11)		; Player.cls 828
-            cp 32		; Player.cls 829
-            jr c, fn_player_update_ay_n2		; Player.cls 830
-            ld a, 31		; Player.cls 831
-fn_player_update_ay_n2:      ld d, a		; Player.cls 832
-            push bc		; Player.cls 833
-            ld hl, arr_player_vnz		; Player.cls 834
-            call fn_player_update_idx		; Player.cls 835
-            ld a, (hl)		; Player.cls 836
-            ld hl, arr_chips_ra		; Player.cls 837
-            call fn_player_update_addhl		; Player.cls 838
-            ld (hl), d		; Player.cls 839
-            pop bc		; Player.cls 840
-fn_player_update_ay_nz:      ld hl, arr_player_vmx		; Player.cls 841
-            call fn_player_update_idx		; Player.cls 842
-            ld (hl), c		; Player.cls 843
+            ld hl, arr_player_vbit		; Player.cls 795
+            call fn_player_update_idx		; Player.cls 796
+            ld b, (hl)                  ; the channel's bit [797]
+            ld c, 0                     ; the bits this voice sets [798]
+            ld a, (ix+0)		; Player.cls 799
+            and 7		; Player.cls 800
+            jr nz, fn_player_update_ay_t		; Player.cls 801
+            ld c, b                     ; no tone: tone off [802]
+fn_player_update_ay_t:       ld a, (ix+0)		; Player.cls 803
+            and 8		; Player.cls 804
+            jr nz, fn_player_update_ay_n		; Player.cls 805
+            ld a, b                     ; no noise: noise off (bit * 8) [806]
+            add a, a		; Player.cls 807
+            add a, a		; Player.cls 808
+            add a, a		; Player.cls 809
+            add a, c		; Player.cls 810
+            ld c, a		; Player.cls 811
+            jr fn_player_update_ay_nz		; Player.cls 812
+fn_player_update_ay_n:       ld a, (var_player_tt)                ; the noise period, falling with the slide [813]
+            ld e, (ix+15)		; Player.cls 814
+            bit 4, e		; Player.cls 815
+            jr z, fn_player_update_ay_n0		; Player.cls 816
+            res 4, e		; Player.cls 817
+            add a, a                    ; (the fast ones: four times the time) [818]
+            jr c, fn_player_update_ay_n3		; Player.cls 819
+            add a, a		; Player.cls 820
+            jr nc, fn_player_update_ay_n0		; Player.cls 821
+fn_player_update_ay_n3:      ld a, 16		; Player.cls 822
+fn_player_update_ay_n0:      cp 16		; Player.cls 823
+            jr c, fn_player_update_ay_n1		; Player.cls 824
+            ld a, 16		; Player.cls 825
+fn_player_update_ay_n1:		; Player.cls 826
+            push bc		; Player.cls 827
+            ld b, 3		; Player.cls 828
+            call fn_player_update_mulsh		; Player.cls 829
+            pop bc		; Player.cls 830
+            ld a, l		; Player.cls 831
+            add a, (ix+11)		; Player.cls 832
+            cp 32		; Player.cls 833
+            jr c, fn_player_update_ay_n2		; Player.cls 834
+            ld a, 31		; Player.cls 835
+fn_player_update_ay_n2:      ld d, a		; Player.cls 836
+            push bc		; Player.cls 837
+            ld hl, arr_player_vnz		; Player.cls 838
+            call fn_player_update_idx		; Player.cls 839
+            ld a, (hl)		; Player.cls 840
+            ld hl, arr_chips_ra		; Player.cls 841
+            call fn_player_update_addhl		; Player.cls 842
+            ld (hl), d		; Player.cls 843
+            pop bc		; Player.cls 844
+fn_player_update_ay_nz:      ld hl, arr_player_vmx		; Player.cls 845
+            call fn_player_update_idx		; Player.cls 846
+            ld (hl), c		; Player.cls 847
             ; the amplitude: Vtab(level * 16 + volume), muted = 0
-            ld a, (var_player_lvl+1)		; Player.cls 845
-            add a, a		; Player.cls 846
-            add a, a		; Player.cls 847
-            add a, a		; Player.cls 848
-            add a, a		; Player.cls 849
-            ld c, a		; Player.cls 850
-            ld hl, arr_player_vv		; Player.cls 851
-            call fn_player_update_idx		; Player.cls 852
-            ld a, (hl)		; Player.cls 853
-            or c		; Player.cls 854
-            ld e, a		; Player.cls 855
-            ld d, 0		; Player.cls 856
-            ld hl, tab_vtab		; Player.cls 857
-            add hl, de		; Player.cls 858
-            ld a, (hl)		; Player.cls 859
-            ld c, a		; Player.cls 860
-            ld hl, arr_player_mute		; Player.cls 861
-            call fn_player_update_idx		; Player.cls 862
+            ld a, (var_player_lvl+1)		; Player.cls 849
+            add a, a		; Player.cls 850
+            add a, a		; Player.cls 851
+            add a, a		; Player.cls 852
+            add a, a		; Player.cls 853
+            ld c, a		; Player.cls 854
+            ld hl, arr_player_vv		; Player.cls 855
+            call fn_player_update_idx		; Player.cls 856
+            ld a, (hl)		; Player.cls 857
+            or c		; Player.cls 858
+            ld e, a		; Player.cls 859
+            ld d, 0		; Player.cls 860
+            ld hl, tab_vtab		; Player.cls 861
+            add hl, de		; Player.cls 862
             ld a, (hl)		; Player.cls 863
-            or a		; Player.cls 864
-            jr z, fn_player_update_ay_a1		; Player.cls 865
-            ld c, 0		; Player.cls 866
-fn_player_update_ay_a1:      ld hl, arr_player_amp		; Player.cls 867
-            call fn_player_update_idx		; Player.cls 868
-            ld (hl), c		; Player.cls 869
-            ld hl, arr_player_vam		; Player.cls 870
-            call fn_player_update_idx		; Player.cls 871
-            ld a, (hl)		; Player.cls 872
-            ld hl, arr_chips_ra		; Player.cls 873
-            call fn_player_update_addhl		; Player.cls 874
-            ld (hl), c		; Player.cls 875
-            ret		; Player.cls 876
+            ld c, a		; Player.cls 864
+            ld hl, arr_player_mute		; Player.cls 865
+            call fn_player_update_idx		; Player.cls 866
+            ld a, (hl)		; Player.cls 867
+            or a		; Player.cls 868
+            jr z, fn_player_update_ay_a1		; Player.cls 869
+            ld c, 0		; Player.cls 870
+fn_player_update_ay_a1:      ld hl, arr_player_amp		; Player.cls 871
+            call fn_player_update_idx		; Player.cls 872
+            ld (hl), c		; Player.cls 873
+            ld hl, arr_player_vam		; Player.cls 874
+            call fn_player_update_idx		; Player.cls 875
+            ld a, (hl)		; Player.cls 876
+            ld hl, arr_chips_ra		; Player.cls 877
+            call fn_player_update_addhl		; Player.cls 878
+            ld (hl), c		; Player.cls 879
+            ret		; Player.cls 880
             ; ======== a SID voice: DE = the frequency
-fn_player_update_sidv:       ld a, (var_player_nn)		; Player.cls 878
-            ld l, a		; Player.cls 879
-            ld h, 0		; Player.cls 880
-            add hl, hl		; Player.cls 881
-            ld de, tab_sfq		; Player.cls 882
-            add hl, de		; Player.cls 883
-            ld e, (hl)		; Player.cls 884
-            inc hl		; Player.cls 885
-            ld d, (hl)		; Player.cls 886
-            ld a, (ix+15)               ; the slide: f + (f >> 8) * s * (16 - t) [887]
-            or a		; Player.cls 888
-            jr z, fn_player_update_sd_nosl		; Player.cls 889
-            IF 12 > 12		; Player.cls 890
-            cp 32		; Player.cls 891
-            jr nc, fn_player_update_sd_nosl		; Player.cls 892
-            ENDIF		; Player.cls 893
-            call fn_player_update_sl_get                 ; C = s, A = t [894]
-            cp 16		; Player.cls 895
+fn_player_update_sidv:       ld a, (var_player_nn)		; Player.cls 882
+            ld l, a		; Player.cls 883
+            ld h, 0		; Player.cls 884
+            add hl, hl		; Player.cls 885
+            ld de, tab_sfq		; Player.cls 886
+            add hl, de		; Player.cls 887
+            ld e, (hl)		; Player.cls 888
+            inc hl		; Player.cls 889
+            ld d, (hl)		; Player.cls 890
+            ld a, (ix+15)               ; the slide: f + (f >> 8) * s * (16 - t) [891]
+            or a		; Player.cls 892
+            jr z, fn_player_update_sd_nosl		; Player.cls 893
+            IF 12 > 12		; Player.cls 894
+            cp 32		; Player.cls 895
             jr nc, fn_player_update_sd_nosl		; Player.cls 896
-            ld b, a		; Player.cls 897
-            ld a, 16		; Player.cls 898
-            sub b		; Player.cls 899
-            push de		; Player.cls 900
-            ld e, c		; Player.cls 901
-            call fn_player_update_mul8                   ; HL = s * (16 - t) [902]
-            pop de		; Player.cls 903
-            ld a, l		; Player.cls 904
-            push de		; Player.cls 905
-            ld e, d		; Player.cls 906
-            ld b, 0		; Player.cls 907
-            call fn_player_update_mulsh                  ; HL = (f >> 8) * m [908]
-            pop de		; Player.cls 909
-            bit 4, (ix+15)              ; a fast one falls twice as far (up to 19 semitones) [910]
-            jr z, fn_player_update_sd_s0		; Player.cls 911
-            add hl, hl		; Player.cls 912
-            jr c, fn_player_update_sd_s9		; Player.cls 913
-fn_player_update_sd_s0:      add hl, de		; Player.cls 914
-            jr nc, fn_player_update_sd_s1		; Player.cls 915
-fn_player_update_sd_s9:      ld hl, #FFFF		; Player.cls 916
-fn_player_update_sd_s1:      ex de, hl		; Player.cls 917
-fn_player_update_sd_nosl:    ld a, (ix+7)                ; the vibrato: f +- (f >> 8) * |tri| * depth >> 4 [918]
-            or a		; Player.cls 919
-            jr z, fn_player_update_sd_novib		; Player.cls 920
-            push de		; Player.cls 921
-            call fn_player_update_vibmag		; Player.cls 922
-            pop de		; Player.cls 923
-            push de		; Player.cls 924
-            ld e, d		; Player.cls 925
-            ld b, 4		; Player.cls 926
-            call fn_player_update_mulsh		; Player.cls 927
-            pop de		; Player.cls 928
-            ld a, (var_player_ssign)		; Player.cls 929
-            or a		; Player.cls 930
-            jr nz, fn_player_update_sd_vneg		; Player.cls 931
-            add hl, de		; Player.cls 932
-            jr nc, fn_player_update_sd_v1		; Player.cls 933
-            ld hl, #FFFF		; Player.cls 934
-fn_player_update_sd_v1:      ex de, hl		; Player.cls 935
-            jr fn_player_update_sd_novib		; Player.cls 936
-fn_player_update_sd_vneg:    ex de, hl		; Player.cls 937
-            or a		; Player.cls 938
-            sbc hl, de		; Player.cls 939
-            ex de, hl		; Player.cls 940
-fn_player_update_sd_novib:   ld a, #FF		; Player.cls 941
-            ld (fn_player_update_sd_nf), a		; Player.cls 942
-            ld a, (ix+0)                ; a drum: WAVE 0, NOISE 1-7. Its wave and pitch are read for each frame, the note does not matter [943]
-            or a		; Player.cls 944
-            jr nz, fn_player_update_sd_nn		; Player.cls 945
-            ld a, (ix+11)		; Player.cls 946
-            dec a		; Player.cls 947
-            cp 7		; Player.cls 948
-            jr nc, fn_player_update_sd_nn		; Player.cls 949
-            ld hl, fn_player_update_dr_s		; Player.cls 950
-            call fn_player_update_addhl		; Player.cls 951
-            ld a, (var_player_tt)		; Player.cls 952
-            add a, (hl)                 ; the frame's place in the table [953]
-            jr c, fn_player_update_sd_de		; Player.cls 954
-            inc hl		; Player.cls 955
-            cp (hl)		; Player.cls 956
-            jr c, fn_player_update_sd_dn		; Player.cls 957
-fn_player_update_sd_de:      ld a, 38                    ; past its last frame: silent [958]
-fn_player_update_sd_dn:      add a, a		; Player.cls 959
-            ld hl, fn_player_update_dr_t		; Player.cls 960
-            call fn_player_update_addhl		; Player.cls 961
-            ld a, (hl)		; Player.cls 962
-            ld (fn_player_update_sd_nf), a		; Player.cls 963
-            inc hl		; Player.cls 964
-            ld d, (hl)		; Player.cls 965
-            ld e, 0		; Player.cls 966
-fn_player_update_sd_nn:      push de		; Player.cls 967
-            ld hl, arr_player_vtl		; Player.cls 968
-            call fn_player_update_idx		; Player.cls 969
-            ld a, (hl)		; Player.cls 970
-            ld hl, arr_chips_rs		; Player.cls 971
-            call fn_player_update_addhl		; Player.cls 972
-            pop de		; Player.cls 973
-            ld (hl), e		; Player.cls 974
-            inc hl		; Player.cls 975
-            ld (hl), d		; Player.cls 976
+            ENDIF		; Player.cls 897
+            call fn_player_update_sl_get                 ; C = s, A = t [898]
+            cp 16		; Player.cls 899
+            jr nc, fn_player_update_sd_nosl		; Player.cls 900
+            ld b, a		; Player.cls 901
+            ld a, 16		; Player.cls 902
+            sub b		; Player.cls 903
+            push de		; Player.cls 904
+            ld e, c		; Player.cls 905
+            call fn_player_update_mul8                   ; HL = s * (16 - t) [906]
+            pop de		; Player.cls 907
+            ld a, l		; Player.cls 908
+            push de		; Player.cls 909
+            ld e, d		; Player.cls 910
+            ld b, 0		; Player.cls 911
+            call fn_player_update_mulsh                  ; HL = (f >> 8) * m [912]
+            pop de		; Player.cls 913
+            bit 4, (ix+15)              ; a fast one falls twice as far (up to 19 semitones) [914]
+            jr z, fn_player_update_sd_s0		; Player.cls 915
+            add hl, hl		; Player.cls 916
+            jr c, fn_player_update_sd_s9		; Player.cls 917
+fn_player_update_sd_s0:      add hl, de		; Player.cls 918
+            jr nc, fn_player_update_sd_s1		; Player.cls 919
+fn_player_update_sd_s9:      ld hl, #FFFF		; Player.cls 920
+fn_player_update_sd_s1:      ex de, hl		; Player.cls 921
+fn_player_update_sd_nosl:    ld a, (ix+7)                ; the vibrato: f +- (f >> 8) * |tri| * depth >> 4 [922]
+            or a		; Player.cls 923
+            jr z, fn_player_update_sd_novib		; Player.cls 924
+            push de		; Player.cls 925
+            call fn_player_update_vibmag		; Player.cls 926
+            pop de		; Player.cls 927
+            push de		; Player.cls 928
+            ld e, d		; Player.cls 929
+            ld b, 4		; Player.cls 930
+            call fn_player_update_mulsh		; Player.cls 931
+            pop de		; Player.cls 932
+            ld a, (var_player_ssign)		; Player.cls 933
+            or a		; Player.cls 934
+            jr nz, fn_player_update_sd_vneg		; Player.cls 935
+            add hl, de		; Player.cls 936
+            jr nc, fn_player_update_sd_v1		; Player.cls 937
+            ld hl, #FFFF		; Player.cls 938
+fn_player_update_sd_v1:      ex de, hl		; Player.cls 939
+            jr fn_player_update_sd_novib		; Player.cls 940
+fn_player_update_sd_vneg:    ex de, hl		; Player.cls 941
+            or a		; Player.cls 942
+            sbc hl, de		; Player.cls 943
+            ex de, hl		; Player.cls 944
+fn_player_update_sd_novib:   ld a, #FF		; Player.cls 945
+            ld (fn_player_update_sd_nf), a		; Player.cls 946
+            ld a, (ix+0)                ; a drum: WAVE 0, NOISE 1-7. Its wave and pitch are read for each frame, the note does not matter [947]
+            or a		; Player.cls 948
+            jr nz, fn_player_update_sd_nn		; Player.cls 949
+            ld a, (ix+11)		; Player.cls 950
+            dec a		; Player.cls 951
+            cp 7		; Player.cls 952
+            jr nc, fn_player_update_sd_nn		; Player.cls 953
+            ld hl, fn_player_update_dr_s		; Player.cls 954
+            call fn_player_update_addhl		; Player.cls 955
+            ld a, (var_player_tt)		; Player.cls 956
+            add a, (hl)                 ; the frame's place in the table [957]
+            jr c, fn_player_update_sd_de		; Player.cls 958
+            inc hl		; Player.cls 959
+            cp (hl)		; Player.cls 960
+            jr c, fn_player_update_sd_dn		; Player.cls 961
+fn_player_update_sd_de:      ld a, 38                    ; past its last frame: silent [962]
+fn_player_update_sd_dn:      add a, a		; Player.cls 963
+            ld hl, fn_player_update_dr_t		; Player.cls 964
+            call fn_player_update_addhl		; Player.cls 965
+            ld a, (hl)		; Player.cls 966
+            ld (fn_player_update_sd_nf), a		; Player.cls 967
+            inc hl		; Player.cls 968
+            ld d, (hl)		; Player.cls 969
+            ld e, 0		; Player.cls 970
+fn_player_update_sd_nn:      push de		; Player.cls 971
+            ld hl, arr_player_vtl		; Player.cls 972
+            call fn_player_update_idx		; Player.cls 973
+            ld a, (hl)		; Player.cls 974
+            ld hl, arr_chips_rs		; Player.cls 975
+            call fn_player_update_addhl		; Player.cls 976
+            pop de		; Player.cls 977
+            ld (hl), e		; Player.cls 978
+            inc hl		; Player.cls 979
+            ld (hl), d		; Player.cls 980
             ; the pulse width sweeps
-            ld a, (ix+6)		; Player.cls 978
-            cp 8		; Player.cls 979
-            jr z, fn_player_update_sd_pw		; Player.cls 980
-            sub 8		; Player.cls 981
-            ld l, a		; Player.cls 982
-            ld h, 0		; Player.cls 983
-            jr nc, fn_player_update_sd_p1		; Player.cls 984
-            ld h, #FF		; Player.cls 985
-fn_player_update_sd_p1:      add hl, hl		; Player.cls 986
-            add hl, hl                  ; (sweep - 8) * 4 [987]
-            ex de, hl		; Player.cls 988
-            push de		; Player.cls 989
-            ld hl, arr_player_vpw		; Player.cls 990
-            call fn_player_update_idx2		; Player.cls 991
-            ld c, (hl)		; Player.cls 992
-            inc hl		; Player.cls 993
-            ld b, (hl)		; Player.cls 994
-            pop de		; Player.cls 995
-            ld h, b		; Player.cls 996
-            ld l, c		; Player.cls 997
-            add hl, de                  ; + the step [998]
-            ld a, h                     ; keep 128 .. 3968 [999]
-            cp #80		; Player.cls 1000
-            jr c, fn_player_update_sd_p2		; Player.cls 1001
-            ld hl, 128		; Player.cls 1002
-fn_player_update_sd_p2:      ld a, h		; Player.cls 1003
-            cp 15		; Player.cls 1004
-            jr c, fn_player_update_sd_p3		; Player.cls 1005
-            jr nz, fn_player_update_sd_p4		; Player.cls 1006
-            ld a, l		; Player.cls 1007
-            cp #81		; Player.cls 1008
+            ld a, (ix+6)		; Player.cls 982
+            cp 8		; Player.cls 983
+            jr z, fn_player_update_sd_pw		; Player.cls 984
+            sub 8		; Player.cls 985
+            ld l, a		; Player.cls 986
+            ld h, 0		; Player.cls 987
+            jr nc, fn_player_update_sd_p1		; Player.cls 988
+            ld h, #FF		; Player.cls 989
+fn_player_update_sd_p1:      add hl, hl		; Player.cls 990
+            add hl, hl                  ; (sweep - 8) * 4 [991]
+            ex de, hl		; Player.cls 992
+            push de		; Player.cls 993
+            ld hl, arr_player_vpw		; Player.cls 994
+            call fn_player_update_idx2		; Player.cls 995
+            ld c, (hl)		; Player.cls 996
+            inc hl		; Player.cls 997
+            ld b, (hl)		; Player.cls 998
+            pop de		; Player.cls 999
+            ld h, b		; Player.cls 1000
+            ld l, c		; Player.cls 1001
+            add hl, de                  ; + the step [1002]
+            ld a, h                     ; keep 128 .. 3968 [1003]
+            cp #80		; Player.cls 1004
+            jr c, fn_player_update_sd_p2		; Player.cls 1005
+            ld hl, 128		; Player.cls 1006
+fn_player_update_sd_p2:      ld a, h		; Player.cls 1007
+            cp 15		; Player.cls 1008
             jr c, fn_player_update_sd_p3		; Player.cls 1009
-fn_player_update_sd_p4:      ld hl, 3968		; Player.cls 1010
-fn_player_update_sd_p3:      ex de, hl		; Player.cls 1011
-            ld hl, arr_player_vpw		; Player.cls 1012
-            call fn_player_update_idx2		; Player.cls 1013
-            ld (hl), e		; Player.cls 1014
-            inc hl		; Player.cls 1015
-            ld (hl), d		; Player.cls 1016
-fn_player_update_sd_pw:      ld hl, arr_player_vpw		; Player.cls 1017
-            call fn_player_update_idx2		; Player.cls 1018
-            ld e, (hl)		; Player.cls 1019
-            inc hl		; Player.cls 1020
-            ld d, (hl)		; Player.cls 1021
-            ld hl, arr_player_vtl		; Player.cls 1022
-            call fn_player_update_idx		; Player.cls 1023
-            ld a, (hl)		; Player.cls 1024
-            add a, 2		; Player.cls 1025
-            ld hl, arr_chips_rs		; Player.cls 1026
-            call fn_player_update_addhl		; Player.cls 1027
-            ld (hl), e		; Player.cls 1028
-            inc hl		; Player.cls 1029
-            IF 12 > 12		; Player.cls 1030
-            ld a, (ix+15)               ; SLIDE 33-47: the soft SID's glide, 1-15, in the bits a pulse width does not use [1031]
-            sub 32		; Player.cls 1032
-            jr nc, fn_player_update_sd_gl		; Player.cls 1033
-            xor a		; Player.cls 1034
-fn_player_update_sd_gl:      add a, a		; Player.cls 1035
-            add a, a		; Player.cls 1036
-            add a, a		; Player.cls 1037
-            add a, a		; Player.cls 1038
-            or d		; Player.cls 1039
-            ld d, a		; Player.cls 1040
-            ENDIF		; Player.cls 1041
-            ld (hl), d		; Player.cls 1042
-            inc hl                      ; the control register: wave + gate [1043]
-            call fn_player_update_sidwave		; Player.cls 1044
-            ld c, a		; Player.cls 1045
-            ld a, (var_player_stg)		; Player.cls 1046
-            cp 4		; Player.cls 1047
-            jr z, fn_player_update_sd_g		; Player.cls 1048
-            or a		; Player.cls 1049
-            jr z, fn_player_update_sd_g		; Player.cls 1050
-            ld hl, arr_player_mute		; Player.cls 1051
-            call fn_player_update_idx		; Player.cls 1052
-            ld a, (hl)		; Player.cls 1053
-            or a		; Player.cls 1054
-            jr nz, fn_player_update_sd_g		; Player.cls 1055
-            inc c                       ; gate on [1056]
-fn_player_update_sd_g:       ld a, (fn_player_update_sd_nf)		; Player.cls 1057
-            inc a		; Player.cls 1058
-            jr z, fn_player_update_sd_g0		; Player.cls 1059
-            dec a		; Player.cls 1060
-            ld b, a		; Player.cls 1061
-            ld a, c		; Player.cls 1062
-            and 1		; Player.cls 1063
-            ld c, b                     ; a drum: its own wave and gate, while the voice's is on [1064]
-            jr nz, fn_player_update_sd_g0		; Player.cls 1065
-            res 0, c		; Player.cls 1066
-fn_player_update_sd_g0:      ld hl, arr_player_vtl		; Player.cls 1067
-            call fn_player_update_idx		; Player.cls 1068
-            ld a, (hl)		; Player.cls 1069
-            add a, 4		; Player.cls 1070
-            ld hl, arr_chips_rs		; Player.cls 1071
-            call fn_player_update_addhl		; Player.cls 1072
-            ld (hl), c		; Player.cls 1073
+            jr nz, fn_player_update_sd_p4		; Player.cls 1010
+            ld a, l		; Player.cls 1011
+            cp #81		; Player.cls 1012
+            jr c, fn_player_update_sd_p3		; Player.cls 1013
+fn_player_update_sd_p4:      ld hl, 3968		; Player.cls 1014
+fn_player_update_sd_p3:      ex de, hl		; Player.cls 1015
+            ld hl, arr_player_vpw		; Player.cls 1016
+            call fn_player_update_idx2		; Player.cls 1017
+            ld (hl), e		; Player.cls 1018
+            inc hl		; Player.cls 1019
+            ld (hl), d		; Player.cls 1020
+fn_player_update_sd_pw:      ld hl, arr_player_vpw		; Player.cls 1021
+            call fn_player_update_idx2		; Player.cls 1022
+            ld e, (hl)		; Player.cls 1023
+            inc hl		; Player.cls 1024
+            ld d, (hl)		; Player.cls 1025
+            ld hl, arr_player_vtl		; Player.cls 1026
+            call fn_player_update_idx		; Player.cls 1027
+            ld a, (hl)		; Player.cls 1028
+            add a, 2		; Player.cls 1029
+            ld hl, arr_chips_rs		; Player.cls 1030
+            call fn_player_update_addhl		; Player.cls 1031
+            ld (hl), e		; Player.cls 1032
+            inc hl		; Player.cls 1033
+            IF 12 > 12		; Player.cls 1034
+            ld a, (ix+15)               ; SLIDE 33-47: the soft SID's glide, 1-15, in the bits a pulse width does not use [1035]
+            sub 32		; Player.cls 1036
+            jr nc, fn_player_update_sd_gl		; Player.cls 1037
+            xor a		; Player.cls 1038
+fn_player_update_sd_gl:      add a, a		; Player.cls 1039
+            add a, a		; Player.cls 1040
+            add a, a		; Player.cls 1041
+            add a, a		; Player.cls 1042
+            or d		; Player.cls 1043
+            ld d, a		; Player.cls 1044
+            ENDIF		; Player.cls 1045
+            ld (hl), d		; Player.cls 1046
+            inc hl                      ; the control register: wave + gate [1047]
+            call fn_player_update_sidwave		; Player.cls 1048
+            ld c, a		; Player.cls 1049
+            ld a, (var_player_stg)		; Player.cls 1050
+            cp 4		; Player.cls 1051
+            jr z, fn_player_update_sd_g		; Player.cls 1052
+            or a		; Player.cls 1053
+            jr z, fn_player_update_sd_g		; Player.cls 1054
+            ld hl, arr_player_mute		; Player.cls 1055
+            call fn_player_update_idx		; Player.cls 1056
+            ld a, (hl)		; Player.cls 1057
+            or a		; Player.cls 1058
+            jr nz, fn_player_update_sd_g		; Player.cls 1059
+            inc c                       ; gate on [1060]
+fn_player_update_sd_g:       ld a, (fn_player_update_sd_nf)		; Player.cls 1061
+            inc a		; Player.cls 1062
+            jr z, fn_player_update_sd_g0		; Player.cls 1063
+            dec a		; Player.cls 1064
+            ld b, a		; Player.cls 1065
+            ld a, c		; Player.cls 1066
+            and 1		; Player.cls 1067
+            ld c, b                     ; a drum: its own wave and gate, while the voice's is on [1068]
+            jr nz, fn_player_update_sd_g0		; Player.cls 1069
+            res 0, c		; Player.cls 1070
+fn_player_update_sd_g0:      ld hl, arr_player_vtl		; Player.cls 1071
+            call fn_player_update_idx		; Player.cls 1072
+            ld a, (hl)		; Player.cls 1073
+            add a, 4		; Player.cls 1074
+            ld hl, arr_chips_rs		; Player.cls 1075
+            call fn_player_update_addhl		; Player.cls 1076
+            ld (hl), c		; Player.cls 1077
             ; the meter
-            ld a, (var_player_lvl+1)		; Player.cls 1075
-            add a, a		; Player.cls 1076
-            add a, a		; Player.cls 1077
-            add a, a		; Player.cls 1078
-            add a, a		; Player.cls 1079
-            ld c, a		; Player.cls 1080
-            ld hl, arr_player_vv		; Player.cls 1081
-            call fn_player_update_idx		; Player.cls 1082
-            ld a, (hl)		; Player.cls 1083
-            or c		; Player.cls 1084
-            ld e, a		; Player.cls 1085
-            ld d, 0		; Player.cls 1086
-            ld hl, tab_vtab		; Player.cls 1087
-            add hl, de		; Player.cls 1088
-            ld c, (hl)		; Player.cls 1089
-            ld hl, arr_player_amp		; Player.cls 1090
-            call fn_player_update_idx                    ; (idx leaves A = cv + the address's low byte) [1091]
-            ld (hl), c		; Player.cls 1092
-            ret		; Player.cls 1093
+            ld a, (var_player_lvl+1)		; Player.cls 1079
+            add a, a		; Player.cls 1080
+            add a, a		; Player.cls 1081
+            add a, a		; Player.cls 1082
+            add a, a		; Player.cls 1083
+            ld c, a		; Player.cls 1084
+            ld hl, arr_player_vv		; Player.cls 1085
+            call fn_player_update_idx		; Player.cls 1086
+            ld a, (hl)		; Player.cls 1087
+            or c		; Player.cls 1088
+            ld e, a		; Player.cls 1089
+            ld d, 0		; Player.cls 1090
+            ld hl, tab_vtab		; Player.cls 1091
+            add hl, de		; Player.cls 1092
+            ld c, (hl)		; Player.cls 1093
+            ld hl, arr_player_amp		; Player.cls 1094
+            call fn_player_update_idx                    ; (idx leaves A = cv + the address's low byte) [1095]
+            ld (hl), c		; Player.cls 1096
+            ret		; Player.cls 1097
             ; ======== silent
-fn_player_update_vsilent:    ld hl, arr_player_amp		; Player.cls 1095
-            call fn_player_update_idx		; Player.cls 1096
-            ld (hl), 0		; Player.cls 1097
-            ld a, (var_player_cv)		; Player.cls 1098
-            cp 9		; Player.cls 1099
-            jr nc, fn_player_update_vs_sid		; Player.cls 1100
-            ld hl, arr_player_vam		; Player.cls 1101
-            call fn_player_update_idx		; Player.cls 1102
-            ld a, (hl)		; Player.cls 1103
-            ld hl, arr_chips_ra		; Player.cls 1104
-            call fn_player_update_addhl		; Player.cls 1105
-            ld (hl), 0		; Player.cls 1106
-            ld hl, arr_player_vbit		; Player.cls 1107
-            call fn_player_update_idx		; Player.cls 1108
-            ld a, (hl)                  ; tone and noise off: bit * 9 [1109]
-            ld c, a		; Player.cls 1110
-            add a, a		; Player.cls 1111
-            add a, a		; Player.cls 1112
-            add a, a		; Player.cls 1113
-            add a, c		; Player.cls 1114
-            ld c, a		; Player.cls 1115
-            ld hl, arr_player_vmx		; Player.cls 1116
-            call fn_player_update_idx		; Player.cls 1117
-            ld (hl), c		; Player.cls 1118
-            ret		; Player.cls 1119
-fn_player_update_vs_sid:     ld hl, arr_player_vtl		; Player.cls 1120
+fn_player_update_vsilent:    ld hl, arr_player_amp		; Player.cls 1099
+            call fn_player_update_idx		; Player.cls 1100
+            ld (hl), 0		; Player.cls 1101
+            ld a, (var_player_cv)		; Player.cls 1102
+            cp 9		; Player.cls 1103
+            jr nc, fn_player_update_vs_sid		; Player.cls 1104
+            ld hl, arr_player_vam		; Player.cls 1105
+            call fn_player_update_idx		; Player.cls 1106
+            ld a, (hl)		; Player.cls 1107
+            ld hl, arr_chips_ra		; Player.cls 1108
+            call fn_player_update_addhl		; Player.cls 1109
+            ld (hl), 0		; Player.cls 1110
+            ld hl, arr_player_vbit		; Player.cls 1111
+            call fn_player_update_idx		; Player.cls 1112
+            ld a, (hl)                  ; tone and noise off: bit * 9 [1113]
+            ld c, a		; Player.cls 1114
+            add a, a		; Player.cls 1115
+            add a, a		; Player.cls 1116
+            add a, a		; Player.cls 1117
+            add a, c		; Player.cls 1118
+            ld c, a		; Player.cls 1119
+            ld hl, arr_player_vmx		; Player.cls 1120
             call fn_player_update_idx		; Player.cls 1121
-            ld a, (hl)		; Player.cls 1122
-            add a, 4		; Player.cls 1123
-            ld hl, arr_chips_rs		; Player.cls 1124
-            call fn_player_update_addhl		; Player.cls 1125
+            ld (hl), c		; Player.cls 1122
+            ret		; Player.cls 1123
+fn_player_update_vs_sid:     ld hl, arr_player_vtl		; Player.cls 1124
+            call fn_player_update_idx		; Player.cls 1125
             ld a, (hl)		; Player.cls 1126
-            and #FE                     ; the gate off [1127]
-            ld (hl), a		; Player.cls 1128
-            ret		; Player.cls 1129
+            add a, 4		; Player.cls 1127
+            ld hl, arr_chips_rs		; Player.cls 1128
+            call fn_player_update_addhl		; Player.cls 1129
+            ld a, (hl)		; Player.cls 1130
+            and #FE                     ; the gate off [1131]
+            ld (hl), a		; Player.cls 1132
+            ret		; Player.cls 1133
 ; the vibrato: A = |triangle| * depth, ssign = 1 if the triangle is negative; the phase moves on
-fn_player_update_vibmag:     ld hl, arr_player_vph		; Player.cls 1131
-            call fn_player_update_idx		; Player.cls 1132
-            ld a, (hl)		; Player.cls 1133
-            ld c, a		; Player.cls 1134
-            add a, (ix+8)               ; the phase moves on by the rate [1135]
-            and 63		; Player.cls 1136
-            ld (hl), a		; Player.cls 1137
-            ld a, c		; Player.cls 1138
-            ld hl, tab_tri		; Player.cls 1139
-            call fn_player_update_addhl		; Player.cls 1140
-            ld a, (hl)                  ; the triangle, -16 .. 16 [1141]
-            ld c, 0		; Player.cls 1142
-            bit 7, a		; Player.cls 1143
-            jr z, fn_player_update_vm1		; Player.cls 1144
-            neg		; Player.cls 1145
-            ld c, 1		; Player.cls 1146
-fn_player_update_vm1:        ld e, a		; Player.cls 1147
-            ld a, c		; Player.cls 1148
-            ld (var_player_ssign), a		; Player.cls 1149
-            ld a, (ix+7)		; Player.cls 1150
-            call fn_player_update_mul8                   ; HL = |tri| * depth (at most 240) [1151]
-            ld a, l		; Player.cls 1152
-            ret		; Player.cls 1153
-fn_player_update_ufin:		; Player.cls 1154
+fn_player_update_vibmag:     ld hl, arr_player_vph		; Player.cls 1135
+            call fn_player_update_idx		; Player.cls 1136
+            ld a, (hl)		; Player.cls 1137
+            ld c, a		; Player.cls 1138
+            add a, (ix+8)               ; the phase moves on by the rate [1139]
+            and 63		; Player.cls 1140
+            ld (hl), a		; Player.cls 1141
+            ld a, c		; Player.cls 1142
+            ld hl, tab_tri		; Player.cls 1143
+            call fn_player_update_addhl		; Player.cls 1144
+            ld a, (hl)                  ; the triangle, -16 .. 16 [1145]
+            ld c, 0		; Player.cls 1146
+            bit 7, a		; Player.cls 1147
+            jr z, fn_player_update_vm1		; Player.cls 1148
+            neg		; Player.cls 1149
+            ld c, 1		; Player.cls 1150
+fn_player_update_vm1:        ld e, a		; Player.cls 1151
+            ld a, c		; Player.cls 1152
+            ld (var_player_ssign), a		; Player.cls 1153
+            ld a, (ix+7)		; Player.cls 1154
+            call fn_player_update_mul8                   ; HL = |tri| * depth (at most 240) [1155]
+            ld a, l		; Player.cls 1156
+            ret		; Player.cls 1157
+fn_player_update_ufin:		; Player.cls 1158
 			ret			; end of #asm
 
-asm_5_1163_n:		; #asm, Player.cls line 1163 (normal)
-            jp asm_5_1163_n_eng_over		; Player.cls 1164
+asm_5_1167_n:		; #asm, Player.cls line 1167 (normal)
+            jp asm_5_1167_n_eng_over		; Player.cls 1168
 ; ---- the sequencer: the next row, and the cells of every track (what DoRow did in BASIC)
-@pl_row:    ld hl, (var_player_row)		; Player.cls 1166
-            inc hl		; Player.cls 1167
-            ld (var_player_row), hl		; Player.cls 1168
-            ld hl, (var_player_rowoff)		; Player.cls 1169
-            ld de, 12		; Player.cls 1170
-            add hl, de		; Player.cls 1171
-            ld (var_player_rowoff), hl		; Player.cls 1172
-            ld hl, (var_player_row)		; Player.cls 1173
-            ld de, 32		; Player.cls 1174
-            or a		; Player.cls 1175
-            sbc hl, de		; Player.cls 1176
-            jr c, asm_5_1163_n_pr_ok                 ; still in the pattern [1177]
-            ld hl, 0		; Player.cls 1178
-            ld (var_player_row), hl		; Player.cls 1179
-            ld (var_player_rowoff), hl		; Player.cls 1180
-            ld hl, (var_player_looppat)		; Player.cls 1181
-            ld a, h		; Player.cls 1182
-            or l		; Player.cls 1183
-            jr nz, asm_5_1163_n_pr_ok                ; looping the pattern: stay [1184]
-            ld hl, var_player_first		; Player.cls 1185
-            ld a, (hl)		; Player.cls 1186
-            ld (hl), h                  ; (not 0, not 1: played) [1187]
-            dec a		; Player.cls 1188
-            jr z, asm_5_1163_n_pr_ok                 ; the first row [1189]
-            ld hl, (var_player_pos)		; Player.cls 1190
-            inc hl		; Player.cls 1191
-            ld (var_player_pos), hl		; Player.cls 1192
-            ld de, (var_song_ordlen)		; Player.cls 1193
-            or a		; Player.cls 1194
-            sbc hl, de		; Player.cls 1195
-            jr c, asm_5_1163_n_pr_ok		; Player.cls 1196
-            ld hl, 0		; Player.cls 1197
-            ld (var_player_pos), hl		; Player.cls 1198
-asm_5_1163_n_pr_ok:      ld hl, (var_player_pos)		; Player.cls 1199
-            ld de, arr_song_ord		; Player.cls 1200
-            add hl, de		; Player.cls 1201
-            ld l, (hl)                  ; the pattern [1202]
-            ld h, 0		; Player.cls 1203
-            ld de, arr_song_slo		; Player.cls 1204
-            add hl, de		; Player.cls 1205
-            ld a, (hl)                  ; the slot it is in [1206]
-            cp 253		; Player.cls 1207
-            jp nc, asm_5_1163_n_pr_done              ; (not there: Song.Ahead keeps it from happening) [1208]
-            add a, a		; Player.cls 1209
-            ld l, a		; Player.cls 1210
-            ld h, 0		; Player.cls 1211
-            ld de, arr_song_sbase		; Player.cls 1212
-            add hl, de		; Player.cls 1213
-            ld a, (hl)		; Player.cls 1214
-            inc hl		; Player.cls 1215
-            ld h, (hl)		; Player.cls 1216
-            ld l, a		; Player.cls 1217
-            ld de, (var_player_rowoff)		; Player.cls 1218
-            add hl, de		; Player.cls 1219
-            ld de, arr_song_cn		; Player.cls 1220
-            add hl, de		; Player.cls 1221
-            push hl		; Player.cls 1222
-            pop ix                      ; the row's notes [1223]
-            ld de, arr_song_cx - arr_song_cn		; Player.cls 1224
-            add hl, de		; Player.cls 1225
-            push hl		; Player.cls 1226
-            pop iy                      ; the row's instrument / volume bytes [1227]
-            xor a		; Player.cls 1228
-            ld (var_player_cv), a		; Player.cls 1229
-asm_5_1163_n_pr_t:       ld a, (ix+0)		; Player.cls 1230
-            or a		; Player.cls 1231
-            jr z, asm_5_1163_n_pr_nx		; Player.cls 1232
-            cp 97		; Player.cls 1233
-            jr z, asm_5_1163_n_pr_off		; Player.cls 1234
-            ld a, (var_player_cv)		; Player.cls 1235
-            ld e, a		; Player.cls 1236
-            ld d, 0		; Player.cls 1237
-            ld hl, arr_player_mute		; Player.cls 1238
-            add hl, de		; Player.cls 1239
-            ld a, (hl)		; Player.cls 1240
-            or a		; Player.cls 1241
-            jr nz, asm_5_1163_n_pr_nx                ; muted [1242]
-            ld a, (ix+0)		; Player.cls 1243
-            ld (var_player_pnote), a		; Player.cls 1244
-            ld a, (iy+0)		; Player.cls 1245
-            ld b, a		; Player.cls 1246
-            rrca		; Player.cls 1247
-            rrca		; Player.cls 1248
-            rrca		; Player.cls 1249
-            rrca		; Player.cls 1250
-            and 15		; Player.cls 1251
-            ld (var_player_pins), a		; Player.cls 1252
-            ld a, b		; Player.cls 1253
-            and 15		; Player.cls 1254
-            ld (var_player_pvol), a		; Player.cls 1255
-            push ix		; Player.cls 1256
-            push iy		; Player.cls 1257
-            call pl_noteon		; Player.cls 1258
-            ld a, (var_player_cv)		; Player.cls 1259
-            cp 9		; Player.cls 1260
-            call nc, pl_filter          ; a SID voice: the filter again [1261]
-            pop iy		; Player.cls 1262
-            pop ix		; Player.cls 1263
-            jr asm_5_1163_n_pr_nx		; Player.cls 1264
-asm_5_1163_n_pr_off:     ld a, (var_player_cv)                ; note off: the envelope goes to release [1265]
-            ld e, a		; Player.cls 1266
-            ld d, 0		; Player.cls 1267
-            ld hl, arr_player_vs		; Player.cls 1268
-            add hl, de		; Player.cls 1269
-            ld a, (hl)		; Player.cls 1270
-            or a		; Player.cls 1271
-            jr z, asm_5_1163_n_pr_nx		; Player.cls 1272
-            ld (hl), 4		; Player.cls 1273
-asm_5_1163_n_pr_nx:      inc ix		; Player.cls 1274
-            inc iy		; Player.cls 1275
-            ld a, (var_player_cv)		; Player.cls 1276
-            inc a		; Player.cls 1277
-            ld (var_player_cv), a		; Player.cls 1278
-            cp 12		; Player.cls 1279
-            jp nz, asm_5_1163_n_pr_t		; Player.cls 1280
-asm_5_1163_n_pr_done:    ret                         ; (labelled: NTC turns a lone ret in this block into a jump to the thread) [1281]
+@pl_row:    ld hl, (var_player_row)		; Player.cls 1170
+            inc hl		; Player.cls 1171
+            ld (var_player_row), hl		; Player.cls 1172
+            ld hl, (var_player_rowoff)		; Player.cls 1173
+            ld de, 12		; Player.cls 1174
+            add hl, de		; Player.cls 1175
+            ld (var_player_rowoff), hl		; Player.cls 1176
+            ld hl, (var_player_row)		; Player.cls 1177
+            ld de, 32		; Player.cls 1178
+            or a		; Player.cls 1179
+            sbc hl, de		; Player.cls 1180
+            jr c, asm_5_1167_n_pr_ok                 ; still in the pattern [1181]
+            ld hl, 0		; Player.cls 1182
+            ld (var_player_row), hl		; Player.cls 1183
+            ld (var_player_rowoff), hl		; Player.cls 1184
+            ld hl, (var_player_looppat)		; Player.cls 1185
+            ld a, h		; Player.cls 1186
+            or l		; Player.cls 1187
+            jr nz, asm_5_1167_n_pr_ok                ; looping the pattern: stay [1188]
+            ld hl, var_player_first		; Player.cls 1189
+            ld a, (hl)		; Player.cls 1190
+            ld (hl), h                  ; (not 0, not 1: played) [1191]
+            dec a		; Player.cls 1192
+            jr z, asm_5_1167_n_pr_ok                 ; the first row [1193]
+            ld hl, (var_player_pos)		; Player.cls 1194
+            inc hl		; Player.cls 1195
+            ld (var_player_pos), hl		; Player.cls 1196
+            ld de, (var_song_ordlen)		; Player.cls 1197
+            or a		; Player.cls 1198
+            sbc hl, de		; Player.cls 1199
+            jr c, asm_5_1167_n_pr_ok		; Player.cls 1200
+            ld hl, 0                    ; the end of the song: it stops, back at the position it was started from (Row is 0 already) [1201]
+            ld (var_player_playing), hl		; Player.cls 1202
+            dec hl		; Player.cls 1203
+            ld (var_player_ended), hl		; Player.cls 1204
+            ld hl, (var_player_playpos)		; Player.cls 1205
+            ld (var_player_pos), hl		; Player.cls 1206
+            jp asm_5_1167_n_pr_done		; Player.cls 1207
+asm_5_1167_n_pr_ok:      ld hl, (var_player_pos)		; Player.cls 1208
+            ld de, arr_song_ord		; Player.cls 1209
+            add hl, de		; Player.cls 1210
+            ld l, (hl)                  ; the pattern [1211]
+            ld h, 0		; Player.cls 1212
+            ld de, arr_song_slo		; Player.cls 1213
+            add hl, de		; Player.cls 1214
+            ld a, (hl)                  ; the slot it is in [1215]
+            cp 253		; Player.cls 1216
+            jp nc, asm_5_1167_n_pr_done              ; (not there: Song.Ahead keeps it from happening) [1217]
+            add a, a		; Player.cls 1218
+            ld l, a		; Player.cls 1219
+            ld h, 0		; Player.cls 1220
+            ld de, arr_song_sbase		; Player.cls 1221
+            add hl, de		; Player.cls 1222
+            ld a, (hl)		; Player.cls 1223
+            inc hl		; Player.cls 1224
+            ld h, (hl)		; Player.cls 1225
+            ld l, a		; Player.cls 1226
+            ld de, (var_player_rowoff)		; Player.cls 1227
+            add hl, de		; Player.cls 1228
+            ld de, arr_song_cn		; Player.cls 1229
+            add hl, de		; Player.cls 1230
+            push hl		; Player.cls 1231
+            pop ix                      ; the row's notes [1232]
+            ld de, arr_song_cx - arr_song_cn		; Player.cls 1233
+            add hl, de		; Player.cls 1234
+            push hl		; Player.cls 1235
+            pop iy                      ; the row's instrument / volume bytes [1236]
+            xor a		; Player.cls 1237
+            ld (var_player_cv), a		; Player.cls 1238
+asm_5_1167_n_pr_t:       ld a, (ix+0)		; Player.cls 1239
+            or a		; Player.cls 1240
+            jr z, asm_5_1167_n_pr_nx		; Player.cls 1241
+            cp 97		; Player.cls 1242
+            jr z, asm_5_1167_n_pr_off		; Player.cls 1243
+            ld a, (var_player_cv)		; Player.cls 1244
+            ld e, a		; Player.cls 1245
+            ld d, 0		; Player.cls 1246
+            ld hl, arr_player_mute		; Player.cls 1247
+            add hl, de		; Player.cls 1248
+            ld a, (hl)		; Player.cls 1249
+            or a		; Player.cls 1250
+            jr nz, asm_5_1167_n_pr_nx                ; muted [1251]
+            ld a, (ix+0)		; Player.cls 1252
+            ld (var_player_pnote), a		; Player.cls 1253
+            ld a, (iy+0)		; Player.cls 1254
+            ld b, a		; Player.cls 1255
+            rrca		; Player.cls 1256
+            rrca		; Player.cls 1257
+            rrca		; Player.cls 1258
+            rrca		; Player.cls 1259
+            and 15		; Player.cls 1260
+            ld (var_player_pins), a		; Player.cls 1261
+            ld a, b		; Player.cls 1262
+            and 15		; Player.cls 1263
+            ld (var_player_pvol), a		; Player.cls 1264
+            push ix		; Player.cls 1265
+            push iy		; Player.cls 1266
+            call pl_noteon		; Player.cls 1267
+            ld a, (var_player_cv)		; Player.cls 1268
+            cp 9		; Player.cls 1269
+            call nc, pl_filter          ; a SID voice: the filter again [1270]
+            pop iy		; Player.cls 1271
+            pop ix		; Player.cls 1272
+            jr asm_5_1167_n_pr_nx		; Player.cls 1273
+asm_5_1167_n_pr_off:     ld a, (var_player_cv)                ; note off: the envelope goes to release [1274]
+            ld e, a		; Player.cls 1275
+            ld d, 0		; Player.cls 1276
+            ld hl, arr_player_vs		; Player.cls 1277
+            add hl, de		; Player.cls 1278
+            ld a, (hl)		; Player.cls 1279
+            or a		; Player.cls 1280
+            jr z, asm_5_1167_n_pr_nx		; Player.cls 1281
+            ld (hl), 4		; Player.cls 1282
+asm_5_1167_n_pr_nx:      inc ix		; Player.cls 1283
+            inc iy		; Player.cls 1284
+            ld a, (var_player_cv)		; Player.cls 1285
+            inc a		; Player.cls 1286
+            ld (var_player_cv), a		; Player.cls 1287
+            cp 12		; Player.cls 1288
+            jp nz, asm_5_1167_n_pr_t		; Player.cls 1289
+asm_5_1167_n_pr_done:    ret                         ; (labelled: NTC turns a lone ret in this block into a jump to the thread) [1290]
 ; ---- the SID filter's routing and mode from the instruments the three SID voices play
-@pl_filter: ld hl, arr_player_sflt		; Player.cls 1283
-            ld ix, arr_chips_rs		; Player.cls 1284
-            IF 12 > 12		; Player.cls 1285
-            call asm_5_1163_n_pf_sid		; Player.cls 1286
-            ld hl, arr_player_sflt + 3           ; the second SID [1287]
-            ld ix, arr_chips_rs + 32		; Player.cls 1288
-            ENDIF		; Player.cls 1289
-asm_5_1163_n_pf_sid:		; Player.cls 1290
-            ld d, 0                     ; the routing [1291]
-            ld e, 0                     ; the mode [1292]
-            ld c, 1		; Player.cls 1293
-            ld b, 3		; Player.cls 1294
-asm_5_1163_n_pf_l:       ld a, (hl)		; Player.cls 1295
-            or a		; Player.cls 1296
-            jr z, asm_5_1163_n_pf_n		; Player.cls 1297
-            ld a, d		; Player.cls 1298
-            or c		; Player.cls 1299
-            ld d, a		; Player.cls 1300
-            ld a, e		; Player.cls 1301
-            or a		; Player.cls 1302
-            jr nz, asm_5_1163_n_pf_n                 ; the first voice with a mode decides [1303]
-            ld a, (hl)		; Player.cls 1304
-            cp 1		; Player.cls 1305
-            jr nz, asm_5_1163_n_pf_2		; Player.cls 1306
-            ld e, 16		; Player.cls 1307
-            jr asm_5_1163_n_pf_n		; Player.cls 1308
-asm_5_1163_n_pf_2:       cp 2		; Player.cls 1309
-            jr nz, asm_5_1163_n_pf_3		; Player.cls 1310
-            ld e, 32		; Player.cls 1311
-            jr asm_5_1163_n_pf_n		; Player.cls 1312
-asm_5_1163_n_pf_3:       cp 3		; Player.cls 1313
-            jr nz, asm_5_1163_n_pf_n		; Player.cls 1314
-            ld e, 64		; Player.cls 1315
-asm_5_1163_n_pf_n:       inc hl		; Player.cls 1316
-            sla c		; Player.cls 1317
-            djnz asm_5_1163_n_pf_l		; Player.cls 1318
-            ld a, (ix+23)		; Player.cls 1319
-            and 240		; Player.cls 1320
-            add a, d		; Player.cls 1321
-            ld (ix+23), a		; Player.cls 1322
-            ld a, e		; Player.cls 1323
-            add a, 15		; Player.cls 1324
-            ld (ix+24), a		; Player.cls 1325
-asm_5_1163_n_pf_done:    ret		; Player.cls 1326
+@pl_filter: ld hl, arr_player_sflt		; Player.cls 1292
+            ld ix, arr_chips_rs		; Player.cls 1293
+            IF 12 > 12		; Player.cls 1294
+            call asm_5_1167_n_pf_sid		; Player.cls 1295
+            ld hl, arr_player_sflt + 3           ; the second SID [1296]
+            ld ix, arr_chips_rs + 32		; Player.cls 1297
+            ENDIF		; Player.cls 1298
+asm_5_1167_n_pf_sid:		; Player.cls 1299
+            ld d, 0                     ; the routing [1300]
+            ld e, 0                     ; the mode [1301]
+            ld c, 1		; Player.cls 1302
+            ld b, 3		; Player.cls 1303
+asm_5_1167_n_pf_l:       ld a, (hl)		; Player.cls 1304
+            or a		; Player.cls 1305
+            jr z, asm_5_1167_n_pf_n		; Player.cls 1306
+            ld a, d		; Player.cls 1307
+            or c		; Player.cls 1308
+            ld d, a		; Player.cls 1309
+            ld a, e		; Player.cls 1310
+            or a		; Player.cls 1311
+            jr nz, asm_5_1167_n_pf_n                 ; the first voice with a mode decides [1312]
+            ld a, (hl)		; Player.cls 1313
+            cp 1		; Player.cls 1314
+            jr nz, asm_5_1167_n_pf_2		; Player.cls 1315
+            ld e, 16		; Player.cls 1316
+            jr asm_5_1167_n_pf_n		; Player.cls 1317
+asm_5_1167_n_pf_2:       cp 2		; Player.cls 1318
+            jr nz, asm_5_1167_n_pf_3		; Player.cls 1319
+            ld e, 32		; Player.cls 1320
+            jr asm_5_1167_n_pf_n		; Player.cls 1321
+asm_5_1167_n_pf_3:       cp 3		; Player.cls 1322
+            jr nz, asm_5_1167_n_pf_n		; Player.cls 1323
+            ld e, 64		; Player.cls 1324
+asm_5_1167_n_pf_n:       inc hl		; Player.cls 1325
+            sla c		; Player.cls 1326
+            djnz asm_5_1167_n_pf_l		; Player.cls 1327
+            ld a, (ix+23)		; Player.cls 1328
+            and 240		; Player.cls 1329
+            add a, d		; Player.cls 1330
+            ld (ix+23), a		; Player.cls 1331
+            ld a, e		; Player.cls 1332
+            add a, 15		; Player.cls 1333
+            ld (ix+24), a		; Player.cls 1334
+asm_5_1167_n_pf_done:    ret		; Player.cls 1335
 ; ---- the event, 300 times a second from NTC's interrupt handler (it calls it once for every tick, the missed ones too, on the real stack,
 ; with C = 1 for a frame's first tick). The registers it keeps (AF and HL in the alternates, as the handler has them) are saved here, and
 ; the event runs on its own stack, with the interrupts off. A frame is 6 ticks and each does a slice of the frame's work: 0 the
 ; sequencer, 1-3 the voices a third at a time, 4 the mixers, 5 the chips; the soft SID's samples are made in every tick.
-@pl_event:  push bc		; Player.cls 1331
-            push de		; Player.cls 1332
-            push hl		; Player.cls 1333
-            push ix		; Player.cls 1334
-            push iy		; Player.cls 1335
-            ex af, af'		; Player.cls 1336
-            push af		; Player.cls 1337
-            ex af, af'		; Player.cls 1338
-            exx		; Player.cls 1339
-            push bc		; Player.cls 1340
+@pl_event:  push bc		; Player.cls 1340
             push de		; Player.cls 1341
             push hl		; Player.cls 1342
-            exx		; Player.cls 1343
-            ld (var_player_espv), sp		; Player.cls 1344
-            ld sp, arr_player_estk + 256		; Player.cls 1345
-            call nx_tick                ; the soft SID [1346]
-            ld a, (var_player_pph)		; Player.cls 1347
-            inc a		; Player.cls 1348
-            cp 6		; Player.cls 1349
-            jr c, asm_5_1163_n_pe_s		; Player.cls 1350
-            xor a		; Player.cls 1351
-asm_5_1163_n_pe_s:       ld (var_player_pph), a		; Player.cls 1352
-            or a		; Player.cls 1353
-            jr z, asm_5_1163_n_pe_0		; Player.cls 1354
-            dec a		; Player.cls 1355
-            jr z, asm_5_1163_n_pe_1		; Player.cls 1356
-            dec a		; Player.cls 1357
-            jr z, asm_5_1163_n_pe_2		; Player.cls 1358
-            dec a		; Player.cls 1359
-            jr z, asm_5_1163_n_pe_3		; Player.cls 1360
-            dec a		; Player.cls 1361
-            jr z, asm_5_1163_n_pe_4		; Player.cls 1362
-            call ch_flush               ; 5: what changed, to the chips [1363]
-            jr asm_5_1163_n_pe_x		; Player.cls 1364
-asm_5_1163_n_pe_0:       ld hl, (var_player_frames)		; Player.cls 1365
-            inc hl		; Player.cls 1366
-            ld (var_player_frames), hl		; Player.cls 1367
-            ld hl, (var_player_playing)		; Player.cls 1368
-            ld a, h		; Player.cls 1369
-            or l		; Player.cls 1370
-            jr z, asm_5_1163_n_pe_x		; Player.cls 1371
-            ld hl, (var_player_ticks)		; Player.cls 1372
-            inc hl		; Player.cls 1373
-            ld (var_player_ticks), hl		; Player.cls 1374
-            ld de, (var_song_speed)		; Player.cls 1375
-            or a		; Player.cls 1376
-            sbc hl, de		; Player.cls 1377
-            jr c, asm_5_1163_n_pe_x                  ; not yet a row [1378]
-            ld hl, 0		; Player.cls 1379
-            ld (var_player_ticks), hl		; Player.cls 1380
-            call pl_row		; Player.cls 1381
-            jr asm_5_1163_n_pe_x		; Player.cls 1382
-asm_5_1163_n_pe_1:       xor a		; Player.cls 1383
-            ld (var_player_cv), a		; Player.cls 1384
-            ld a, 12 / 3		; Player.cls 1385
-            call pl_vr		; Player.cls 1386
-            jr asm_5_1163_n_pe_x		; Player.cls 1387
-asm_5_1163_n_pe_2:       ld a, 12 * 2 / 3		; Player.cls 1388
-            call pl_vr		; Player.cls 1389
-            jr asm_5_1163_n_pe_x		; Player.cls 1390
-asm_5_1163_n_pe_3:       ld a, 12		; Player.cls 1391
-            call pl_vr		; Player.cls 1392
-            jr asm_5_1163_n_pe_x		; Player.cls 1393
-asm_5_1163_n_pe_4:       call pl_mix		; Player.cls 1394
-asm_5_1163_n_pe_x:       ld sp, (var_player_espv)		; Player.cls 1395
-            exx		; Player.cls 1396
-            pop hl		; Player.cls 1397
-            pop de		; Player.cls 1398
-            pop bc		; Player.cls 1399
-            exx		; Player.cls 1400
-            ex af, af'		; Player.cls 1401
-            pop af		; Player.cls 1402
-            ex af, af'		; Player.cls 1403
-            pop iy		; Player.cls 1404
-            pop ix		; Player.cls 1405
+            push ix		; Player.cls 1343
+            push iy		; Player.cls 1344
+            ex af, af'		; Player.cls 1345
+            push af		; Player.cls 1346
+            ex af, af'		; Player.cls 1347
+            exx		; Player.cls 1348
+            push bc		; Player.cls 1349
+            push de		; Player.cls 1350
+            push hl		; Player.cls 1351
+            exx		; Player.cls 1352
+            ld (var_player_espv), sp		; Player.cls 1353
+            ld sp, arr_player_estk + 256		; Player.cls 1354
+            call nx_tick                ; the soft SID [1355]
+            ld a, (var_player_pph)		; Player.cls 1356
+            inc a		; Player.cls 1357
+            cp 6		; Player.cls 1358
+            jr c, asm_5_1167_n_pe_s		; Player.cls 1359
+            xor a		; Player.cls 1360
+asm_5_1167_n_pe_s:       ld (var_player_pph), a		; Player.cls 1361
+            or a		; Player.cls 1362
+            jr z, asm_5_1167_n_pe_0		; Player.cls 1363
+            dec a		; Player.cls 1364
+            jr z, asm_5_1167_n_pe_1		; Player.cls 1365
+            dec a		; Player.cls 1366
+            jr z, asm_5_1167_n_pe_2		; Player.cls 1367
+            dec a		; Player.cls 1368
+            jr z, asm_5_1167_n_pe_3		; Player.cls 1369
+            dec a		; Player.cls 1370
+            jr z, asm_5_1167_n_pe_4		; Player.cls 1371
+            call ch_flush               ; 5: what changed, to the chips [1372]
+            jr asm_5_1167_n_pe_x		; Player.cls 1373
+asm_5_1167_n_pe_0:       ld hl, (var_player_frames)		; Player.cls 1374
+            inc hl		; Player.cls 1375
+            ld (var_player_frames), hl		; Player.cls 1376
+            ld hl, (var_player_playing)		; Player.cls 1377
+            ld a, h		; Player.cls 1378
+            or l		; Player.cls 1379
+            jr z, asm_5_1167_n_pe_x		; Player.cls 1380
+            ld hl, (var_player_ticks)		; Player.cls 1381
+            inc hl		; Player.cls 1382
+            ld (var_player_ticks), hl		; Player.cls 1383
+            ld de, (var_song_speed)		; Player.cls 1384
+            or a		; Player.cls 1385
+            sbc hl, de		; Player.cls 1386
+            jr c, asm_5_1167_n_pe_x                  ; not yet a row [1387]
+            ld hl, 0		; Player.cls 1388
+            ld (var_player_ticks), hl		; Player.cls 1389
+            call pl_row		; Player.cls 1390
+            jr asm_5_1167_n_pe_x		; Player.cls 1391
+asm_5_1167_n_pe_1:       xor a		; Player.cls 1392
+            ld (var_player_cv), a		; Player.cls 1393
+            ld a, 12 / 3		; Player.cls 1394
+            call pl_vr		; Player.cls 1395
+            jr asm_5_1167_n_pe_x		; Player.cls 1396
+asm_5_1167_n_pe_2:       ld a, 12 * 2 / 3		; Player.cls 1397
+            call pl_vr		; Player.cls 1398
+            jr asm_5_1167_n_pe_x		; Player.cls 1399
+asm_5_1167_n_pe_3:       ld a, 12		; Player.cls 1400
+            call pl_vr		; Player.cls 1401
+            jr asm_5_1167_n_pe_x		; Player.cls 1402
+asm_5_1167_n_pe_4:       call pl_mix		; Player.cls 1403
+asm_5_1167_n_pe_x:       ld sp, (var_player_espv)		; Player.cls 1404
+            exx		; Player.cls 1405
             pop hl		; Player.cls 1406
             pop de		; Player.cls 1407
             pop bc		; Player.cls 1408
-            ld hl, (var_player_oldv)             ; what the handler called before: the interrupt classes' counting [1409]
-            ld a, h		; Player.cls 1410
-            or l		; Player.cls 1411
-            jr z, asm_5_1163_n_pe_ret		; Player.cls 1412
-            jp (hl)		; Player.cls 1413
-asm_5_1163_n_pe_ret:     ret		; Player.cls 1414
-asm_5_1163_n_eng_over:		; Player.cls 1415
+            exx		; Player.cls 1409
+            ex af, af'		; Player.cls 1410
+            pop af		; Player.cls 1411
+            ex af, af'		; Player.cls 1412
+            pop iy		; Player.cls 1413
+            pop ix		; Player.cls 1414
+            pop hl		; Player.cls 1415
+            pop de		; Player.cls 1416
+            pop bc		; Player.cls 1417
+            ld hl, (var_player_oldv)             ; what the handler called before: the interrupt classes' counting [1418]
+            ld a, h		; Player.cls 1419
+            or l		; Player.cls 1420
+            jr z, asm_5_1167_n_pe_ret		; Player.cls 1421
+            jp (hl)		; Player.cls 1422
+asm_5_1167_n_pe_ret:     ret		; Player.cls 1423
+asm_5_1167_n_eng_over:		; Player.cls 1424
 			jp ntc_xn			; end of #asm
 
-asm_5_1424_n:		; #asm, Player.cls line 1424 (normal)
-            di		; Player.cls 1425
-            ld hl, (ntc_irqv)		; Player.cls 1426
-            ld (var_player_oldv), hl		; Player.cls 1427
-            ld hl, pl_event		; Player.cls 1428
-            ld (ntc_irqv), hl		; Player.cls 1429
-            ld hl, ntc_irq              ; the Next's held interrupt: NextReg #C0 bit 0 (hw IM2 mode) latches the line interrupt until the Z80 [1430]
-            ld (asm_5_1424_n_irq_vt + 1), hl         ; takes it, but only with the Z80 in IM 2 (in IM 1 it gives no interrupt at all). So: IM 2, its 16 [1431]
-            ld hl, #D400                ; vectors (#D400, free RAM under the tilemap) all at NTC's handler, which ends with reti [1432]
-            ld b, 16		; Player.cls 1433
-asm_5_1424_n_irq_vt:     ld de, 0		; Player.cls 1434
-asm_5_1424_n_irq_vl:     ld (hl), e		; Player.cls 1435
-            inc hl		; Player.cls 1436
-            ld (hl), d		; Player.cls 1437
-            inc hl		; Player.cls 1438
-            djnz asm_5_1424_n_irq_vl		; Player.cls 1439
-            ld a, #D4		; Player.cls 1440
-            ld i, a		; Player.cls 1441
-            im 2		; Player.cls 1442
-            ld bc, #243B		; Player.cls 1443
-            ld a, #C4                   ; the line interrupt only (bit 1) [1444]
-            out (c), a		; Player.cls 1445
-            inc b		; Player.cls 1446
-            ld a, 2		; Player.cls 1447
-            out (c), a		; Player.cls 1448
-            dec b		; Player.cls 1449
-            ld a, #C0                   ; hw IM2 mode, vector base 0 [1450]
-            out (c), a		; Player.cls 1451
-            inc b		; Player.cls 1452
-            ld a, 1		; Player.cls 1453
+asm_5_1433_n:		; #asm, Player.cls line 1433 (normal)
+            di		; Player.cls 1434
+            ld hl, (ntc_irqv)		; Player.cls 1435
+            ld (var_player_oldv), hl		; Player.cls 1436
+            ld hl, pl_event		; Player.cls 1437
+            ld (ntc_irqv), hl		; Player.cls 1438
+            ld hl, ntc_irq              ; the Next's held interrupt: NextReg #C0 bit 0 (hw IM2 mode) latches the line interrupt until the Z80 [1439]
+            ld (asm_5_1433_n_irq_vt + 1), hl         ; takes it, but only with the Z80 in IM 2 (in IM 1 it gives no interrupt at all). So: IM 2, its 16 [1440]
+            ld hl, #D400                ; vectors (#D400, free RAM under the tilemap) all at NTC's handler, which ends with reti [1441]
+            ld b, 16		; Player.cls 1442
+asm_5_1433_n_irq_vt:     ld de, 0		; Player.cls 1443
+asm_5_1433_n_irq_vl:     ld (hl), e		; Player.cls 1444
+            inc hl		; Player.cls 1445
+            ld (hl), d		; Player.cls 1446
+            inc hl		; Player.cls 1447
+            djnz asm_5_1433_n_irq_vl		; Player.cls 1448
+            ld a, #D4		; Player.cls 1449
+            ld i, a		; Player.cls 1450
+            im 2		; Player.cls 1451
+            ld bc, #243B		; Player.cls 1452
+            ld a, #C4                   ; the line interrupt only (bit 1) [1453]
             out (c), a		; Player.cls 1454
-            dec b		; Player.cls 1455
-            ld a, (ntc_zxsel)		; Player.cls 1456
-            out (c), a                  ; (interrupts stay off: SP is the thread here, NTC lets them in at its next safe point) [1457]
+            inc b		; Player.cls 1455
+            ld a, 2		; Player.cls 1456
+            out (c), a		; Player.cls 1457
+            dec b		; Player.cls 1458
+            ld a, #C0                   ; hw IM2 mode, vector base 0 [1459]
+            out (c), a		; Player.cls 1460
+            inc b		; Player.cls 1461
+            ld a, 1		; Player.cls 1462
+            out (c), a		; Player.cls 1463
+            dec b		; Player.cls 1464
+            ld a, (ntc_zxsel)		; Player.cls 1465
+            out (c), a                  ; (interrupts stay off: SP is the thread here, NTC lets them in at its next safe point) [1466]
 			ret			; end of #asm
 
-asm_5_1467_n:		; #asm, Player.cls line 1467 (normal)
-            im 1		; Player.cls 1468
-            ld bc, #243B		; Player.cls 1469
-            ld a, #C0                   ; hw IM2 mode off [1470]
-            out (c), a		; Player.cls 1471
-            inc b		; Player.cls 1472
-            xor a		; Player.cls 1473
-            out (c), a		; Player.cls 1474
-            dec b		; Player.cls 1475
-            ld a, (ntc_zxsel)		; Player.cls 1476
-            out (c), a		; Player.cls 1477
-            ld a, #83                   ; the DMA off [1478]
-            out (#6B), a		; Player.cls 1479
-            ld bc, #00DF		; Player.cls 1480
-            ld a, 128		; Player.cls 1481
-            out (c), a		; Player.cls 1482
+asm_5_1476_n:		; #asm, Player.cls line 1476 (normal)
+            im 1		; Player.cls 1477
+            ld bc, #243B		; Player.cls 1478
+            ld a, #C0                   ; hw IM2 mode off [1479]
+            out (c), a		; Player.cls 1480
+            inc b		; Player.cls 1481
+            xor a		; Player.cls 1482
+            out (c), a		; Player.cls 1483
+            dec b		; Player.cls 1484
+            ld a, (ntc_zxsel)		; Player.cls 1485
+            out (c), a		; Player.cls 1486
+            ld a, #83                   ; the DMA off [1487]
+            out (#6B), a		; Player.cls 1488
+            ld bc, #00DF		; Player.cls 1489
+            ld a, 128		; Player.cls 1490
+            out (c), a		; Player.cls 1491
 			ret			; end of #asm
 
-asm_5_1487_n:		; #asm, Player.cls line 1487 (normal)
-            ld hl, #D000                ; the ring (NXRING, Sid.cls) silent, and the DMA on it again [1488]
-            ld de, #D001		; Player.cls 1489
-            ld bc, 1023		; Player.cls 1490
-            ld (hl), 128		; Player.cls 1491
-            ldir		; Player.cls 1492
-            ld hl, nx_dma		; Player.cls 1493
-            ld bc, (nx_dma_end - nx_dma) * 256 + #6B		; Player.cls 1494
-            otir		; Player.cls 1495
+asm_5_1496_n:		; #asm, Player.cls line 1496 (normal)
+            ld hl, #D000                ; the ring (NXRING, Sid.cls) silent, and the DMA on it again [1497]
+            ld de, #D001		; Player.cls 1498
+            ld bc, 1023		; Player.cls 1499
+            ld (hl), 128		; Player.cls 1500
+            ldir		; Player.cls 1501
+            ld hl, nx_dma		; Player.cls 1502
+            ld bc, (nx_dma_end - nx_dma) * 256 + #6B		; Player.cls 1503
+            otir		; Player.cls 1504
 			ret			; end of #asm
 
-asm_5_1503_n:		; #asm, Player.cls line 1503 (normal)
-            di		; Player.cls 1504
-            ld hl, (var_player_oldv)		; Player.cls 1505
-            ld (ntc_irqv), hl		; Player.cls 1506
+asm_5_1512_n:		; #asm, Player.cls line 1512 (normal)
+            di		; Player.cls 1513
+            ld hl, (var_player_oldv)		; Player.cls 1514
+            ld (ntc_irqv), hl		; Player.cls 1515
 			ret			; end of #asm
 
-fn_player_plainrun:		; sub plainrun (asm keyword), Player.cls line 1521
-            ld (ntc_ip), sp		; Player.cls 1522
-            ld sp, (ntc_csp)		; Player.cls 1523
-            ld a, 255		; Player.cls 1524
-            ld (var_player_prl), a		; Player.cls 1525
-            di		; Player.cls 1526
-            call pr_on                  ; the player's own interrupt handler (Play has put it in already: from line 0 again) [1527]
-fn_player_plainrun_pr_loop:    ei		; Player.cls 1528
-            halt                        ; one tick [1529]
-            ld hl, (var_player_playing)		; Player.cls 1530
-            ld a, h		; Player.cls 1531
-            or l		; Player.cls 1532
-            jp z, fn_player_plainrun_pr_end                ; the song has ended [1533]
-            ld bc, #FEFE		; Player.cls 1534
-            in a, (c)		; Player.cls 1535
-            bit 0, a		; Player.cls 1536
-            jr nz, fn_player_plainrun_pr_nokey             ; no CAPS [1537]
-            ld bc, #7FFE		; Player.cls 1538
-            in a, (c)		; Player.cls 1539
-            bit 0, a		; Player.cls 1540
-            jp z, fn_player_plainrun_pr_end                ; CAPS+SPACE [1541]
-fn_player_plainrun_pr_nokey:   ld a, (var_player_pos)		; Player.cls 1542
-            ld hl, var_player_prl		; Player.cls 1543
-            cp (hl)		; Player.cls 1544
-            jp z, fn_player_plainrun_pr_loop		; Player.cls 1545
-            ld (hl), a		; Player.cls 1546
-            ld c, a		; Player.cls 1547
-            rrca		; Player.cls 1548
-            rrca		; Player.cls 1549
-            rrca		; Player.cls 1550
-            rrca		; Player.cls 1551
-            call fn_player_plainrun_pr_hex		; Player.cls 1552
-            ld (#E000 + 14 * 80 + 40), a		; Player.cls 1553
-            ld a, c		; Player.cls 1554
-            call fn_player_plainrun_pr_hex		; Player.cls 1555
-            ld (#E000 + 14 * 80 + 41), a		; Player.cls 1556
-            di		; Player.cls 1557
-            push ix		; Player.cls 1558
-            call so_ahead               ; the pattern after this one into the main memory [1559]
-            pop ix		; Player.cls 1560
-            jp fn_player_plainrun_pr_loop		; Player.cls 1561
+fn_player_plainrun:		; sub plainrun (asm keyword), Player.cls line 1530
+            ld (ntc_ip), sp		; Player.cls 1531
+            ld sp, (ntc_csp)		; Player.cls 1532
+            ld a, 255		; Player.cls 1533
+            ld (var_player_prl), a		; Player.cls 1534
+            di		; Player.cls 1535
+            call pr_on                  ; the player's own interrupt handler (Play has put it in already: from line 0 again) [1536]
+fn_player_plainrun_pr_loop:    ei		; Player.cls 1537
+            halt                        ; one tick [1538]
+            ld hl, (var_player_playing)		; Player.cls 1539
+            ld a, h		; Player.cls 1540
+            or l		; Player.cls 1541
+            jp z, fn_player_plainrun_pr_end                ; the song has ended [1542]
+            ld bc, #FEFE		; Player.cls 1543
+            in a, (c)		; Player.cls 1544
+            bit 0, a		; Player.cls 1545
+            jr nz, fn_player_plainrun_pr_nokey             ; no CAPS [1546]
+            ld bc, #7FFE		; Player.cls 1547
+            in a, (c)		; Player.cls 1548
+            bit 0, a		; Player.cls 1549
+            jp z, fn_player_plainrun_pr_end                ; CAPS+SPACE [1550]
+fn_player_plainrun_pr_nokey:   ld a, (var_player_pos)		; Player.cls 1551
+            ld hl, var_player_prl		; Player.cls 1552
+            cp (hl)		; Player.cls 1553
+            jp z, fn_player_plainrun_pr_loop		; Player.cls 1554
+            ld (hl), a		; Player.cls 1555
+            ld c, a		; Player.cls 1556
+            rrca		; Player.cls 1557
+            rrca		; Player.cls 1558
+            rrca		; Player.cls 1559
+            rrca		; Player.cls 1560
+            call fn_player_plainrun_pr_hex		; Player.cls 1561
+            ld (#E000 + 14 * 80 + 40), a		; Player.cls 1562
+            ld a, c		; Player.cls 1563
+            call fn_player_plainrun_pr_hex		; Player.cls 1564
+            ld (#E000 + 14 * 80 + 41), a		; Player.cls 1565
+            di		; Player.cls 1566
+            push ix		; Player.cls 1567
+            call so_ahead               ; the pattern after this one into the main memory [1568]
+            pop ix		; Player.cls 1569
+            jp fn_player_plainrun_pr_loop		; Player.cls 1570
 ; the handler: the next line is set first (so the event's length does not matter), then the event - once for each line passed (a tick that comes
 ; more than 52 lines late finds its next line gone by: it would not come round for a whole frame)
-fn_player_plainrun_pr_isr:     call fn_player_plainrun_pr_ack                 ; the interrupt is over for the Next at once (its reti), with the Z80's still off: see pr_ack [1564]
-            push af		; Player.cls 1565
-            push bc		; Player.cls 1566
-            push de		; Player.cls 1567
-            push hl		; Player.cls 1568
-            ld a, 1		; Player.cls 1569
-fn_player_plainrun_pr_more:    push af		; Player.cls 1570
-            call fn_player_plainrun_pr_adv		; Player.cls 1571
-            call fn_player_plainrun_pr_late		; Player.cls 1572
-            pop de                      ; (D = the ticks to run; the flags of pr_late are kept) [1573]
-            ld a, d		; Player.cls 1574
-            jr nc, fn_player_plainrun_pr_run		; Player.cls 1575
-            inc a		; Player.cls 1576
-            cp 7		; Player.cls 1577
-            jr c, fn_player_plainrun_pr_more		; Player.cls 1578
-fn_player_plainrun_pr_run:     push af		; Player.cls 1579
-            ld a, (ntc_zxsel)           ; the NextReg the code it came in on had selected [1580]
-            ld bc, #243B		; Player.cls 1581
-            out (c), a		; Player.cls 1582
-            pop af		; Player.cls 1583
-fn_player_plainrun_pr_ev:      push af		; Player.cls 1584
-            call pl_event               ; (a tick that comes while this runs is held by the Next, and taken after the ei) [1585]
-            pop af		; Player.cls 1586
-            dec a		; Player.cls 1587
-            jr nz, fn_player_plainrun_pr_ev		; Player.cls 1588
-            pop hl		; Player.cls 1589
-            pop de		; Player.cls 1590
-            pop bc		; Player.cls 1591
+fn_player_plainrun_pr_isr:     call fn_player_plainrun_pr_ack                 ; the interrupt is over for the Next at once (its reti), with the Z80's still off: see pr_ack [1573]
+            push af		; Player.cls 1574
+            push bc		; Player.cls 1575
+            push de		; Player.cls 1576
+            push hl		; Player.cls 1577
+            ld a, 1		; Player.cls 1578
+fn_player_plainrun_pr_more:    push af		; Player.cls 1579
+            call fn_player_plainrun_pr_adv		; Player.cls 1580
+            call fn_player_plainrun_pr_late		; Player.cls 1581
+            pop de                      ; (D = the ticks to run; the flags of pr_late are kept) [1582]
+            ld a, d		; Player.cls 1583
+            jr nc, fn_player_plainrun_pr_run		; Player.cls 1584
+            inc a		; Player.cls 1585
+            cp 7		; Player.cls 1586
+            jr c, fn_player_plainrun_pr_more		; Player.cls 1587
+fn_player_plainrun_pr_run:     push af		; Player.cls 1588
+            ld a, (ntc_zxsel)           ; the NextReg the code it came in on had selected [1589]
+            ld bc, #243B		; Player.cls 1590
+            out (c), a		; Player.cls 1591
             pop af		; Player.cls 1592
-            ei		; Player.cls 1593
-fn_player_plainrun_pr_ret:     ret		; Player.cls 1594
+fn_player_plainrun_pr_ev:      push af		; Player.cls 1593
+            call pl_event               ; (a tick that comes while this runs is held by the Next, and taken after the ei) [1594]
+            pop af		; Player.cls 1595
+            dec a		; Player.cls 1596
+            jr nz, fn_player_plainrun_pr_ev		; Player.cls 1597
+            pop hl		; Player.cls 1598
+            pop de		; Player.cls 1599
+            pop bc		; Player.cls 1600
+            pop af		; Player.cls 1601
+            ei		; Player.cls 1602
+fn_player_plainrun_pr_ret:     ret		; Player.cls 1603
 ; A line interrupt that comes between the Next's taking of one and its reti is not held: the reti clears it, and the line comes round again only
 ; a frame later (seven ticks lost, the ring played again: im2_peripheral.vhd, im2_isr_serviced). So the reti comes first
-fn_player_plainrun_pr_ack:     reti		; Player.cls 1597
+fn_player_plainrun_pr_ack:     reti		; Player.cls 1606
 ; carry set: the raster has passed the line pr_nl already (it is up to 200 lines behind the raster, not ahead of it)
-fn_player_plainrun_pr_late:    ld bc, #243B                ; DE = the raster line now (#1E bit 8, #1F: read again until bit 8 holds) [1599]
-fn_player_plainrun_pr_rd:      ld a, #1E		; Player.cls 1600
-            out (c), a		; Player.cls 1601
-            inc b		; Player.cls 1602
-            in d, (c)		; Player.cls 1603
-            dec b		; Player.cls 1604
-            ld a, #1F		; Player.cls 1605
-            out (c), a		; Player.cls 1606
-            inc b		; Player.cls 1607
-            in e, (c)		; Player.cls 1608
-            dec b		; Player.cls 1609
-            ld a, #1E		; Player.cls 1610
-            out (c), a		; Player.cls 1611
-            inc b		; Player.cls 1612
-            in a, (c)		; Player.cls 1613
-            dec b		; Player.cls 1614
-            cp d		; Player.cls 1615
-            jr nz, fn_player_plainrun_pr_rd		; Player.cls 1616
-            and 1		; Player.cls 1617
-            ld d, a		; Player.cls 1618
-            ex de, hl		; Player.cls 1619
-            ld de, (fn_player_plainrun_pr_nl)		; Player.cls 1620
-            or a		; Player.cls 1621
-            sbc hl, de                  ; now - the line, from 0 to the lines of a frame [1622]
-            jr nc, fn_player_plainrun_pr_lt		; Player.cls 1623
-            ld de, (fn_player_plainrun_pr_lns)		; Player.cls 1624
-            add hl, de		; Player.cls 1625
-fn_player_plainrun_pr_lt:      ld de, 200		; Player.cls 1626
-            or a		; Player.cls 1627
-            sbc hl, de		; Player.cls 1628
-            ret		; Player.cls 1629
-fn_player_plainrun_pr_adv:     ld hl, (fn_player_plainrun_pr_nl)              ; the next tick's line: 52 on, less the frame's lines when that is past the last one, and set [1630]
-            ld de, 52		; Player.cls 1631
-            add hl, de		; Player.cls 1632
-            push hl		; Player.cls 1633
-            ld de, (fn_player_plainrun_pr_lns)		; Player.cls 1634
-            or a		; Player.cls 1635
-            sbc hl, de		; Player.cls 1636
-            jr c, fn_player_plainrun_pr_nw                 ; under it: the line as it is [1637]
-            ex (sp), hl                 ; wrapped (HL = the difference) [1638]
-fn_player_plainrun_pr_nw:      pop hl		; Player.cls 1639
-            ld (fn_player_plainrun_pr_nl), hl		; Player.cls 1640
-fn_player_plainrun_pr_set:     ld bc, #243B                ; the line interrupt at line HL (NextReg #23: bits 0-7, #22: bit 8 | 6 = the ULA's off, the line interrupt on) [1641]
-            ld a, #23		; Player.cls 1642
-            out (c), a		; Player.cls 1643
-            inc b		; Player.cls 1644
-            out (c), l		; Player.cls 1645
-            dec b		; Player.cls 1646
-            ld a, #22		; Player.cls 1647
-            out (c), a		; Player.cls 1648
-            inc b		; Player.cls 1649
-            ld a, h		; Player.cls 1650
-            or 6		; Player.cls 1651
+fn_player_plainrun_pr_late:    ld bc, #243B                ; DE = the raster line now (#1E bit 8, #1F: read again until bit 8 holds) [1608]
+fn_player_plainrun_pr_rd:      ld a, #1E		; Player.cls 1609
+            out (c), a		; Player.cls 1610
+            inc b		; Player.cls 1611
+            in d, (c)		; Player.cls 1612
+            dec b		; Player.cls 1613
+            ld a, #1F		; Player.cls 1614
+            out (c), a		; Player.cls 1615
+            inc b		; Player.cls 1616
+            in e, (c)		; Player.cls 1617
+            dec b		; Player.cls 1618
+            ld a, #1E		; Player.cls 1619
+            out (c), a		; Player.cls 1620
+            inc b		; Player.cls 1621
+            in a, (c)		; Player.cls 1622
+            dec b		; Player.cls 1623
+            cp d		; Player.cls 1624
+            jr nz, fn_player_plainrun_pr_rd		; Player.cls 1625
+            and 1		; Player.cls 1626
+            ld d, a		; Player.cls 1627
+            ex de, hl		; Player.cls 1628
+            ld de, (fn_player_plainrun_pr_nl)		; Player.cls 1629
+            or a		; Player.cls 1630
+            sbc hl, de                  ; now - the line, from 0 to the lines of a frame [1631]
+            jr nc, fn_player_plainrun_pr_lt		; Player.cls 1632
+            ld de, (fn_player_plainrun_pr_lns)		; Player.cls 1633
+            add hl, de		; Player.cls 1634
+fn_player_plainrun_pr_lt:      ld de, 200		; Player.cls 1635
+            or a		; Player.cls 1636
+            sbc hl, de		; Player.cls 1637
+            ret		; Player.cls 1638
+fn_player_plainrun_pr_adv:     ld hl, (fn_player_plainrun_pr_nl)              ; the next tick's line: 52 on, less the frame's lines when that is past the last one, and set [1639]
+            ld de, 52		; Player.cls 1640
+            add hl, de		; Player.cls 1641
+            push hl		; Player.cls 1642
+            ld de, (fn_player_plainrun_pr_lns)		; Player.cls 1643
+            or a		; Player.cls 1644
+            sbc hl, de		; Player.cls 1645
+            jr c, fn_player_plainrun_pr_nw                 ; under it: the line as it is [1646]
+            ex (sp), hl                 ; wrapped (HL = the difference) [1647]
+fn_player_plainrun_pr_nw:      pop hl		; Player.cls 1648
+            ld (fn_player_plainrun_pr_nl), hl		; Player.cls 1649
+fn_player_plainrun_pr_set:     ld bc, #243B                ; the line interrupt at line HL (NextReg #23: bits 0-7, #22: bit 8 | 6 = the ULA's off, the line interrupt on) [1650]
+            ld a, #23		; Player.cls 1651
             out (c), a		; Player.cls 1652
-            ret		; Player.cls 1653
-fn_player_plainrun_pr_nl:      dw 0		; Player.cls 1654
-fn_player_plainrun_pr_lns:     dw 312                      ; the lines of a frame: 312 (a tick every 52: 300 a second at 50 Hz), 262 with a 60 Hz display (302 a second) [1655]
-fn_player_plainrun_pr_ov:      dw 0		; Player.cls 1656
-fn_player_plainrun_pr_mine:    db 0                        ; 1 = the handler is in [1657]
-fn_player_plainrun_pr_end:     di		; Player.cls 1658
-            call pr_off		; Player.cls 1659
-            jp fn_player_plainrun_pr_fin		; Player.cls 1660
+            inc b		; Player.cls 1653
+            out (c), l		; Player.cls 1654
+            dec b		; Player.cls 1655
+            ld a, #22		; Player.cls 1656
+            out (c), a		; Player.cls 1657
+            inc b		; Player.cls 1658
+            ld a, h		; Player.cls 1659
+            or 6		; Player.cls 1660
+            out (c), a		; Player.cls 1661
+            ret		; Player.cls 1662
+fn_player_plainrun_pr_nl:      dw 0		; Player.cls 1663
+fn_player_plainrun_pr_lns:     dw 312                      ; the lines of a frame: 312 (a tick every 52: 300 a second at 50 Hz), 262 with a 60 Hz display (302 a second) [1664]
+fn_player_plainrun_pr_ov:      dw 0		; Player.cls 1665
+fn_player_plainrun_pr_mine:    db 0                        ; 1 = the handler is in [1666]
+fn_player_plainrun_pr_end:     di		; Player.cls 1667
+            call pr_off		; Player.cls 1668
+            jp fn_player_plainrun_pr_fin		; Player.cls 1669
 ; the handler in: the 16 vectors (#D400, IM 2) at pr_isr, the line interrupt at line 0. Interrupts off, on the real stack
-@pr_on:     ld de, fn_player_plainrun_pr_isr		; Player.cls 1662
-            call fn_player_plainrun_pr_vec		; Player.cls 1663
-            ld hl, fn_player_plainrun_pr_mine		; Player.cls 1664
-            ld a, (hl)		; Player.cls 1665
-            ld (hl), 1		; Player.cls 1666
-            or a		; Player.cls 1667
-            jr nz, fn_player_plainrun_pr_o1		; Player.cls 1668
-            ld hl, (var_player_oldv)             ; the event does not chain to NTC's interrupt classes while it is in [1669]
-            ld (fn_player_plainrun_pr_ov), hl		; Player.cls 1670
-fn_player_plainrun_pr_o1:      ld hl, 312		; Player.cls 1671
-            ld bc, #243B		; Player.cls 1672
-            ld a, 5                     ; NextReg 5 bit 2: a 60 Hz display [1673]
-            out (c), a		; Player.cls 1674
-            inc b		; Player.cls 1675
-            in a, (c)		; Player.cls 1676
-            and 4		; Player.cls 1677
-            jr z, fn_player_plainrun_pr_o2		; Player.cls 1678
-            ld hl, 262		; Player.cls 1679
-fn_player_plainrun_pr_o2:      ld (fn_player_plainrun_pr_lns), hl		; Player.cls 1680
-            ld hl, 0		; Player.cls 1681
-            ld (var_player_oldv), hl		; Player.cls 1682
-            ld a, 5		; Player.cls 1683
-            ld (var_player_pph), a               ; the next tick is a frame's first [1684]
-            ld (fn_player_plainrun_pr_nl), hl		; Player.cls 1685
-            call fn_player_plainrun_pr_set                 ; the line interrupt at line 0 (HL = 0), the ULA's frame interrupt off [1686]
-            jr fn_player_plainrun_pr_sl		; Player.cls 1687
+@pr_on:     ld de, fn_player_plainrun_pr_isr		; Player.cls 1671
+            call fn_player_plainrun_pr_vec		; Player.cls 1672
+            ld hl, fn_player_plainrun_pr_mine		; Player.cls 1673
+            ld a, (hl)		; Player.cls 1674
+            ld (hl), 1		; Player.cls 1675
+            or a		; Player.cls 1676
+            jr nz, fn_player_plainrun_pr_o1		; Player.cls 1677
+            ld hl, (var_player_oldv)             ; the event does not chain to NTC's interrupt classes while it is in [1678]
+            ld (fn_player_plainrun_pr_ov), hl		; Player.cls 1679
+fn_player_plainrun_pr_o1:      ld hl, 312		; Player.cls 1680
+            ld bc, #243B		; Player.cls 1681
+            ld a, 5                     ; NextReg 5 bit 2: a 60 Hz display [1682]
+            out (c), a		; Player.cls 1683
+            inc b		; Player.cls 1684
+            in a, (c)		; Player.cls 1685
+            and 4		; Player.cls 1686
+            jr z, fn_player_plainrun_pr_o2		; Player.cls 1687
+            ld hl, 262		; Player.cls 1688
+fn_player_plainrun_pr_o2:      ld (fn_player_plainrun_pr_lns), hl		; Player.cls 1689
+            ld hl, 0		; Player.cls 1690
+            ld (var_player_oldv), hl		; Player.cls 1691
+            ld a, 5		; Player.cls 1692
+            ld (var_player_pph), a               ; the next tick is a frame's first [1693]
+            ld (fn_player_plainrun_pr_nl), hl		; Player.cls 1694
+            call fn_player_plainrun_pr_set                 ; the line interrupt at line 0 (HL = 0), the ULA's frame interrupt off [1695]
+            jr fn_player_plainrun_pr_sl		; Player.cls 1696
 ; and out: NTC's handler back, if it was in
-@pr_off:    ld hl, fn_player_plainrun_pr_mine		; Player.cls 1689
-            ld a, (hl)		; Player.cls 1690
-            or a		; Player.cls 1691
-            ret z		; Player.cls 1692
-            ld (hl), 0		; Player.cls 1693
-            ld de, ntc_irq		; Player.cls 1694
-            call fn_player_plainrun_pr_vec		; Player.cls 1695
-            ld hl, (fn_player_plainrun_pr_ov)		; Player.cls 1696
-            ld (var_player_oldv), hl		; Player.cls 1697
-            ld hl, 0		; Player.cls 1698
-            ld (ntc_zxline), hl         ; NTC's line chain from line 0 again [1699]
-            call fn_player_plainrun_pr_set		; Player.cls 1700
-fn_player_plainrun_pr_sl:      ld a, (ntc_zxsel)		; Player.cls 1701
-            ld bc, #243B		; Player.cls 1702
-            out (c), a		; Player.cls 1703
-            ret		; Player.cls 1704
-fn_player_plainrun_pr_vec:     ld hl, #D400		; Player.cls 1705
-            ld b, 16		; Player.cls 1706
-fn_player_plainrun_pr_vl:      ld (hl), e		; Player.cls 1707
-            inc hl		; Player.cls 1708
-            ld (hl), d		; Player.cls 1709
-            inc hl		; Player.cls 1710
-            djnz fn_player_plainrun_pr_vl		; Player.cls 1711
-            ret		; Player.cls 1712
-fn_player_plainrun_pr_hex:     and 15		; Player.cls 1713
-            add a, 48		; Player.cls 1714
-            cp 58		; Player.cls 1715
-            ret c		; Player.cls 1716
-            add a, 7		; Player.cls 1717
-            ret		; Player.cls 1718
-fn_player_plainrun_pr_fin:     ld sp, (ntc_ip)		; Player.cls 1719
+@pr_off:    ld hl, fn_player_plainrun_pr_mine		; Player.cls 1698
+            ld a, (hl)		; Player.cls 1699
+            or a		; Player.cls 1700
+            ret z		; Player.cls 1701
+            ld (hl), 0		; Player.cls 1702
+            ld de, ntc_irq		; Player.cls 1703
+            call fn_player_plainrun_pr_vec		; Player.cls 1704
+            ld hl, (fn_player_plainrun_pr_ov)		; Player.cls 1705
+            ld (var_player_oldv), hl		; Player.cls 1706
+            ld hl, 0		; Player.cls 1707
+            ld (ntc_zxline), hl         ; NTC's line chain from line 0 again [1708]
+            call fn_player_plainrun_pr_set		; Player.cls 1709
+fn_player_plainrun_pr_sl:      ld a, (ntc_zxsel)		; Player.cls 1710
+            ld bc, #243B		; Player.cls 1711
+            out (c), a		; Player.cls 1712
+            ret		; Player.cls 1713
+fn_player_plainrun_pr_vec:     ld hl, #D400		; Player.cls 1714
+            ld b, 16		; Player.cls 1715
+fn_player_plainrun_pr_vl:      ld (hl), e		; Player.cls 1716
+            inc hl		; Player.cls 1717
+            ld (hl), d		; Player.cls 1718
+            inc hl		; Player.cls 1719
+            djnz fn_player_plainrun_pr_vl		; Player.cls 1720
+            ret		; Player.cls 1721
+fn_player_plainrun_pr_hex:     and 15		; Player.cls 1722
+            add a, 48		; Player.cls 1723
+            cp 58		; Player.cls 1724
+            ret c		; Player.cls 1725
+            add a, 7		; Player.cls 1726
+            ret		; Player.cls 1727
+fn_player_plainrun_pr_fin:     ld sp, (ntc_ip)		; Player.cls 1728
 			ret			; end of #asm
 
 fn_screen_colours:		; sub colours (asm keyword), Screen.cls line 25
@@ -10816,238 +10883,238 @@ asm_7_1343_n:		; #asm, Sid.cls line 1343 (normal)
             ld sp, (var_sid_spsv)		; Sid.cls 1347
 			ret			; end of #asm
 
-fn_song_ahead:		; sub ahead (asm keyword), Song.cls line 121
-            ld (var_song_spv), sp		; Song.cls 122
-            ld sp, (ntc_csp)		; Song.cls 123
-            push ix		; Song.cls 124
-            push iy		; Song.cls 125
-            call so_ahead		; Song.cls 126
-            pop iy		; Song.cls 127
-            pop ix		; Song.cls 128
-            ld sp, (var_song_spv)		; Song.cls 129
+fn_song_ahead:		; sub ahead (asm keyword), Song.cls line 124
+            ld (var_song_spv), sp		; Song.cls 125
+            ld sp, (ntc_csp)		; Song.cls 126
+            push ix		; Song.cls 127
+            push iy		; Song.cls 128
+            call so_ahead		; Song.cls 129
+            pop iy		; Song.cls 130
+            pop ix		; Song.cls 131
+            ld sp, (var_song_spv)		; Song.cls 132
 			ret			; end of #asm
 
-asm_8_134_n:		; #asm, Song.cls line 134 (normal)
-            ld (var_song_spv), sp		; Song.cls 135
-            ld sp, (ntc_csp)		; Song.cls 136
-            push ix		; Song.cls 137
-            push iy		; Song.cls 138
-            ld a, (var_song_need_p)		; Song.cls 139
-            call so_need		; Song.cls 140
-            pop iy		; Song.cls 141
-            pop ix		; Song.cls 142
-            ld sp, (var_song_spv)		; Song.cls 143
-            jp asm_8_134_n_so_over		; Song.cls 144
+asm_8_137_n:		; #asm, Song.cls line 137 (normal)
+            ld (var_song_spv), sp		; Song.cls 138
+            ld sp, (ntc_csp)		; Song.cls 139
+            push ix		; Song.cls 140
+            push iy		; Song.cls 141
+            ld a, (var_song_need_p)		; Song.cls 142
+            call so_need		; Song.cls 143
+            pop iy		; Song.cls 144
+            pop ix		; Song.cls 145
+            ld sp, (var_song_spv)		; Song.cls 146
+            jp asm_8_137_n_so_over		; Song.cls 147
 ; Ahead, on the real stack, interrupts off (they are let in between the pieces)
-@so_ahead:  ld a, (var_player_pos)		; Song.cls 146
-            call asm_8_134_n_so_ord		; Song.cls 147
-            call so_need		; Song.cls 148
-            ld a, (var_player_pos)		; Song.cls 149
-            inc a		; Song.cls 150
-            ld hl, var_song_ordlen		; Song.cls 151
-            cp (hl)		; Song.cls 152
-            jr c, asm_8_134_n_so_a1		; Song.cls 153
-            xor a		; Song.cls 154
-asm_8_134_n_so_a1:      call asm_8_134_n_so_ord		; Song.cls 155
-            jp so_need		; Song.cls 156
-asm_8_134_n_so_ord:     ld e, a                     ; A = the pattern at order position A [157]
-            ld d, 0		; Song.cls 158
-            ld hl, arr_song_ord		; Song.cls 159
-            add hl, de		; Song.cls 160
-            ld a, (hl)		; Song.cls 161
-asm_8_134_n_so_orx:     ret		; Song.cls 162
+@so_ahead:  ld a, (var_player_pos)		; Song.cls 149
+            call asm_8_137_n_so_ord		; Song.cls 150
+            call so_need		; Song.cls 151
+            ld a, (var_player_pos)		; Song.cls 152
+            inc a		; Song.cls 153
+            ld hl, var_song_ordlen		; Song.cls 154
+            cp (hl)		; Song.cls 155
+            jr c, asm_8_137_n_so_a1		; Song.cls 156
+            xor a		; Song.cls 157
+asm_8_137_n_so_a1:      call asm_8_137_n_so_ord		; Song.cls 158
+            jp so_need		; Song.cls 159
+asm_8_137_n_so_ord:     ld e, a                     ; A = the pattern at order position A [160]
+            ld d, 0		; Song.cls 161
+            ld hl, arr_song_ord		; Song.cls 162
+            add hl, de		; Song.cls 163
+            ld a, (hl)		; Song.cls 164
+asm_8_137_n_so_orx:     ret		; Song.cls 165
 ; pattern A into a slot, if it is not in one
-@so_need:   ld (asm_8_134_n_so_p), a		; Song.cls 164
-            call asm_8_134_n_so_slo		; Song.cls 165
-            ld a, (hl)		; Song.cls 166
-            cp 254		; Song.cls 167
-asm_8_134_n_so_nrx:     ret c		; Song.cls 168
-            ld (asm_8_134_n_so_st), a		; Song.cls 169
+@so_need:   ld (asm_8_137_n_so_p), a		; Song.cls 167
+            call asm_8_137_n_so_slo		; Song.cls 168
+            ld a, (hl)		; Song.cls 169
+            cp 254		; Song.cls 170
+asm_8_137_n_so_nrx:     ret c		; Song.cls 171
+            ld (asm_8_137_n_so_st), a		; Song.cls 172
             ; a slot to use: the next one round that does not hold the pattern shown, playing or next
-            ld a, (var_player_pos)		; Song.cls 171
-            call asm_8_134_n_so_ord		; Song.cls 172
-            ld (asm_8_134_n_so_k0), a		; Song.cls 173
             ld a, (var_player_pos)		; Song.cls 174
-            inc a		; Song.cls 175
-            ld hl, var_song_ordlen		; Song.cls 176
-            cp (hl)		; Song.cls 177
-            jr c, asm_8_134_n_so_n1		; Song.cls 178
-            xor a		; Song.cls 179
-asm_8_134_n_so_n1:      call asm_8_134_n_so_ord		; Song.cls 180
-            ld (asm_8_134_n_so_k1), a		; Song.cls 181
-asm_8_134_n_so_v:       ld a, (asm_8_134_n_so_vi)		; Song.cls 182
-            inc a		; Song.cls 183
-            cp 8		; Song.cls 184
-            jr c, asm_8_134_n_so_v1		; Song.cls 185
-            xor a		; Song.cls 186
-asm_8_134_n_so_v1:      ld (asm_8_134_n_so_vi), a		; Song.cls 187
-            ld e, a		; Song.cls 188
-            ld d, 0		; Song.cls 189
-            ld hl, arr_song_spa		; Song.cls 190
-            add hl, de		; Song.cls 191
-            ld a, (hl)                  ; the pattern in it [192]
-            ld hl, var_song_skeep		; Song.cls 193
-            cp (hl)		; Song.cls 194
-            jr z, asm_8_134_n_so_v		; Song.cls 195
-            ld hl, asm_8_134_n_so_k0		; Song.cls 196
+            call asm_8_137_n_so_ord		; Song.cls 175
+            ld (asm_8_137_n_so_k0), a		; Song.cls 176
+            ld a, (var_player_pos)		; Song.cls 177
+            inc a		; Song.cls 178
+            ld hl, var_song_ordlen		; Song.cls 179
+            cp (hl)		; Song.cls 180
+            jr c, asm_8_137_n_so_n1		; Song.cls 181
+            xor a		; Song.cls 182
+asm_8_137_n_so_n1:      call asm_8_137_n_so_ord		; Song.cls 183
+            ld (asm_8_137_n_so_k1), a		; Song.cls 184
+asm_8_137_n_so_v:       ld a, (asm_8_137_n_so_vi)		; Song.cls 185
+            inc a		; Song.cls 186
+            cp 8		; Song.cls 187
+            jr c, asm_8_137_n_so_v1		; Song.cls 188
+            xor a		; Song.cls 189
+asm_8_137_n_so_v1:      ld (asm_8_137_n_so_vi), a		; Song.cls 190
+            ld e, a		; Song.cls 191
+            ld d, 0		; Song.cls 192
+            ld hl, arr_song_spa		; Song.cls 193
+            add hl, de		; Song.cls 194
+            ld a, (hl)                  ; the pattern in it [195]
+            ld hl, var_song_skeep		; Song.cls 196
             cp (hl)		; Song.cls 197
-            jr z, asm_8_134_n_so_v		; Song.cls 198
-            ld hl, asm_8_134_n_so_k1		; Song.cls 199
+            jr z, asm_8_137_n_so_v		; Song.cls 198
+            ld hl, asm_8_137_n_so_k0		; Song.cls 199
             cp (hl)		; Song.cls 200
-            jr z, asm_8_134_n_so_v		; Song.cls 201
+            jr z, asm_8_137_n_so_v		; Song.cls 201
+            ld hl, asm_8_137_n_so_k1		; Song.cls 202
+            cp (hl)		; Song.cls 203
+            jr z, asm_8_137_n_so_v		; Song.cls 204
             ; it goes: to the extra memory if it was changed
-            ld (asm_8_134_n_so_c), a		; Song.cls 203
-            call asm_8_134_n_so_slo		; Song.cls 204
-            ld (hl), 253		; Song.cls 205
-            ld a, (asm_8_134_n_so_vi)		; Song.cls 206
-            ld e, a		; Song.cls 207
-            ld d, 0		; Song.cls 208
-            ld hl, arr_song_sst		; Song.cls 209
-            add hl, de		; Song.cls 210
-            ld b, (hl)		; Song.cls 211
-            ld hl, arr_song_sdi		; Song.cls 212
+            ld (asm_8_137_n_so_c), a		; Song.cls 206
+            call asm_8_137_n_so_slo		; Song.cls 207
+            ld (hl), 253		; Song.cls 208
+            ld a, (asm_8_137_n_so_vi)		; Song.cls 209
+            ld e, a		; Song.cls 210
+            ld d, 0		; Song.cls 211
+            ld hl, arr_song_sst		; Song.cls 212
             add hl, de		; Song.cls 213
-            ld a, (hl)		; Song.cls 214
-            or a		; Song.cls 215
-            jr z, asm_8_134_n_so_g1		; Song.cls 216
-            ld a, (asm_8_134_n_so_c)		; Song.cls 217
-            ld b, 1		; Song.cls 218
-            call asm_8_134_n_so_copy		; Song.cls 219
-            ld b, 255		; Song.cls 220
-asm_8_134_n_so_g1:      ld a, (asm_8_134_n_so_c)		; Song.cls 221
-            call asm_8_134_n_so_slo		; Song.cls 222
-            ld (hl), b		; Song.cls 223
+            ld b, (hl)		; Song.cls 214
+            ld hl, arr_song_sdi		; Song.cls 215
+            add hl, de		; Song.cls 216
+            ld a, (hl)		; Song.cls 217
+            or a		; Song.cls 218
+            jr z, asm_8_137_n_so_g1		; Song.cls 219
+            ld a, (asm_8_137_n_so_c)		; Song.cls 220
+            ld b, 1		; Song.cls 221
+            call asm_8_137_n_so_copy		; Song.cls 222
+            ld b, 255		; Song.cls 223
+asm_8_137_n_so_g1:      ld a, (asm_8_137_n_so_c)		; Song.cls 224
+            call asm_8_137_n_so_slo		; Song.cls 225
+            ld (hl), b		; Song.cls 226
             ; the new one in
-            ld a, (asm_8_134_n_so_st)		; Song.cls 225
-            cp 254		; Song.cls 226
-            jr z, asm_8_134_n_so_e		; Song.cls 227
-            ld a, (asm_8_134_n_so_p)		; Song.cls 228
-            ld b, 0		; Song.cls 229
-            call asm_8_134_n_so_copy		; Song.cls 230
-            jr asm_8_134_n_so_in		; Song.cls 231
-asm_8_134_n_so_e:       call asm_8_134_n_so_addr                ; empty: no notes, volume 15 [232]
-            ld bc, 384 - 1		; Song.cls 233
-            push hl		; Song.cls 234
-            ld (hl), 0		; Song.cls 235
-            ld d, h		; Song.cls 236
-            ld e, l		; Song.cls 237
-            inc de		; Song.cls 238
-            ldir		; Song.cls 239
-            pop hl		; Song.cls 240
-            ld de, arr_song_cx - arr_song_cn		; Song.cls 241
-            add hl, de		; Song.cls 242
-            ld bc, 384 - 1		; Song.cls 243
-            ld (hl), 15		; Song.cls 244
-            ld d, h		; Song.cls 245
-            ld e, l		; Song.cls 246
-            inc de		; Song.cls 247
-            ei                          ; let an interrupt in (the music) [248]
-            nop		; Song.cls 249
-            di		; Song.cls 250
-            ldir		; Song.cls 251
-asm_8_134_n_so_in:      ld a, (asm_8_134_n_so_vi)		; Song.cls 252
-            ld e, a		; Song.cls 253
-            ld d, 0		; Song.cls 254
-            ld hl, arr_song_spa		; Song.cls 255
-            add hl, de		; Song.cls 256
-            ld a, (asm_8_134_n_so_p)		; Song.cls 257
-            ld (hl), a		; Song.cls 258
-            ld hl, arr_song_sdi		; Song.cls 259
-            add hl, de		; Song.cls 260
-            ld (hl), 0		; Song.cls 261
-            ld hl, arr_song_sst		; Song.cls 262
+            ld a, (asm_8_137_n_so_st)		; Song.cls 228
+            cp 254		; Song.cls 229
+            jr z, asm_8_137_n_so_e		; Song.cls 230
+            ld a, (asm_8_137_n_so_p)		; Song.cls 231
+            ld b, 0		; Song.cls 232
+            call asm_8_137_n_so_copy		; Song.cls 233
+            jr asm_8_137_n_so_in		; Song.cls 234
+asm_8_137_n_so_e:       call asm_8_137_n_so_addr                ; empty: no notes, volume 15 [235]
+            ld bc, 384 - 1		; Song.cls 236
+            push hl		; Song.cls 237
+            ld (hl), 0		; Song.cls 238
+            ld d, h		; Song.cls 239
+            ld e, l		; Song.cls 240
+            inc de		; Song.cls 241
+            ldir		; Song.cls 242
+            pop hl		; Song.cls 243
+            ld de, arr_song_cx - arr_song_cn		; Song.cls 244
+            add hl, de		; Song.cls 245
+            ld bc, 384 - 1		; Song.cls 246
+            ld (hl), 15		; Song.cls 247
+            ld d, h		; Song.cls 248
+            ld e, l		; Song.cls 249
+            inc de		; Song.cls 250
+            ei                          ; let an interrupt in (the music) [251]
+            nop		; Song.cls 252
+            di		; Song.cls 253
+            ldir		; Song.cls 254
+asm_8_137_n_so_in:      ld a, (asm_8_137_n_so_vi)		; Song.cls 255
+            ld e, a		; Song.cls 256
+            ld d, 0		; Song.cls 257
+            ld hl, arr_song_spa		; Song.cls 258
+            add hl, de		; Song.cls 259
+            ld a, (asm_8_137_n_so_p)		; Song.cls 260
+            ld (hl), a		; Song.cls 261
+            ld hl, arr_song_sdi		; Song.cls 262
             add hl, de		; Song.cls 263
-            ld a, (asm_8_134_n_so_st)		; Song.cls 264
-            ld (hl), a		; Song.cls 265
-            ld a, (asm_8_134_n_so_p)		; Song.cls 266
-            call asm_8_134_n_so_slo		; Song.cls 267
-            ld a, (asm_8_134_n_so_vi)		; Song.cls 268
-            ld (hl), a		; Song.cls 269
-asm_8_134_n_so_nx2:     ret		; Song.cls 270
-asm_8_134_n_so_slo:     ld e, a                     ; HL = Slo + A [271]
-            ld d, 0		; Song.cls 272
-            ld hl, arr_song_slo		; Song.cls 273
-            add hl, de		; Song.cls 274
-asm_8_134_n_so_slx:     ret		; Song.cls 275
-asm_8_134_n_so_addr:    ld a, (asm_8_134_n_so_vi)               ; HL = the notes of slot so_vi [276]
-            add a, a		; Song.cls 277
-            ld e, a		; Song.cls 278
-            ld d, 0		; Song.cls 279
-            ld hl, arr_song_sbase		; Song.cls 280
-            add hl, de		; Song.cls 281
-            ld e, (hl)		; Song.cls 282
-            inc hl		; Song.cls 283
-            ld d, (hl)		; Song.cls 284
-            ld hl, arr_song_cn		; Song.cls 285
-            add hl, de		; Song.cls 286
-asm_8_134_n_so_adx:     ret		; Song.cls 287
-asm_8_134_n_so_p:       db 0		; Song.cls 288
-asm_8_134_n_so_st:      db 0		; Song.cls 289
-asm_8_134_n_so_vi:      db 0		; Song.cls 290
-asm_8_134_n_so_c:       db 0		; Song.cls 291
-asm_8_134_n_so_k0:      db 0		; Song.cls 292
-asm_8_134_n_so_k1:      db 0		; Song.cls 293
-asm_8_134_n_so_dir:     db 0		; Song.cls 294
-asm_8_134_n_so_pt:      db 0		; Song.cls 295
+            ld (hl), 0		; Song.cls 264
+            ld hl, arr_song_sst		; Song.cls 265
+            add hl, de		; Song.cls 266
+            ld a, (asm_8_137_n_so_st)		; Song.cls 267
+            ld (hl), a		; Song.cls 268
+            ld a, (asm_8_137_n_so_p)		; Song.cls 269
+            call asm_8_137_n_so_slo		; Song.cls 270
+            ld a, (asm_8_137_n_so_vi)		; Song.cls 271
+            ld (hl), a		; Song.cls 272
+asm_8_137_n_so_nx2:     ret		; Song.cls 273
+asm_8_137_n_so_slo:     ld e, a                     ; HL = Slo + A [274]
+            ld d, 0		; Song.cls 275
+            ld hl, arr_song_slo		; Song.cls 276
+            add hl, de		; Song.cls 277
+asm_8_137_n_so_slx:     ret		; Song.cls 278
+asm_8_137_n_so_addr:    ld a, (asm_8_137_n_so_vi)               ; HL = the notes of slot so_vi [279]
+            add a, a		; Song.cls 280
+            ld e, a		; Song.cls 281
+            ld d, 0		; Song.cls 282
+            ld hl, arr_song_sbase		; Song.cls 283
+            add hl, de		; Song.cls 284
+            ld e, (hl)		; Song.cls 285
+            inc hl		; Song.cls 286
+            ld d, (hl)		; Song.cls 287
+            ld hl, arr_song_cn		; Song.cls 288
+            add hl, de		; Song.cls 289
+asm_8_137_n_so_adx:     ret		; Song.cls 290
+asm_8_137_n_so_p:       db 0		; Song.cls 291
+asm_8_137_n_so_st:      db 0		; Song.cls 292
+asm_8_137_n_so_vi:      db 0		; Song.cls 293
+asm_8_137_n_so_c:       db 0		; Song.cls 294
+asm_8_137_n_so_k0:      db 0		; Song.cls 295
+asm_8_137_n_so_k1:      db 0		; Song.cls 296
+asm_8_137_n_so_dir:     db 0		; Song.cls 297
+asm_8_137_n_so_pt:      db 0		; Song.cls 298
 ; pattern A to the extra memory (B = 1) or from it (B = 0), from / to slot so_vi: 8 patterns in an 8K page (46-53), notes then instruments / volumes.
 ; The page is seen at #E000 (MMU slot 7: only the screen is there, and nothing that the interrupts use)
-asm_8_134_n_so_copy:    ld (asm_8_134_n_so_pt), a		; Song.cls 298
-            ld a, b		; Song.cls 299
-            ld (asm_8_134_n_so_dir), a		; Song.cls 300
-            ld a, (asm_8_134_n_so_pt)		; Song.cls 301
-            rrca		; Song.cls 302
-            rrca		; Song.cls 303
-            rrca		; Song.cls 304
-            and 7		; Song.cls 305
-            add a, 46		; Song.cls 306
-            call asm_8_134_n_so_mmu		; Song.cls 307
-            ld a, (asm_8_134_n_so_pt)               ; #E000 + (pattern And 7) * PCELL * 2 [308]
-            and 7		; Song.cls 309
-            ld b, a		; Song.cls 310
-            ld hl, #E000		; Song.cls 311
-            ld de, 384 * 2		; Song.cls 312
-            jr z, asm_8_134_n_so_c1		; Song.cls 313
-asm_8_134_n_so_c0:      add hl, de		; Song.cls 314
-            djnz asm_8_134_n_so_c0		; Song.cls 315
-asm_8_134_n_so_c1:      ex de, hl                   ; DE = there [316]
-            call asm_8_134_n_so_addr1               ; HL = the notes in the slot (DE kept) [317]
-            call asm_8_134_n_so_half		; Song.cls 318
-            ei                          ; let an interrupt in (the music) [319]
-            nop		; Song.cls 320
-            di		; Song.cls 321
-            push de		; Song.cls 322
-            ld de, arr_song_cx - arr_song_cn - 384		; Song.cls 323
-            add hl, de		; Song.cls 324
-            pop de		; Song.cls 325
-            call asm_8_134_n_so_half		; Song.cls 326
-            ld a, 11                    ; the screen back (page 11) [327]
-asm_8_134_n_so_mmu:     ld b, a                     ; MMU slot 7 = page A [328]
-            push bc		; Song.cls 329
-            ld bc, #243B		; Song.cls 330
-            ld a, #57		; Song.cls 331
-            out (c), a		; Song.cls 332
-            inc b		; Song.cls 333
-            pop af		; Song.cls 334
+asm_8_137_n_so_copy:    ld (asm_8_137_n_so_pt), a		; Song.cls 301
+            ld a, b		; Song.cls 302
+            ld (asm_8_137_n_so_dir), a		; Song.cls 303
+            ld a, (asm_8_137_n_so_pt)		; Song.cls 304
+            rrca		; Song.cls 305
+            rrca		; Song.cls 306
+            rrca		; Song.cls 307
+            and 7		; Song.cls 308
+            add a, 46		; Song.cls 309
+            call asm_8_137_n_so_mmu		; Song.cls 310
+            ld a, (asm_8_137_n_so_pt)               ; #E000 + (pattern And 7) * PCELL * 2 [311]
+            and 7		; Song.cls 312
+            ld b, a		; Song.cls 313
+            ld hl, #E000		; Song.cls 314
+            ld de, 384 * 2		; Song.cls 315
+            jr z, asm_8_137_n_so_c1		; Song.cls 316
+asm_8_137_n_so_c0:      add hl, de		; Song.cls 317
+            djnz asm_8_137_n_so_c0		; Song.cls 318
+asm_8_137_n_so_c1:      ex de, hl                   ; DE = there [319]
+            call asm_8_137_n_so_addr1               ; HL = the notes in the slot (DE kept) [320]
+            call asm_8_137_n_so_half		; Song.cls 321
+            ei                          ; let an interrupt in (the music) [322]
+            nop		; Song.cls 323
+            di		; Song.cls 324
+            push de		; Song.cls 325
+            ld de, arr_song_cx - arr_song_cn - 384		; Song.cls 326
+            add hl, de		; Song.cls 327
+            pop de		; Song.cls 328
+            call asm_8_137_n_so_half		; Song.cls 329
+            ld a, 11                    ; the screen back (page 11) [330]
+asm_8_137_n_so_mmu:     ld b, a                     ; MMU slot 7 = page A [331]
+            push bc		; Song.cls 332
+            ld bc, #243B		; Song.cls 333
+            ld a, #57		; Song.cls 334
             out (c), a		; Song.cls 335
-            dec b		; Song.cls 336
-            ld a, (ntc_zxsel)           ; the NextReg that was selected [337]
+            inc b		; Song.cls 336
+            pop af		; Song.cls 337
             out (c), a		; Song.cls 338
-asm_8_134_n_so_mmx:     ret		; Song.cls 339
-asm_8_134_n_so_addr1:   push de		; Song.cls 340
-            call asm_8_134_n_so_addr		; Song.cls 341
-            pop de		; Song.cls 342
-asm_8_134_n_so_ad1x:    ret		; Song.cls 343
-asm_8_134_n_so_half:    ld bc, 384              ; HL (slot) <-> DE (page): both move on by PCELL [344]
-            ld a, (asm_8_134_n_so_dir)		; Song.cls 345
-            or a		; Song.cls 346
-            jr z, asm_8_134_n_so_h1		; Song.cls 347
-            ldir		; Song.cls 348
-asm_8_134_n_so_hx1:     ret		; Song.cls 349
-asm_8_134_n_so_h1:      ex de, hl		; Song.cls 350
+            dec b		; Song.cls 339
+            ld a, (ntc_zxsel)           ; the NextReg that was selected [340]
+            out (c), a		; Song.cls 341
+asm_8_137_n_so_mmx:     ret		; Song.cls 342
+asm_8_137_n_so_addr1:   push de		; Song.cls 343
+            call asm_8_137_n_so_addr		; Song.cls 344
+            pop de		; Song.cls 345
+asm_8_137_n_so_ad1x:    ret		; Song.cls 346
+asm_8_137_n_so_half:    ld bc, 384              ; HL (slot) <-> DE (page): both move on by PCELL [347]
+            ld a, (asm_8_137_n_so_dir)		; Song.cls 348
+            or a		; Song.cls 349
+            jr z, asm_8_137_n_so_h1		; Song.cls 350
             ldir		; Song.cls 351
-            ex de, hl		; Song.cls 352
-asm_8_134_n_so_hx2:     ret		; Song.cls 353
-asm_8_134_n_so_over:		; Song.cls 354
+asm_8_137_n_so_hx1:     ret		; Song.cls 352
+asm_8_137_n_so_h1:      ex de, hl		; Song.cls 353
+            ldir		; Song.cls 354
+            ex de, hl		; Song.cls 355
+asm_8_137_n_so_hx2:     ret		; Song.cls 356
+asm_8_137_n_so_over:		; Song.cls 357
 			ret			; end of #asm
 
 fn_tables_init:		; sub init (asm keyword), Tables.cls line 12
@@ -11099,4283 +11166,4304 @@ fn_tables_init_tb_end:		; Tables.cls 57
 			ret			; end of #asm
 
 
-ntc_rg89_e:
-			IF ($ < 65536) && (ntc_rg90_e - ntc_rg90 + $ > 47616)	; fwdref-ok
-			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
-ntc_oom = 1		; (said once: the parts after this one reach it too)
-			ENDIF
-ntc_rg90:
-; ============================================================
-; Variables
-; ============================================================
-
 ntc_rg90_e:
 			IF ($ < 65536) && (ntc_rg91_e - ntc_rg91 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg91:
-var_emb:			dw 0
+; ============================================================
+; Variables
+; ============================================================
+
 ntc_rg91_e:
 			IF ($ < 65536) && (ntc_rg92_e - ntc_rg92 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg92:
-var_song_useembedded_useembedded:			dw 0
+var_emb:			dw 0
 ntc_rg92_e:
 			IF ($ < 65536) && (ntc_rg93_e - ntc_rg93 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg93:
-p_chips_init_rs:			dw 0
+var_song_useembedded_useembedded:			dw 0
 ntc_rg93_e:
 			IF ($ < 65536) && (ntc_rg94_e - ntc_rg94 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg94:
-var_chips_haveay:			dw 0
+p_chips_init_rs:			dw 0
 ntc_rg94_e:
 			IF ($ < 65536) && (ntc_rg95_e - ntc_rg95 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg95:
-var_chips_havesid:			dw 0
+var_chips_haveay:			dw 0
 ntc_rg95_e:
 			IF ($ < 65536) && (ntc_rg96_e - ntc_rg96 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg96:
-p_chips_toggleplaycity_rs:			dw 0
+var_chips_havesid:			dw 0
 ntc_rg96_e:
 			IF ($ < 65536) && (ntc_rg97_e - ntc_rg97 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg97:
-p_chips_silence_rs:			dw 0
+p_chips_toggleplaycity_rs:			dw 0
 ntc_rg97_e:
 			IF ($ < 65536) && (ntc_rg98_e - ntc_rg98 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg98:
-var_chips_silence_i:			dw 0
+p_chips_silence_rs:			dw 0
 ntc_rg98_e:
 			IF ($ < 65536) && (ntc_rg99_e - ntc_rg99 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg99:
-var_chips_spsv:			dw 0
+var_chips_silence_i:			dw 0
 ntc_rg99_e:
 			IF ($ < 65536) && (ntc_rg100_e - ntc_rg100 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg100:
-p_filesystem_doscall_rs:			dw 0
+var_chips_spsv:			dw 0
 ntc_rg100_e:
 			IF ($ < 65536) && (ntc_rg101_e - ntc_rg101 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg101:
-var_filesystem_doscall_hook:			dw 0, 0, 0, 0, 0		; parameters, one block
+p_filesystem_doscall_rs:			dw 0
 ntc_rg101_e:
 			IF ($ < 65536) && (ntc_rg102_e - ntc_rg102 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg102:
-var_filesystem_doscall_doscall:			dw 0
+var_filesystem_doscall_hook:			dw 0, 0, 0, 0, 0		; parameters, one block
 ntc_rg102_e:
 			IF ($ < 65536) && (ntc_rg103_e - ntc_rg103 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg103:
-var_filesystem_hlv:			dw 0
+var_filesystem_doscall_doscall:			dw 0
 ntc_rg103_e:
 			IF ($ < 65536) && (ntc_rg104_e - ntc_rg104 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg104:
-var_filesystem_lreg:			dw 0
+var_filesystem_hlv:			dw 0
 ntc_rg104_e:
 			IF ($ < 65536) && (ntc_rg105_e - ntc_rg105 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg105:
-var_filesystem_ready:			dw 0
+var_filesystem_lreg:			dw 0
 ntc_rg105_e:
 			IF ($ < 65536) && (ntc_rg106_e - ntc_rg106 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg106:
-var_filesystem_bcr:			dw 0
+var_filesystem_ready:			dw 0
 ntc_rg106_e:
 			IF ($ < 65536) && (ntc_rg107_e - ntc_rg107 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg107:
-var_filesystem_der:			dw 0
+var_filesystem_bcr:			dw 0
 ntc_rg107_e:
 			IF ($ < 65536) && (ntc_rg108_e - ntc_rg108 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg108:
-var_filesystem_lasterror:			dw 0
+var_filesystem_der:			dw 0
 ntc_rg108_e:
 			IF ($ < 65536) && (ntc_rg109_e - ntc_rg109 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg109:
-p_filesystem_firstuse_rs:			dw 0
+var_filesystem_lasterror:			dw 0
 ntc_rg109_e:
 			IF ($ < 65536) && (ntc_rg110_e - ntc_rg110 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg110:
-var_filesystem_firstuse_a:			dw 0
+p_filesystem_firstuse_rs:			dw 0
 ntc_rg110_e:
 			IF ($ < 65536) && (ntc_rg111_e - ntc_rg111 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg111:
-var_filesystem_inited:			dw 0
+var_filesystem_firstuse_a:			dw 0
 ntc_rg111_e:
 			IF ($ < 65536) && (ntc_rg112_e - ntc_rg112 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg112:
-var_filesystem_drv:			dw 0
+var_filesystem_inited:			dw 0
 ntc_rg112_e:
 			IF ($ < 65536) && (ntc_rg113_e - ntc_rg113 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg113:
-var_filesystem_drvcode:			dw 0
+var_filesystem_drv:			dw 0
 ntc_rg113_e:
 			IF ($ < 65536) && (ntc_rg114_e - ntc_rg114 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg114:
-			db 64			; capacity
-var_filesystem_nm:			ds 65
+var_filesystem_drvcode:			dw 0
 ntc_rg114_e:
 			IF ($ < 65536) && (ntc_rg115_e - ntc_rg115 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg115:
-p_filesystem_copy_rs:			dw 0
+			db 64			; capacity
+var_filesystem_nm:			ds 65
 ntc_rg115_e:
 			IF ($ < 65536) && (ntc_rg116_e - ntc_rg116 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg116:
-var_filesystem_copy_src:			dw 0, 0, 0		; parameters, one block
+p_filesystem_copy_rs:			dw 0
 ntc_rg116_e:
 			IF ($ < 65536) && (ntc_rg117_e - ntc_rg117 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg117:
-p_filesystem_namez_rs:			dw 0
+var_filesystem_copy_src:			dw 0, 0, 0		; parameters, one block
 ntc_rg117_e:
 			IF ($ < 65536) && (ntc_rg118_e - ntc_rg118 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg118:
-			db 255			; capacity
-var_filesystem_namez_name:			ds 256
+p_filesystem_namez_rs:			dw 0
 ntc_rg118_e:
 			IF ($ < 65536) && (ntc_rg119_e - ntc_rg119 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg119:
-var_filesystem_namez_namez:			dw 0
+			db 255			; capacity
+var_filesystem_namez_name:			ds 256
 ntc_rg119_e:
 			IF ($ < 65536) && (ntc_rg120_e - ntc_rg120 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg120:
-p_filesystem_open_rs:			dw 0
+var_filesystem_namez_namez:			dw 0
 ntc_rg120_e:
 			IF ($ < 65536) && (ntc_rg121_e - ntc_rg121 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg121:
-var_filesystem_open_mode:			dw 0
+p_filesystem_open_rs:			dw 0
 ntc_rg121_e:
 			IF ($ < 65536) && (ntc_rg122_e - ntc_rg122 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg122:
-			db 255			; capacity
-var_filesystem_open_name:			ds 256
+var_filesystem_open_mode:			dw 0
 ntc_rg122_e:
 			IF ($ < 65536) && (ntc_rg123_e - ntc_rg123 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg123:
-var_filesystem_open_open:			dw 0
+			db 255			; capacity
+var_filesystem_open_name:			ds 256
 ntc_rg123_e:
 			IF ($ < 65536) && (ntc_rg124_e - ntc_rg124 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg124:
-var_filesystem_open_m:			dw 0
+var_filesystem_open_open:			dw 0
 ntc_rg124_e:
 			IF ($ < 65536) && (ntc_rg125_e - ntc_rg125 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg125:
-var_filesystem_open_a:			dw 0
+var_filesystem_open_m:			dw 0
 ntc_rg125_e:
 			IF ($ < 65536) && (ntc_rg126_e - ntc_rg126 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg126:
-p_filesystem_close_rs:			dw 0
+var_filesystem_open_a:			dw 0
 ntc_rg126_e:
 			IF ($ < 65536) && (ntc_rg127_e - ntc_rg127 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg127:
-var_filesystem_close_h:			dw 0
+p_filesystem_close_rs:			dw 0
 ntc_rg127_e:
 			IF ($ < 65536) && (ntc_rg128_e - ntc_rg128 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg128:
-var_filesystem_close_close:			dw 0
+var_filesystem_close_h:			dw 0
 ntc_rg128_e:
 			IF ($ < 65536) && (ntc_rg129_e - ntc_rg129 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg129:
-p_filesystem_read_rs:			dw 0
+var_filesystem_close_close:			dw 0
 ntc_rg129_e:
 			IF ($ < 65536) && (ntc_rg130_e - ntc_rg130 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg130:
-var_filesystem_read_h:			dw 0, 0, 0		; parameters, one block
+p_filesystem_read_rs:			dw 0
 ntc_rg130_e:
 			IF ($ < 65536) && (ntc_rg131_e - ntc_rg131 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg131:
-var_filesystem_read_read:			dw 0
+var_filesystem_read_h:			dw 0, 0, 0		; parameters, one block
 ntc_rg131_e:
 			IF ($ < 65536) && (ntc_rg132_e - ntc_rg132 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg132:
-var_filesystem_read_got:			dw 0
+var_filesystem_read_read:			dw 0
 ntc_rg132_e:
 			IF ($ < 65536) && (ntc_rg133_e - ntc_rg133 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg133:
-var_filesystem_read_n:			dw 0
+var_filesystem_read_got:			dw 0
 ntc_rg133_e:
 			IF ($ < 65536) && (ntc_rg134_e - ntc_rg134 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg134:
-var_filesystem_read_want:			dw 0
+var_filesystem_read_n:			dw 0
 ntc_rg134_e:
 			IF ($ < 65536) && (ntc_rg135_e - ntc_rg135 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg135:
-p_filesystem_write_rs:			dw 0
+var_filesystem_read_want:			dw 0
 ntc_rg135_e:
 			IF ($ < 65536) && (ntc_rg136_e - ntc_rg136 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg136:
-var_filesystem_write_h:			dw 0, 0, 0		; parameters, one block
+p_filesystem_write_rs:			dw 0
 ntc_rg136_e:
 			IF ($ < 65536) && (ntc_rg137_e - ntc_rg137 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg137:
-var_filesystem_write_write:			dw 0
+var_filesystem_write_h:			dw 0, 0, 0		; parameters, one block
 ntc_rg137_e:
 			IF ($ < 65536) && (ntc_rg138_e - ntc_rg138 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg138:
-var_filesystem_write_done:			dw 0
+var_filesystem_write_write:			dw 0
 ntc_rg138_e:
 			IF ($ < 65536) && (ntc_rg139_e - ntc_rg139 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg139:
-var_filesystem_write_n:			dw 0
+var_filesystem_write_done:			dw 0
 ntc_rg139_e:
 			IF ($ < 65536) && (ntc_rg140_e - ntc_rg140 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg140:
-var_filesystem_write_want:			dw 0
+var_filesystem_write_n:			dw 0
 ntc_rg140_e:
 			IF ($ < 65536) && (ntc_rg141_e - ntc_rg141 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg141:
-p_kbd_init_rs:			dw 0
+var_filesystem_write_want:			dw 0
 ntc_rg141_e:
 			IF ($ < 65536) && (ntc_rg142_e - ntc_rg142 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg142:
-var_kbd_init_i:			dw 0
+p_kbd_init_rs:			dw 0
 ntc_rg142_e:
 			IF ($ < 65536) && (ntc_rg143_e - ntc_rg143 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg143:
-p_kbd_mk_rs:			dw 0
+var_kbd_init_i:			dw 0
 ntc_rg143_e:
 			IF ($ < 65536) && (ntc_rg144_e - ntc_rg144 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg144:
-var_kbd_mk_cpc:			dw 0, 0, 0		; parameters, one block
+p_kbd_mk_rs:			dw 0
 ntc_rg144_e:
 			IF ($ < 65536) && (ntc_rg145_e - ntc_rg145 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg145:
-var_kbd_ixs:			dw 0
+var_kbd_mk_cpc:			dw 0, 0, 0		; parameters, one block
 ntc_rg145_e:
 			IF ($ < 65536) && (ntc_rg146_e - ntc_rg146 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg146:
-var_kbd_iys:			dw 0
+var_kbd_ixs:			dw 0
 ntc_rg146_e:
 			IF ($ < 65536) && (ntc_rg147_e - ntc_rg147 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg147:
-var_kbd_tmp:			dw 0
+var_kbd_iys:			dw 0
 ntc_rg147_e:
 			IF ($ < 65536) && (ntc_rg148_e - ntc_rg148 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg148:
-var_kbd_lns:			dw 0
+var_kbd_tmp:			dw 0
 ntc_rg148_e:
 			IF ($ < 65536) && (ntc_rg149_e - ntc_rg149 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg149:
-p_player_init_rs:			dw 0
+var_kbd_lns:			dw 0
 ntc_rg149_e:
 			IF ($ < 65536) && (ntc_rg150_e - ntc_rg150 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg150:
-var_player_init_i:			dw 0
+p_player_init_rs:			dw 0
 ntc_rg150_e:
 			IF ($ < 65536) && (ntc_rg151_e - ntc_rg151 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg151:
-var_player_init_c:			dw 0
+var_player_init_i:			dw 0
 ntc_rg151_e:
 			IF ($ < 65536) && (ntc_rg152_e - ntc_rg152 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg152:
-var_player_playing:			dw 0
+var_player_init_c:			dw 0
 ntc_rg152_e:
 			IF ($ < 65536) && (ntc_rg153_e - ntc_rg153 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg153:
-var_player_looppat:			dw 0
+var_player_playing:			dw 0
 ntc_rg153_e:
 			IF ($ < 65536) && (ntc_rg154_e - ntc_rg154 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg154:
-var_player_pos:			dw 0
+var_player_looppat:			dw 0
 ntc_rg154_e:
 			IF ($ < 65536) && (ntc_rg155_e - ntc_rg155 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg155:
-var_player_row:			dw 0
+var_player_pos:			dw 0
 ntc_rg155_e:
 			IF ($ < 65536) && (ntc_rg156_e - ntc_rg156 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg156:
-var_player_ticks:			dw 0
+var_player_row:			dw 0
 ntc_rg156_e:
 			IF ($ < 65536) && (ntc_rg157_e - ntc_rg157 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg157:
-var_player_rowoff:			dw 0
+var_player_ticks:			dw 0
 ntc_rg157_e:
 			IF ($ < 65536) && (ntc_rg158_e - ntc_rg158 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg158:
-var_player_started:			dw 0
+var_player_rowoff:			dw 0
 ntc_rg158_e:
 			IF ($ < 65536) && (ntc_rg159_e - ntc_rg159 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg159:
-p_player_play_rs:			dw 0
+var_player_started:			dw 0
 ntc_rg159_e:
 			IF ($ < 65536) && (ntc_rg160_e - ntc_rg160 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg160:
-var_player_play_p:			dw 0, 0		; parameters, one block
+p_player_play_rs:			dw 0
 ntc_rg160_e:
 			IF ($ < 65536) && (ntc_rg161_e - ntc_rg161 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg161:
-var_song_speed:			dw 0
+var_player_play_p:			dw 0, 0		; parameters, one block
 ntc_rg161_e:
 			IF ($ < 65536) && (ntc_rg162_e - ntc_rg162 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg162:
-var_player_first:			dw 0
+var_player_playpos:			dw 0
 ntc_rg162_e:
 			IF ($ < 65536) && (ntc_rg163_e - ntc_rg163 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg163:
-p_player_stop_rs:			dw 0
+var_song_speed:			dw 0
 ntc_rg163_e:
 			IF ($ < 65536) && (ntc_rg164_e - ntc_rg164 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg164:
-var_player_stop_v:			dw 0
+var_player_first:			dw 0
 ntc_rg164_e:
 			IF ($ < 65536) && (ntc_rg165_e - ntc_rg165 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg165:
-p_player_noteon_rs:			dw 0
+p_player_stop_rs:			dw 0
 ntc_rg165_e:
 			IF ($ < 65536) && (ntc_rg166_e - ntc_rg166 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg166:
-var_player_noteon_v:			dw 0, 0, 0		; parameters, one block
+var_player_stop_v:			dw 0
 ntc_rg166_e:
 			IF ($ < 65536) && (ntc_rg167_e - ntc_rg167 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg167:
-p_player_noteoff_rs:			dw 0
+var_player_ended:			dw 0
 ntc_rg167_e:
 			IF ($ < 65536) && (ntc_rg168_e - ntc_rg168 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg168:
-var_player_noteoff_v:			dw 0
+p_player_noteon_rs:			dw 0
 ntc_rg168_e:
 			IF ($ < 65536) && (ntc_rg169_e - ntc_rg169 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg169:
-var_player_spsave:			dw 0
+var_player_noteon_v:			dw 0, 0, 0		; parameters, one block
 ntc_rg169_e:
 			IF ($ < 65536) && (ntc_rg170_e - ntc_rg170 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg170:
-p_player_tick_rs:			dw 0
+p_player_noteoff_rs:			dw 0
 ntc_rg170_e:
 			IF ($ < 65536) && (ntc_rg171_e - ntc_rg171 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg171:
-var_player_tcount:			dw 0
+var_player_noteoff_v:			dw 0
 ntc_rg171_e:
 			IF ($ < 65536) && (ntc_rg172_e - ntc_rg172 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg172:
-p_player_noteona_rs:			dw 0
+var_player_spsave:			dw 0
 ntc_rg172_e:
 			IF ($ < 65536) && (ntc_rg173_e - ntc_rg173 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg173:
-var_player_noteona_v:			dw 0, 0, 0		; parameters, one block
+p_player_tick_rs:			dw 0
 ntc_rg173_e:
 			IF ($ < 65536) && (ntc_rg174_e - ntc_rg174 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg174:
-var_player_cv:			dw 0
+var_player_tcount:			dw 0
 ntc_rg174_e:
 			IF ($ < 65536) && (ntc_rg175_e - ntc_rg175 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg175:
-var_player_pnote:			dw 0
+p_player_noteona_rs:			dw 0
 ntc_rg175_e:
 			IF ($ < 65536) && (ntc_rg176_e - ntc_rg176 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg176:
-var_player_pins:			dw 0
+var_player_noteona_v:			dw 0, 0, 0		; parameters, one block
 ntc_rg176_e:
 			IF ($ < 65536) && (ntc_rg177_e - ntc_rg177 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg177:
-var_player_pvol:			dw 0
+var_player_cv:			dw 0
 ntc_rg177_e:
 			IF ($ < 65536) && (ntc_rg178_e - ntc_rg178 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg178:
-var_player_pvend:			dw 0
+var_player_pnote:			dw 0
 ntc_rg178_e:
 			IF ($ < 65536) && (ntc_rg179_e - ntc_rg179 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg179:
-var_player_stg:			dw 0
+var_player_pins:			dw 0
 ntc_rg179_e:
 			IF ($ < 65536) && (ntc_rg180_e - ntc_rg180 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg180:
-var_player_lvl:			dw 0
+var_player_pvol:			dw 0
 ntc_rg180_e:
 			IF ($ < 65536) && (ntc_rg181_e - ntc_rg181 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg181:
-var_player_nn:			dw 0
+var_player_pvend:			dw 0
 ntc_rg181_e:
 			IF ($ < 65536) && (ntc_rg182_e - ntc_rg182 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg182:
-var_player_tt:			dw 0
+var_player_stg:			dw 0
 ntc_rg182_e:
 			IF ($ < 65536) && (ntc_rg183_e - ntc_rg183 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg183:
-var_player_tmpm:			dw 0
+var_player_lvl:			dw 0
 ntc_rg183_e:
 			IF ($ < 65536) && (ntc_rg184_e - ntc_rg184 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg184:
-var_player_ssign:			dw 0
+var_player_nn:			dw 0
 ntc_rg184_e:
 			IF ($ < 65536) && (ntc_rg185_e - ntc_rg185 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg185:
-p_player_engine_rs:			dw 0
+var_player_tt:			dw 0
 ntc_rg185_e:
 			IF ($ < 65536) && (ntc_rg186_e - ntc_rg186 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg186:
-var_song_ordlen:			dw 0
+var_player_tmpm:			dw 0
 ntc_rg186_e:
 			IF ($ < 65536) && (ntc_rg187_e - ntc_rg187 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg187:
-var_player_espv:			dw 0
+var_player_ssign:			dw 0
 ntc_rg187_e:
 			IF ($ < 65536) && (ntc_rg188_e - ntc_rg188 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg188:
-var_player_pph:			dw 0
+p_player_engine_rs:			dw 0
 ntc_rg188_e:
 			IF ($ < 65536) && (ntc_rg189_e - ntc_rg189 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg189:
-var_player_frames:			dw 0
+var_song_ordlen:			dw 0
 ntc_rg189_e:
 			IF ($ < 65536) && (ntc_rg190_e - ntc_rg190 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg190:
-var_player_oldv:			dw 0
+var_player_espv:			dw 0
 ntc_rg190_e:
 			IF ($ < 65536) && (ntc_rg191_e - ntc_rg191 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg191:
-p_player_irqon_rs:			dw 0
+var_player_pph:			dw 0
 ntc_rg191_e:
 			IF ($ < 65536) && (ntc_rg192_e - ntc_rg192 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg192:
-var_player_irq:			dw 0
+var_player_frames:			dw 0
 ntc_rg192_e:
 			IF ($ < 65536) && (ntc_rg193_e - ntc_rg193 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg193:
-p_player_filebegin_rs:			dw 0
+var_player_oldv:			dw 0
 ntc_rg193_e:
 			IF ($ < 65536) && (ntc_rg194_e - ntc_rg194 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg194:
-p_player_fileend_rs:			dw 0
+p_player_irqon_rs:			dw 0
 ntc_rg194_e:
 			IF ($ < 65536) && (ntc_rg195_e - ntc_rg195 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg195:
-p_player_irqoff_rs:			dw 0
+var_player_irq:			dw 0
 ntc_rg195_e:
 			IF ($ < 65536) && (ntc_rg196_e - ntc_rg196 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg196:
-var_player_prl:			dw 0
+p_player_filebegin_rs:			dw 0
 ntc_rg196_e:
 			IF ($ < 65536) && (ntc_rg197_e - ntc_rg197 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg197:
-p_screen_font_rs:			dw 0
+p_player_fileend_rs:			dw 0
 ntc_rg197_e:
 			IF ($ < 65536) && (ntc_rg198_e - ntc_rg198 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg198:
-var_screen_font_c:			dw 0
+p_player_irqoff_rs:			dw 0
 ntc_rg198_e:
 			IF ($ < 65536) && (ntc_rg199_e - ntc_rg199 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg199:
-var_screen_font_r:			dw 0
+var_player_prl:			dw 0
 ntc_rg199_e:
 			IF ($ < 65536) && (ntc_rg200_e - ntc_rg200 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg200:
-var_screen_font_k:			dw 0
+p_screen_font_rs:			dw 0
 ntc_rg200_e:
 			IF ($ < 65536) && (ntc_rg201_e - ntc_rg201 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg201:
-var_screen_font_f:			dw 0
+var_screen_font_c:			dw 0
 ntc_rg201_e:
 			IF ($ < 65536) && (ntc_rg202_e - ntc_rg202 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg202:
-var_screen_font_b:			dw 0
+var_screen_font_r:			dw 0
 ntc_rg202_e:
 			IF ($ < 65536) && (ntc_rg203_e - ntc_rg203 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg203:
-for89_l:			dw 0
+var_screen_font_k:			dw 0
 ntc_rg203_e:
 			IF ($ < 65536) && (ntc_rg204_e - ntc_rg204 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg204:
-var_screen_tx:			dw 0
+var_screen_font_f:			dw 0
 ntc_rg204_e:
 			IF ($ < 65536) && (ntc_rg205_e - ntc_rg205 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg205:
-var_screen_ty:			dw 0
+var_screen_font_b:			dw 0
 ntc_rg205_e:
 			IF ($ < 65536) && (ntc_rg206_e - ntc_rg206 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg206:
-var_screen_tp:			dw 0
+for89_l:			dw 0
 ntc_rg206_e:
 			IF ($ < 65536) && (ntc_rg207_e - ntc_rg207 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg207:
-var_screen_ta:			dw 0
+var_screen_tx:			dw 0
 ntc_rg207_e:
 			IF ($ < 65536) && (ntc_rg208_e - ntc_rg208 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg208:
-p_screen_grid_rs:			dw 0
+var_screen_ty:			dw 0
 ntc_rg208_e:
 			IF ($ < 65536) && (ntc_rg209_e - ntc_rg209 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg209:
-var_screen_grid_base:			dw 0, 0, 0, 0, 0		; parameters, one block
+var_screen_tp:			dw 0
 ntc_rg209_e:
 			IF ($ < 65536) && (ntc_rg210_e - ntc_rg210 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg210:
-var_screen_spsave:			dw 0
+var_screen_ta:			dw 0
 ntc_rg210_e:
 			IF ($ < 65536) && (ntc_rg211_e - ntc_rg211 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg211:
-var_screen_grn:			dw 0
+p_screen_grid_rs:			dw 0
 ntc_rg211_e:
 			IF ($ < 65536) && (ntc_rg212_e - ntc_rg212 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg212:
-var_screen_grr:			dw 0
+var_screen_grid_base:			dw 0, 0, 0, 0, 0		; parameters, one block
 ntc_rg212_e:
 			IF ($ < 65536) && (ntc_rg213_e - ntc_rg213 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg213:
-var_screen_grix:			dw 0
+var_screen_spsave:			dw 0
 ntc_rg213_e:
 			IF ($ < 65536) && (ntc_rg214_e - ntc_rg214 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg214:
-var_screen_drawn:			dw 0
+var_screen_grn:			dw 0
 ntc_rg214_e:
 			IF ($ < 65536) && (ntc_rg215_e - ntc_rg215 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg215:
-var_screen_fr0:			dw 0
+var_screen_grr:			dw 0
 ntc_rg215_e:
 			IF ($ < 65536) && (ntc_rg216_e - ntc_rg216 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg216:
-var_screen_ro0:			dw 0
+var_screen_grix:			dw 0
 ntc_rg216_e:
 			IF ($ < 65536) && (ntc_rg217_e - ntc_rg217 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg217:
-var_screen_gcur:			dw 0
+var_screen_drawn:			dw 0
 ntc_rg217_e:
 			IF ($ < 65536) && (ntc_rg218_e - ntc_rg218 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg218:
-var_screen_scrr:			dw 0
+var_screen_fr0:			dw 0
 ntc_rg218_e:
 			IF ($ < 65536) && (ntc_rg219_e - ntc_rg219 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg219:
-var_screen_nv:			dw 0
+var_screen_ro0:			dw 0
 ntc_rg219_e:
 			IF ($ < 65536) && (ntc_rg220_e - ntc_rg220 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg220:
-var_screen_grt:			dw 0
+var_screen_gcur:			dw 0
 ntc_rg220_e:
 			IF ($ < 65536) && (ntc_rg221_e - ntc_rg221 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg221:
-var_screen_slice:			dw 0
+var_screen_scrr:			dw 0
 ntc_rg221_e:
 			IF ($ < 65536) && (ntc_rg222_e - ntc_rg222 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg222:
-var_screen_cmp:			dw 0
+var_screen_nv:			dw 0
 ntc_rg222_e:
 			IF ($ < 65536) && (ntc_rg223_e - ntc_rg223 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg223:
-p_screen_meterinit_rs:			dw 0
+var_screen_grt:			dw 0
 ntc_rg223_e:
 			IF ($ < 65536) && (ntc_rg224_e - ntc_rg224 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg224:
-var_screen_meterinit_w:			dw 0
+var_screen_slice:			dw 0
 ntc_rg224_e:
 			IF ($ < 65536) && (ntc_rg225_e - ntc_rg225 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg225:
-var_screen_meterinit_i:			dw 0
+var_screen_cmp:			dw 0
 ntc_rg225_e:
 			IF ($ < 65536) && (ntc_rg226_e - ntc_rg226 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg226:
-var_screen_mw:			dw 0
+p_screen_meterinit_rs:			dw 0
 ntc_rg226_e:
 			IF ($ < 65536) && (ntc_rg227_e - ntc_rg227 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg227:
-p_screen_bar_rs:			dw 0
+var_screen_meterinit_w:			dw 0
 ntc_rg227_e:
 			IF ($ < 65536) && (ntc_rg228_e - ntc_rg228 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg228:
-var_screen_bar_x:			dw 0, 0, 0, 0, 0		; parameters, one block
+var_screen_meterinit_i:			dw 0
 ntc_rg228_e:
 			IF ($ < 65536) && (ntc_rg229_e - ntc_rg229 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg229:
-p_sid_start_rs:			dw 0
+var_screen_mw:			dw 0
 ntc_rg229_e:
 			IF ($ < 65536) && (ntc_rg230_e - ntc_rg230 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg230:
-var_sid_spsv:			dw 0
+p_screen_bar_rs:			dw 0
 ntc_rg230_e:
 			IF ($ < 65536) && (ntc_rg231_e - ntc_rg231 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg231:
-p_song_applyhdr_rs:			dw 0
+var_screen_bar_x:			dw 0, 0, 0, 0, 0		; parameters, one block
 ntc_rg231_e:
 			IF ($ < 65536) && (ntc_rg232_e - ntc_rg232 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg232:
-var_song_applyhdr_applyhdr:			dw 0
+p_sid_start_rs:			dw 0
 ntc_rg232_e:
 			IF ($ < 65536) && (ntc_rg233_e - ntc_rg233 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg233:
-var_song_applyhdr_i:			dw 0
+var_sid_spsv:			dw 0
 ntc_rg233_e:
 			IF ($ < 65536) && (ntc_rg234_e - ntc_rg234 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg234:
-			db 24			; capacity
-var_song_title:			ds 25
+p_song_applyhdr_rs:			dw 0
 ntc_rg234_e:
 			IF ($ < 65536) && (ntc_rg235_e - ntc_rg235 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg235:
-for94_l:			dw 0
+var_song_applyhdr_applyhdr:			dw 0
 ntc_rg235_e:
 			IF ($ < 65536) && (ntc_rg236_e - ntc_rg236 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg236:
-p_song_useembedded_rs:			dw 0
+var_song_applyhdr_i:			dw 0
 ntc_rg236_e:
 			IF ($ < 65536) && (ntc_rg237_e - ntc_rg237 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg237:
-var_song_useembedded_i:			dw 0
+			db 24			; capacity
+var_song_title:			ds 25
 ntc_rg237_e:
 			IF ($ < 65536) && (ntc_rg238_e - ntc_rg238 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg238:
-p_song_setup_rs:			dw 0
+for94_l:			dw 0
 ntc_rg238_e:
 			IF ($ < 65536) && (ntc_rg239_e - ntc_rg239 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg239:
-var_song_setup_i:			dw 0
+p_song_useembedded_rs:			dw 0
 ntc_rg239_e:
 			IF ($ < 65536) && (ntc_rg240_e - ntc_rg240 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg240:
-var_song_skeep:			dw 0
+var_song_useembedded_i:			dw 0
 ntc_rg240_e:
 			IF ($ < 65536) && (ntc_rg241_e - ntc_rg241 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg241:
-p_song_slot_rs:			dw 0
+p_song_setup_rs:			dw 0
 ntc_rg241_e:
 			IF ($ < 65536) && (ntc_rg242_e - ntc_rg242 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg242:
-var_song_slot_p:			dw 0
+var_song_setup_i:			dw 0
 ntc_rg242_e:
 			IF ($ < 65536) && (ntc_rg243_e - ntc_rg243 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg243:
-var_song_slot_slot:			dw 0
+var_song_skeep:			dw 0
 ntc_rg243_e:
 			IF ($ < 65536) && (ntc_rg244_e - ntc_rg244 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg244:
-p_song_edited_rs:			dw 0
+p_song_slot_rs:			dw 0
 ntc_rg244_e:
 			IF ($ < 65536) && (ntc_rg245_e - ntc_rg245 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg245:
-var_song_edited_p:			dw 0
+var_song_slot_p:			dw 0
 ntc_rg245_e:
 			IF ($ < 65536) && (ntc_rg246_e - ntc_rg246 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg246:
-var_song_spv:			dw 0
+var_song_slot_slot:			dw 0
 ntc_rg246_e:
 			IF ($ < 65536) && (ntc_rg247_e - ntc_rg247 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg247:
-p_song_need_rs:			dw 0
+p_song_edited_rs:			dw 0
 ntc_rg247_e:
 			IF ($ < 65536) && (ntc_rg248_e - ntc_rg248 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg248:
-var_song_need_p:			dw 0
+var_song_edited_p:			dw 0
 ntc_rg248_e:
 			IF ($ < 65536) && (ntc_rg249_e - ntc_rg249 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg249:
-p_song_clear_rs:			dw 0
+var_song_spv:			dw 0
 ntc_rg249_e:
 			IF ($ < 65536) && (ntc_rg250_e - ntc_rg250 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg250:
-var_song_clear_i:			dw 0
+p_song_need_rs:			dw 0
 ntc_rg250_e:
 			IF ($ < 65536) && (ntc_rg251_e - ntc_rg251 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg251:
-p_song_defaults_rs:			dw 0
+var_song_need_p:			dw 0
 ntc_rg251_e:
 			IF ($ < 65536) && (ntc_rg252_e - ntc_rg252 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg252:
-var_song_defaults_i:			dw 0
+p_song_clear_rs:			dw 0
 ntc_rg252_e:
 			IF ($ < 65536) && (ntc_rg253_e - ntc_rg253 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg253:
-p_song_define_rs:			dw 0
+var_song_clear_i:			dw 0
 ntc_rg253_e:
 			IF ($ < 65536) && (ntc_rg254_e - ntc_rg254 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg254:
-var_song_define_n:			dw 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0		; parameters, one block
+p_song_defaults_rs:			dw 0
 ntc_rg254_e:
 			IF ($ < 65536) && (ntc_rg255_e - ntc_rg255 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg255:
-var_song_define_b:			dw 0
+var_song_defaults_i:			dw 0
 ntc_rg255_e:
 			IF ($ < 65536) && (ntc_rg256_e - ntc_rg256 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg256:
-p_song_demo_rs:			dw 0
+p_song_define_rs:			dw 0
 ntc_rg256_e:
 			IF ($ < 65536) && (ntc_rg257_e - ntc_rg257 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg257:
-var_song_demo_r:			dw 0
+var_song_define_n:			dw 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0		; parameters, one block
 ntc_rg257_e:
 			IF ($ < 65536) && (ntc_rg258_e - ntc_rg258 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg258:
-var_song_demo_c:			dw 0
+var_song_define_b:			dw 0
 ntc_rg258_e:
 			IF ($ < 65536) && (ntc_rg259_e - ntc_rg259 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg259:
-var_song_demo_p:			dw 0
+p_song_demo_rs:			dw 0
 ntc_rg259_e:
 			IF ($ < 65536) && (ntc_rg260_e - ntc_rg260 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg260:
-var_song_demo_k:			dw 0
+var_song_demo_r:			dw 0
 ntc_rg260_e:
 			IF ($ < 65536) && (ntc_rg261_e - ntc_rg261 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg261:
-p_song_put_rs:			dw 0
+var_song_demo_c:			dw 0
 ntc_rg261_e:
 			IF ($ < 65536) && (ntc_rg262_e - ntc_rg262 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg262:
-var_song_put_p:			dw 0, 0, 0, 0, 0, 0		; parameters, one block
+var_song_demo_p:			dw 0
 ntc_rg262_e:
 			IF ($ < 65536) && (ntc_rg263_e - ntc_rg263 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg263:
-var_song_put_ix:			dw 0
+var_song_demo_k:			dw 0
 ntc_rg263_e:
 			IF ($ < 65536) && (ntc_rg264_e - ntc_rg264 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg264:
-p_song_count_rs:			dw 0
+p_song_put_rs:			dw 0
 ntc_rg264_e:
 			IF ($ < 65536) && (ntc_rg265_e - ntc_rg265 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg265:
-var_song_count_count:			dw 0
+var_song_put_p:			dw 0, 0, 0, 0, 0, 0		; parameters, one block
 ntc_rg265_e:
 			IF ($ < 65536) && (ntc_rg266_e - ntc_rg266 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg266:
-var_song_count_i:			dw 0
+var_song_put_ix:			dw 0
 ntc_rg266_e:
 			IF ($ < 65536) && (ntc_rg267_e - ntc_rg267 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg267:
-var_song_count_n:			dw 0
+p_song_count_rs:			dw 0
 ntc_rg267_e:
 			IF ($ < 65536) && (ntc_rg268_e - ntc_rg268 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg268:
-for106_l:			dw 0
+var_song_count_count:			dw 0
 ntc_rg268_e:
 			IF ($ < 65536) && (ntc_rg269_e - ntc_rg269 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg269:
-p_song_save_rs:			dw 0
+var_song_count_i:			dw 0
 ntc_rg269_e:
 			IF ($ < 65536) && (ntc_rg270_e - ntc_rg270 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg270:
-			db 12			; capacity
-var_song_save_name:			ds 13
+var_song_count_n:			dw 0
 ntc_rg270_e:
 			IF ($ < 65536) && (ntc_rg271_e - ntc_rg271 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg271:
-var_song_save_save:			dw 0
+for106_l:			dw 0
 ntc_rg271_e:
 			IF ($ < 65536) && (ntc_rg272_e - ntc_rg272 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg272:
-var_song_save_h:			dw 0
+p_song_save_rs:			dw 0
 ntc_rg272_e:
 			IF ($ < 65536) && (ntc_rg273_e - ntc_rg273 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg273:
-var_song_save_r:			dw 0
+			db 12			; capacity
+var_song_save_name:			ds 13
 ntc_rg273_e:
 			IF ($ < 65536) && (ntc_rg274_e - ntc_rg274 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg274:
-var_song_save_i:			dw 0
+var_song_save_save:			dw 0
 ntc_rg274_e:
 			IF ($ < 65536) && (ntc_rg275_e - ntc_rg275 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg275:
-var_song_save_n:			dw 0
+var_song_save_h:			dw 0
 ntc_rg275_e:
 			IF ($ < 65536) && (ntc_rg276_e - ntc_rg276 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg276:
-var_song_save_b:			dw 0
+var_song_save_r:			dw 0
 ntc_rg276_e:
 			IF ($ < 65536) && (ntc_rg277_e - ntc_rg277 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg277:
-for111_l:			dw 0
+var_song_save_i:			dw 0
 ntc_rg277_e:
 			IF ($ < 65536) && (ntc_rg278_e - ntc_rg278 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg278:
-for121_l:			dw 0
+var_song_save_n:			dw 0
 ntc_rg278_e:
 			IF ($ < 65536) && (ntc_rg279_e - ntc_rg279 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg279:
-p_song_cells_rs:			dw 0
+var_song_save_b:			dw 0
 ntc_rg279_e:
 			IF ($ < 65536) && (ntc_rg280_e - ntc_rg280 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg280:
-var_song_cells_h:			dw 0, 0, 0		; parameters, one block
+for111_l:			dw 0
 ntc_rg280_e:
 			IF ($ < 65536) && (ntc_rg281_e - ntc_rg281 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg281:
-var_song_cells_cells:			dw 0
+for121_l:			dw 0
 ntc_rg281_e:
 			IF ($ < 65536) && (ntc_rg282_e - ntc_rg282 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg282:
-var_song_cells_r:			dw 0
+p_song_cells_rs:			dw 0
 ntc_rg282_e:
 			IF ($ < 65536) && (ntc_rg283_e - ntc_rg283 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg283:
-p_song_load_rs:			dw 0
+var_song_cells_h:			dw 0, 0, 0		; parameters, one block
 ntc_rg283_e:
 			IF ($ < 65536) && (ntc_rg284_e - ntc_rg284 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg284:
-			db 12			; capacity
-var_song_load_name:			ds 13
+var_song_cells_cells:			dw 0
 ntc_rg284_e:
 			IF ($ < 65536) && (ntc_rg285_e - ntc_rg285 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg285:
-var_song_load_load:			dw 0
+var_song_cells_r:			dw 0
 ntc_rg285_e:
 			IF ($ < 65536) && (ntc_rg286_e - ntc_rg286 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg286:
-var_song_load_h:			dw 0
+p_song_load_rs:			dw 0
 ntc_rg286_e:
 			IF ($ < 65536) && (ntc_rg287_e - ntc_rg287 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg287:
-var_song_load_r:			dw 0
+			db 12			; capacity
+var_song_load_name:			ds 13
 ntc_rg287_e:
 			IF ($ < 65536) && (ntc_rg288_e - ntc_rg288 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg288:
-var_song_load_i:			dw 0
+var_song_load_load:			dw 0
 ntc_rg288_e:
 			IF ($ < 65536) && (ntc_rg289_e - ntc_rg289 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg289:
-var_song_load_n:			dw 0
+var_song_load_h:			dw 0
 ntc_rg289_e:
 			IF ($ < 65536) && (ntc_rg290_e - ntc_rg290 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg290:
-var_song_load_t:			dw 0
+var_song_load_r:			dw 0
 ntc_rg290_e:
 			IF ($ < 65536) && (ntc_rg291_e - ntc_rg291 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg291:
-var_song_load_b:			dw 0
+var_song_load_i:			dw 0
 ntc_rg291_e:
 			IF ($ < 65536) && (ntc_rg292_e - ntc_rg292 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg292:
-for138_l:			dw 0
+var_song_load_n:			dw 0
 ntc_rg292_e:
 			IF ($ < 65536) && (ntc_rg293_e - ntc_rg293 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg293:
-p_ui_init_rs:			dw 0
+var_song_load_t:			dw 0
 ntc_rg293_e:
 			IF ($ < 65536) && (ntc_rg294_e - ntc_rg294 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg294:
-var_ui_init_i:			dw 0
+var_song_load_b:			dw 0
 ntc_rg294_e:
 			IF ($ < 65536) && (ntc_rg295_e - ntc_rg295 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg295:
-			db 16			; capacity
-var_ui_hexd:			ds 17
+for138_l:			dw 0
 ntc_rg295_e:
 			IF ($ < 65536) && (ntc_rg296_e - ntc_rg296 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg296:
-var_ui_view:			dw 0
+p_ui_init_rs:			dw 0
 ntc_rg296_e:
 			IF ($ < 65536) && (ntc_rg297_e - ntc_rg297 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg297:
-var_ui_edit:			dw 0
+var_ui_init_i:			dw 0
 ntc_rg297_e:
 			IF ($ < 65536) && (ntc_rg298_e - ntc_rg298 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg298:
-var_ui_currow:			dw 0
+			db 16			; capacity
+var_ui_hexd:			ds 17
 ntc_rg298_e:
 			IF ($ < 65536) && (ntc_rg299_e - ntc_rg299 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg299:
-var_ui_curtrk:			dw 0
+var_ui_view:			dw 0
 ntc_rg299_e:
 			IF ($ < 65536) && (ntc_rg300_e - ntc_rg300 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg300:
-var_ui_curins:			dw 0
+var_ui_edit:			dw 0
 ntc_rg300_e:
 			IF ($ < 65536) && (ntc_rg301_e - ntc_rg301 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg301:
-var_ui_curvol:			dw 0
+var_ui_currow:			dw 0
 ntc_rg301_e:
 			IF ($ < 65536) && (ntc_rg302_e - ntc_rg302 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg302:
-var_ui_oct:			dw 0
+var_ui_curtrk:			dw 0
 ntc_rg302_e:
 			IF ($ < 65536) && (ntc_rg303_e - ntc_rg303 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg303:
-var_ui_stp:			dw 0
+var_ui_curins:			dw 0
 ntc_rg303_e:
 			IF ($ < 65536) && (ntc_rg304_e - ntc_rg304 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg304:
-var_ui_ordpos:			dw 0
+var_ui_curvol:			dw 0
 ntc_rg304_e:
 			IF ($ < 65536) && (ntc_rg305_e - ntc_rg305 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg305:
-var_ui_parm:			dw 0
+var_ui_oct:			dw 0
 ntc_rg305_e:
 			IF ($ < 65536) && (ntc_rg306_e - ntc_rg306 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg306:
-var_ui_livev:			dw 0
+var_ui_stp:			dw 0
 ntc_rg306_e:
 			IF ($ < 65536) && (ntc_rg307_e - ntc_rg307 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg307:
-var_ui_livek:			dw 0
+var_ui_ordpos:			dw 0
 ntc_rg307_e:
 			IF ($ < 65536) && (ntc_rg308_e - ntc_rg308 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg308:
-var_ui_shown:			dw 0
+var_ui_parm:			dw 0
 ntc_rg308_e:
 			IF ($ < 65536) && (ntc_rg309_e - ntc_rg309 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg309:
-			db 8			; capacity
-var_ui_fname:			ds 9
+var_ui_livev:			dw 0
 ntc_rg309_e:
 			IF ($ < 65536) && (ntc_rg310_e - ntc_rg310 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg310:
-			db 40			; capacity
-var_ui_status:			ds 41
+var_ui_livek:			dw 0
 ntc_rg310_e:
 			IF ($ < 65536) && (ntc_rg311_e - ntc_rg311 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg311:
-var_ui_quit:			dw 0
+var_ui_shown:			dw 0
 ntc_rg311_e:
 			IF ($ < 65536) && (ntc_rg312_e - ntc_rg312 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg312:
-p_ui_setpattern_rs:			dw 0
+			db 8			; capacity
+var_ui_fname:			ds 9
 ntc_rg312_e:
 			IF ($ < 65536) && (ntc_rg313_e - ntc_rg313 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg313:
-var_ui_ptn:			dw 0
+			db 40			; capacity
+var_ui_status:			ds 41
 ntc_rg313_e:
 			IF ($ < 65536) && (ntc_rg314_e - ntc_rg314 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg314:
-var_ui_pb:			dw 0
+var_ui_quit:			dw 0
 ntc_rg314_e:
 			IF ($ < 65536) && (ntc_rg315_e - ntc_rg315 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg315:
-p_ui_run_rs:			dw 0
+p_ui_setpattern_rs:			dw 0
 ntc_rg315_e:
 			IF ($ < 65536) && (ntc_rg316_e - ntc_rg316 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg316:
-var_ui_run_busy:			dw 0
+var_ui_ptn:			dw 0
 ntc_rg316_e:
 			IF ($ < 65536) && (ntc_rg317_e - ntc_rg317 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg317:
-var_ui_run_wasbusy:			dw 0
+var_ui_pb:			dw 0
 ntc_rg317_e:
 			IF ($ < 65536) && (ntc_rg318_e - ntc_rg318 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg318:
-var_kbd_idle_idle:			dw 0
+p_ui_run_rs:			dw 0
 ntc_rg318_e:
 			IF ($ < 65536) && (ntc_rg319_e - ntc_rg319 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg319:
-p_ui_pace_rs:			dw 0
+var_ui_run_busy:			dw 0
 ntc_rg319_e:
 			IF ($ < 65536) && (ntc_rg320_e - ntc_rg320 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg320:
-var_ui_paced:			dw 0
+var_ui_run_wasbusy:			dw 0
 ntc_rg320_e:
 			IF ($ < 65536) && (ntc_rg321_e - ntc_rg321 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg321:
-p_ui_trkon_rs:			dw 0
+var_kbd_idle_idle:			dw 0
 ntc_rg321_e:
 			IF ($ < 65536) && (ntc_rg322_e - ntc_rg322 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg322:
-var_ui_trkon_t:			dw 0
+p_ui_pace_rs:			dw 0
 ntc_rg322_e:
 			IF ($ < 65536) && (ntc_rg323_e - ntc_rg323 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg323:
-var_ui_trkon_trkon:			dw 0
+var_ui_paced:			dw 0
 ntc_rg323_e:
 			IF ($ < 65536) && (ntc_rg324_e - ntc_rg324 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg324:
-var_ui_trkon_r:			dw 0
+p_ui_trkon_rs:			dw 0
 ntc_rg324_e:
 			IF ($ < 65536) && (ntc_rg325_e - ntc_rg325 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg325:
-p_ui_layout_rs:			dw 0
+var_ui_trkon_t:			dw 0
 ntc_rg325_e:
 			IF ($ < 65536) && (ntc_rg326_e - ntc_rg326 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg326:
-var_ui_layout_t:			dw 0
+var_ui_trkon_trkon:			dw 0
 ntc_rg326_e:
 			IF ($ < 65536) && (ntc_rg327_e - ntc_rg327 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg327:
-var_ui_layout_n:			dw 0
+var_ui_trkon_r:			dw 0
 ntc_rg327_e:
 			IF ($ < 65536) && (ntc_rg328_e - ntc_rg328 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg328:
-var_ui_layout_w:			dw 0
+p_ui_layout_rs:			dw 0
 ntc_rg328_e:
 			IF ($ < 65536) && (ntc_rg329_e - ntc_rg329 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg329:
-var_ui_laid:			dw 0
+var_ui_layout_t:			dw 0
 ntc_rg329_e:
 			IF ($ < 65536) && (ntc_rg330_e - ntc_rg330 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg330:
-var_ui_tfirst:			dw 0
+var_ui_layout_n:			dw 0
 ntc_rg330_e:
 			IF ($ < 65536) && (ntc_rg331_e - ntc_rg331 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg331:
-var_ui_bw:			dw 0
+var_ui_layout_w:			dw 0
 ntc_rg331_e:
 			IF ($ < 65536) && (ntc_rg332_e - ntc_rg332 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg332:
-for154_l:			dw 0
+var_ui_laid:			dw 0
 ntc_rg332_e:
 			IF ($ < 65536) && (ntc_rg333_e - ntc_rg333 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg333:
-p_ui_slotof_rs:			dw 0
+var_ui_tfirst:			dw 0
 ntc_rg333_e:
 			IF ($ < 65536) && (ntc_rg334_e - ntc_rg334 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg334:
-var_ui_slotof_t:			dw 0
+var_ui_bw:			dw 0
 ntc_rg334_e:
 			IF ($ < 65536) && (ntc_rg335_e - ntc_rg335 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg335:
-var_ui_slotof_slotof:			dw 0
+for155_l:			dw 0
 ntc_rg335_e:
 			IF ($ < 65536) && (ntc_rg336_e - ntc_rg336 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg336:
-var_ui_slotof_i:			dw 0
+p_ui_slotof_rs:			dw 0
 ntc_rg336_e:
 			IF ($ < 65536) && (ntc_rg337_e - ntc_rg337 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg337:
-var_ui_slotof_r:			dw 0
+var_ui_slotof_t:			dw 0
 ntc_rg337_e:
 			IF ($ < 65536) && (ntc_rg338_e - ntc_rg338 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg338:
-for156_l:			dw 0
+var_ui_slotof_slotof:			dw 0
 ntc_rg338_e:
 			IF ($ < 65536) && (ntc_rg339_e - ntc_rg339 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg339:
-p_ui_drawall_rs:			dw 0
+var_ui_slotof_i:			dw 0
 ntc_rg339_e:
 			IF ($ < 65536) && (ntc_rg340_e - ntc_rg340 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg340:
-var_ui_drawall___sel158:			dw 0
+var_ui_slotof_r:			dw 0
 ntc_rg340_e:
 			IF ($ < 65536) && (ntc_rg341_e - ntc_rg341 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg341:
-p_ui_drawtitle_rs:			dw 0
+for157_l:			dw 0
 ntc_rg341_e:
 			IF ($ < 65536) && (ntc_rg342_e - ntc_rg342 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg342:
-			db 80			; capacity
-var_ui_ln:			ds 81
+p_ui_drawall_rs:			dw 0
 ntc_rg342_e:
 			IF ($ < 65536) && (ntc_rg343_e - ntc_rg343 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg343:
-p_ui_drawstate_rs:			dw 0
+var_ui_drawall___sel159:			dw 0
 ntc_rg343_e:
 			IF ($ < 65536) && (ntc_rg344_e - ntc_rg344 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg344:
-p_ui_drawfkeys_rs:			dw 0
+p_ui_drawtitle_rs:			dw 0
 ntc_rg344_e:
 			IF ($ < 65536) && (ntc_rg345_e - ntc_rg345 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg345:
-var_ui_drawfkeys___sel161:			dw 0
+			db 80			; capacity
+var_ui_ln:			ds 81
 ntc_rg345_e:
 			IF ($ < 65536) && (ntc_rg346_e - ntc_rg346 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg346:
-p_ui_drawpattern_rs:			dw 0
+p_ui_drawstate_rs:			dw 0
 ntc_rg346_e:
 			IF ($ < 65536) && (ntc_rg347_e - ntc_rg347 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg347:
-var_ui_drawpattern_t:			dw 0
+p_ui_drawfkeys_rs:			dw 0
 ntc_rg347_e:
 			IF ($ < 65536) && (ntc_rg348_e - ntc_rg348 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg348:
-for162_l:			dw 0
+var_ui_drawfkeys___sel162:			dw 0
 ntc_rg348_e:
 			IF ($ < 65536) && (ntc_rg349_e - ntc_rg349 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg349:
-p_ui_flippage_rs:			dw 0
+p_ui_drawpattern_rs:			dw 0
 ntc_rg349_e:
 			IF ($ < 65536) && (ntc_rg350_e - ntc_rg350 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg350:
-var_ui_flippage_newpos:			dw 0
+var_ui_drawpattern_t:			dw 0
 ntc_rg350_e:
 			IF ($ < 65536) && (ntc_rg351_e - ntc_rg351 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg351:
-p_ui_startfill_rs:			dw 0
+for163_l:			dw 0
 ntc_rg351_e:
 			IF ($ < 65536) && (ntc_rg352_e - ntc_rg352 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg352:
-var_ui_fillr:			dw 0
+p_ui_flippage_rs:			dw 0
 ntc_rg352_e:
 			IF ($ < 65536) && (ntc_rg353_e - ntc_rg353 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg353:
-var_ui_filln:			dw 0
+var_ui_flippage_newpos:			dw 0
 ntc_rg353_e:
 			IF ($ < 65536) && (ntc_rg354_e - ntc_rg354 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg354:
-p_ui_fill_rs:			dw 0
+p_ui_startfill_rs:			dw 0
 ntc_rg354_e:
 			IF ($ < 65536) && (ntc_rg355_e - ntc_rg355 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg355:
-var_ui_fill_n:			dw 0
+var_ui_fillr:			dw 0
 ntc_rg355_e:
 			IF ($ < 65536) && (ntc_rg356_e - ntc_rg356 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg356:
-p_ui_drawtrkname_rs:			dw 0
+var_ui_filln:			dw 0
 ntc_rg356_e:
 			IF ($ < 65536) && (ntc_rg357_e - ntc_rg357 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg357:
-var_ui_drawtrkname_i:			dw 0
+p_ui_fill_rs:			dw 0
 ntc_rg357_e:
 			IF ($ < 65536) && (ntc_rg358_e - ntc_rg358 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg358:
-var_ui_drawtrkname_v:			dw 0
+var_ui_fill_n:			dw 0
 ntc_rg358_e:
 			IF ($ < 65536) && (ntc_rg359_e - ntc_rg359 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg359:
-var_ui_drawtrkname_m:			dw 0
+p_ui_drawtrkname_rs:			dw 0
 ntc_rg359_e:
 			IF ($ < 65536) && (ntc_rg360_e - ntc_rg360 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg360:
-p_ui_drawrow_rs:			dw 0
+var_ui_drawtrkname_i:			dw 0
 ntc_rg360_e:
 			IF ($ < 65536) && (ntc_rg361_e - ntc_rg361 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg361:
-var_ui_drawrow_r:			dw 0
+var_ui_drawtrkname_v:			dw 0
 ntc_rg361_e:
 			IF ($ < 65536) && (ntc_rg362_e - ntc_rg362 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg362:
-p_ui_drawcell_rs:			dw 0
+var_ui_drawtrkname_m:			dw 0
 ntc_rg362_e:
 			IF ($ < 65536) && (ntc_rg363_e - ntc_rg363 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg363:
-var_ui_drawcell_r:			dw 0, 0		; parameters, one block
+p_ui_drawrow_rs:			dw 0
 ntc_rg363_e:
 			IF ($ < 65536) && (ntc_rg364_e - ntc_rg364 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg364:
-p_ui_drawinfo_rs:			dw 0
+var_ui_drawrow_r:			dw 0
 ntc_rg364_e:
 			IF ($ < 65536) && (ntc_rg365_e - ntc_rg365 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg365:
-p_ui_drawins_rs:			dw 0
+p_ui_drawcell_rs:			dw 0
 ntc_rg365_e:
 			IF ($ < 65536) && (ntc_rg366_e - ntc_rg366 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg366:
-var_ui_drawins_p:			dw 0
+var_ui_drawcell_r:			dw 0, 0		; parameters, one block
 ntc_rg366_e:
 			IF ($ < 65536) && (ntc_rg367_e - ntc_rg367 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg367:
-			db 80			; capacity
-var_ui_helpof_helpof:			ds 81
+p_ui_drawinfo_rs:			dw 0
 ntc_rg367_e:
 			IF ($ < 65536) && (ntc_rg368_e - ntc_rg368 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg368:
-p_ui_helpof_rs:			dw 0
+p_ui_drawins_rs:			dw 0
 ntc_rg368_e:
 			IF ($ < 65536) && (ntc_rg369_e - ntc_rg369 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg369:
-var_ui_helpof_p:			dw 0
+var_ui_drawins_p:			dw 0
 ntc_rg369_e:
 			IF ($ < 65536) && (ntc_rg370_e - ntc_rg370 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg370:
-var_ui_helpof___sel168:			dw 0
+			db 80			; capacity
+var_ui_helpof_helpof:			ds 81
 ntc_rg370_e:
 			IF ($ < 65536) && (ntc_rg371_e - ntc_rg371 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg371:
-p_ui_drawparm_rs:			dw 0
+p_ui_helpof_rs:			dw 0
 ntc_rg371_e:
 			IF ($ < 65536) && (ntc_rg372_e - ntc_rg372 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg372:
-var_ui_drawparm_p:			dw 0
+var_ui_helpof_p:			dw 0
 ntc_rg372_e:
 			IF ($ < 65536) && (ntc_rg373_e - ntc_rg373 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg373:
-var_ui_drawparm_x:			dw 0
+var_ui_helpof___sel169:			dw 0
 ntc_rg373_e:
 			IF ($ < 65536) && (ntc_rg374_e - ntc_rg374 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg374:
-var_ui_drawparm_y:			dw 0
+p_ui_drawparm_rs:			dw 0
 ntc_rg374_e:
 			IF ($ < 65536) && (ntc_rg375_e - ntc_rg375 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg375:
-var_ui_drawparm_v:			dw 0
+var_ui_drawparm_p:			dw 0
 ntc_rg375_e:
 			IF ($ < 65536) && (ntc_rg376_e - ntc_rg376 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg376:
-var_ui_drawparm_a:			dw 0
+var_ui_drawparm_x:			dw 0
 ntc_rg376_e:
 			IF ($ < 65536) && (ntc_rg377_e - ntc_rg377 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg377:
-var_ui_drawparm_pix:			dw 0
+var_ui_drawparm_y:			dw 0
 ntc_rg377_e:
 			IF ($ < 65536) && (ntc_rg378_e - ntc_rg378 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg378:
-p_ui_draword_rs:			dw 0
+var_ui_drawparm_v:			dw 0
 ntc_rg378_e:
 			IF ($ < 65536) && (ntc_rg379_e - ntc_rg379 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg379:
-var_ui_draword_i:			dw 0
+var_ui_drawparm_a:			dw 0
 ntc_rg379_e:
 			IF ($ < 65536) && (ntc_rg380_e - ntc_rg380 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg380:
-var_ui_draword_x:			dw 0
+var_ui_drawparm_pix:			dw 0
 ntc_rg380_e:
 			IF ($ < 65536) && (ntc_rg381_e - ntc_rg381 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg381:
-var_ui_draword_y:			dw 0
+p_ui_draword_rs:			dw 0
 ntc_rg381_e:
 			IF ($ < 65536) && (ntc_rg382_e - ntc_rg382 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg382:
-var_ui_draword_a:			dw 0
+var_ui_draword_i:			dw 0
 ntc_rg382_e:
 			IF ($ < 65536) && (ntc_rg383_e - ntc_rg383 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg383:
-for172_l:			dw 0
+var_ui_draword_x:			dw 0
 ntc_rg383_e:
 			IF ($ < 65536) && (ntc_rg384_e - ntc_rg384 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg384:
-p_ui_drawordpos_rs:			dw 0
+var_ui_draword_y:			dw 0
 ntc_rg384_e:
 			IF ($ < 65536) && (ntc_rg385_e - ntc_rg385 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg385:
-var_ui_drawordpos_i:			dw 0
+var_ui_draword_a:			dw 0
 ntc_rg385_e:
 			IF ($ < 65536) && (ntc_rg386_e - ntc_rg386 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg386:
-var_ui_drawordpos_x:			dw 0
+for173_l:			dw 0
 ntc_rg386_e:
 			IF ($ < 65536) && (ntc_rg387_e - ntc_rg387 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg387:
-var_ui_drawordpos_y:			dw 0
+p_ui_drawordpos_rs:			dw 0
 ntc_rg387_e:
 			IF ($ < 65536) && (ntc_rg388_e - ntc_rg388 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg388:
-var_ui_drawordpos_a:			dw 0
+var_ui_drawordpos_i:			dw 0
 ntc_rg388_e:
 			IF ($ < 65536) && (ntc_rg389_e - ntc_rg389 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg389:
-p_ui_drawhelp_rs:			dw 0
+var_ui_drawordpos_x:			dw 0
 ntc_rg389_e:
 			IF ($ < 65536) && (ntc_rg390_e - ntc_rg390 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg390:
-p_ui_follow_rs:			dw 0
+var_ui_drawordpos_y:			dw 0
 ntc_rg390_e:
 			IF ($ < 65536) && (ntc_rg391_e - ntc_rg391 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg391:
-var_ui_follow_r:			dw 0
+var_ui_drawordpos_a:			dw 0
 ntc_rg391_e:
 			IF ($ < 65536) && (ntc_rg392_e - ntc_rg392 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg392:
-p_ui_realplay_rs:			dw 0
+p_ui_drawhelp_rs:			dw 0
 ntc_rg392_e:
 			IF ($ < 65536) && (ntc_rg393_e - ntc_rg393 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg393:
-p_ui_rep_rs:			dw 0
+p_ui_songend_rs:			dw 0
 ntc_rg393_e:
 			IF ($ < 65536) && (ntc_rg394_e - ntc_rg394 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg394:
-var_ui_rep_n:			dw 0, 0		; parameters, one block
+p_ui_follow_rs:			dw 0
 ntc_rg394_e:
 			IF ($ < 65536) && (ntc_rg395_e - ntc_rg395 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg395:
-var_ui_rep_rep:			dw 0
+var_ui_follow_r:			dw 0
 ntc_rg395_e:
 			IF ($ < 65536) && (ntc_rg396_e - ntc_rg396 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg396:
-var_ui_rep_r:			dw 0
+p_ui_realplay_rs:			dw 0
 ntc_rg396_e:
 			IF ($ < 65536) && (ntc_rg397_e - ntc_rg397 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg397:
-var_kbd_held_held:			dw 0
+p_ui_rep_rs:			dw 0
 ntc_rg397_e:
 			IF ($ < 65536) && (ntc_rg398_e - ntc_rg398 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg398:
-p_ui_handlekeys_rs:			dw 0
+var_ui_rep_n:			dw 0, 0		; parameters, one block
 ntc_rg398_e:
 			IF ($ < 65536) && (ntc_rg399_e - ntc_rg399 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg399:
-var_ui_handlekeys_shift:			dw 0
+var_ui_rep_rep:			dw 0
 ntc_rg399_e:
 			IF ($ < 65536) && (ntc_rg400_e - ntc_rg400 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg400:
-var_kbd_hit_hit:			dw 0
+var_ui_rep_r:			dw 0
 ntc_rg400_e:
 			IF ($ < 65536) && (ntc_rg401_e - ntc_rg401 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg401:
-var_ui_handlekeys___sel196:			dw 0
+var_kbd_held_held:			dw 0
 ntc_rg401_e:
 			IF ($ < 65536) && (ntc_rg402_e - ntc_rg402 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg402:
-p_ui_inschanged_rs:			dw 0
+p_ui_handlekeys_rs:			dw 0
 ntc_rg402_e:
 			IF ($ < 65536) && (ntc_rg403_e - ntc_rg403 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg403:
-p_ui_setview_rs:			dw 0
+var_ui_handlekeys_shift:			dw 0
 ntc_rg403_e:
 			IF ($ < 65536) && (ntc_rg404_e - ntc_rg404 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg404:
-var_ui_setview_v:			dw 0
+var_kbd_hit_hit:			dw 0
 ntc_rg404_e:
 			IF ($ < 65536) && (ntc_rg405_e - ntc_rg405 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg405:
-p_ui_piano_rs:			dw 0
+var_ui_handlekeys___sel198:			dw 0
 ntc_rg405_e:
 			IF ($ < 65536) && (ntc_rg406_e - ntc_rg406 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg406:
-var_ui_piano_i:			dw 0
+p_ui_inschanged_rs:			dw 0
 ntc_rg406_e:
 			IF ($ < 65536) && (ntc_rg407_e - ntc_rg407 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg407:
-var_ui_piano_n:			dw 0
+p_ui_setview_rs:			dw 0
 ntc_rg407_e:
 			IF ($ < 65536) && (ntc_rg408_e - ntc_rg408 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg408:
-var_ui_piano_ix:			dw 0
+var_ui_setview_v:			dw 0
 ntc_rg408_e:
 			IF ($ < 65536) && (ntc_rg409_e - ntc_rg409 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg409:
-p_ui_moverow_rs:			dw 0
+p_ui_piano_rs:			dw 0
 ntc_rg409_e:
 			IF ($ < 65536) && (ntc_rg410_e - ntc_rg410 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg410:
-var_ui_moverow_n:			dw 0
+var_ui_piano_i:			dw 0
 ntc_rg410_e:
 			IF ($ < 65536) && (ntc_rg411_e - ntc_rg411 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg411:
-var_ui_moverow_r:			dw 0
+var_ui_piano_n:			dw 0
 ntc_rg411_e:
 			IF ($ < 65536) && (ntc_rg412_e - ntc_rg412 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg412:
-var_ui_moverow_o:			dw 0
+var_ui_piano_ix:			dw 0
 ntc_rg412_e:
 			IF ($ < 65536) && (ntc_rg413_e - ntc_rg413 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg413:
-p_ui_movetrk_rs:			dw 0
+p_ui_moverow_rs:			dw 0
 ntc_rg413_e:
 			IF ($ < 65536) && (ntc_rg414_e - ntc_rg414 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg414:
-var_ui_movetrk_n:			dw 0
+var_ui_moverow_n:			dw 0
 ntc_rg414_e:
 			IF ($ < 65536) && (ntc_rg415_e - ntc_rg415 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg415:
-var_ui_movetrk_t:			dw 0
+var_ui_moverow_r:			dw 0
 ntc_rg415_e:
 			IF ($ < 65536) && (ntc_rg416_e - ntc_rg416 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg416:
-var_ui_movetrk_o:			dw 0
+var_ui_moverow_o:			dw 0
 ntc_rg416_e:
 			IF ($ < 65536) && (ntc_rg417_e - ntc_rg417 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg417:
-p_ui_keyspat_rs:			dw 0
+p_ui_movetrk_rs:			dw 0
 ntc_rg417_e:
 			IF ($ < 65536) && (ntc_rg418_e - ntc_rg418 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg418:
-var_ui_keyspat_shift:			dw 0
+var_ui_movetrk_n:			dw 0
 ntc_rg418_e:
 			IF ($ < 65536) && (ntc_rg419_e - ntc_rg419 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg419:
-var_ui_keyspat_ix:			dw 0
+var_ui_movetrk_t:			dw 0
 ntc_rg419_e:
 			IF ($ < 65536) && (ntc_rg420_e - ntc_rg420 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg420:
-p_ui_moveord_rs:			dw 0
+var_ui_movetrk_o:			dw 0
 ntc_rg420_e:
 			IF ($ < 65536) && (ntc_rg421_e - ntc_rg421 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg421:
-var_ui_moveord_n:			dw 0
+p_ui_keyspat_rs:			dw 0
 ntc_rg421_e:
 			IF ($ < 65536) && (ntc_rg422_e - ntc_rg422 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg422:
-var_ui_moveord_p:			dw 0
+var_ui_keyspat_shift:			dw 0
 ntc_rg422_e:
 			IF ($ < 65536) && (ntc_rg423_e - ntc_rg423 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg423:
-p_ui_keysins_rs:			dw 0
+var_ui_keyspat_ix:			dw 0
 ntc_rg423_e:
 			IF ($ < 65536) && (ntc_rg424_e - ntc_rg424 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg424:
-var_ui_keysins_o:			dw 0
+p_ui_moveord_rs:			dw 0
 ntc_rg424_e:
 			IF ($ < 65536) && (ntc_rg425_e - ntc_rg425 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg425:
-var_ui_keysins_v:			dw 0
+var_ui_moveord_n:			dw 0
 ntc_rg425_e:
 			IF ($ < 65536) && (ntc_rg426_e - ntc_rg426 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg426:
-var_ui_keysins_ix:			dw 0
+var_ui_moveord_p:			dw 0
 ntc_rg426_e:
 			IF ($ < 65536) && (ntc_rg427_e - ntc_rg427 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg427:
-var_ui_keysins_t:			dw 0
+p_ui_keysins_rs:			dw 0
 ntc_rg427_e:
 			IF ($ < 65536) && (ntc_rg428_e - ntc_rg428 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg428:
-p_ui_keysord_rs:			dw 0
+var_ui_keysins_o:			dw 0
 ntc_rg428_e:
 			IF ($ < 65536) && (ntc_rg429_e - ntc_rg429 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg429:
-var_ui_keysord_i:			dw 0
+var_ui_keysins_v:			dw 0
 ntc_rg429_e:
 			IF ($ < 65536) && (ntc_rg430_e - ntc_rg430 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg430:
-var_ui_keysord_p:			dw 0
+var_ui_keysins_ix:			dw 0
 ntc_rg430_e:
 			IF ($ < 65536) && (ntc_rg431_e - ntc_rg431 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg431:
-for248_l:			dw 0
+var_ui_keysins_t:			dw 0
 ntc_rg431_e:
 			IF ($ < 65536) && (ntc_rg432_e - ntc_rg432 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg432:
-for251_l:			dw 0
+p_ui_keysord_rs:			dw 0
 ntc_rg432_e:
 			IF ($ < 65536) && (ntc_rg433_e - ntc_rg433 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg433:
-p_ui_moveordcursor_rs:			dw 0
+var_ui_keysord_i:			dw 0
 ntc_rg433_e:
 			IF ($ < 65536) && (ntc_rg434_e - ntc_rg434 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg434:
-var_ui_moveordcursor_n:			dw 0
+var_ui_keysord_p:			dw 0
 ntc_rg434_e:
 			IF ($ < 65536) && (ntc_rg435_e - ntc_rg435 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg435:
-var_ui_moveordcursor_o:			dw 0
+for250_l:			dw 0
 ntc_rg435_e:
 			IF ($ < 65536) && (ntc_rg436_e - ntc_rg436 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg436:
-var_ui_moveordcursor_p:			dw 0
+for253_l:			dw 0
 ntc_rg436_e:
 			IF ($ < 65536) && (ntc_rg437_e - ntc_rg437 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg437:
-p_ui_filedialog_rs:			dw 0
+p_ui_moveordcursor_rs:			dw 0
 ntc_rg437_e:
 			IF ($ < 65536) && (ntc_rg438_e - ntc_rg438 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg438:
-var_ui_filedialog_saving:			dw 0
+var_ui_moveordcursor_n:			dw 0
 ntc_rg438_e:
 			IF ($ < 65536) && (ntc_rg439_e - ntc_rg439 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg439:
-var_ui_filedialog_k:			dw 0
+var_ui_moveordcursor_o:			dw 0
 ntc_rg439_e:
 			IF ($ < 65536) && (ntc_rg440_e - ntc_rg440 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg440:
-			db 8			; capacity
-var_ui_filedialog_n:			ds 9
+var_ui_moveordcursor_p:			dw 0
 ntc_rg440_e:
 			IF ($ < 65536) && (ntc_rg441_e - ntc_rg441 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg441:
-var_ui_filedialog_fresh:			dw 0
+p_ui_filedialog_rs:			dw 0
 ntc_rg441_e:
 			IF ($ < 65536) && (ntc_rg442_e - ntc_rg442 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg442:
-var_ui_filedialog_go:			dw 0
+var_ui_filedialog_saving:			dw 0
 ntc_rg442_e:
 			IF ($ < 65536) && (ntc_rg443_e - ntc_rg443 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg443:
-var_ui_filedialog_w:			dw 0
+var_ui_filedialog_k:			dw 0
 ntc_rg443_e:
 			IF ($ < 65536) && (ntc_rg444_e - ntc_rg444 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg444:
-var_ui_filedialog_r:			dw 0
+			db 8			; capacity
+var_ui_filedialog_n:			ds 9
 ntc_rg444_e:
 			IF ($ < 65536) && (ntc_rg445_e - ntc_rg445 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg445:
-			db 1			; capacity
-var_ui_filedialog_c:			ds 2
+var_ui_filedialog_fresh:			dw 0
 ntc_rg445_e:
 			IF ($ < 65536) && (ntc_rg446_e - ntc_rg446 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg446:
-			db 12			; capacity
-var_ui_filedialog_nm:			ds 13
+var_ui_filedialog_go:			dw 0
 ntc_rg446_e:
 			IF ($ < 65536) && (ntc_rg447_e - ntc_rg447 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg447:
-p_ui_newsong_rs:			dw 0
+var_ui_filedialog_w:			dw 0
 ntc_rg447_e:
 			IF ($ < 65536) && (ntc_rg448_e - ntc_rg448 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg448:
-var_ui_sure:			dw 0
+var_ui_filedialog_r:			dw 0
 ntc_rg448_e:
 			IF ($ < 65536) && (ntc_rg449_e - ntc_rg449 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg449:
-tmp0:			dw 0
+			db 1			; capacity
+var_ui_filedialog_c:			ds 2
 ntc_rg449_e:
 			IF ($ < 65536) && (ntc_rg450_e - ntc_rg450 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg450:
-tmp1:			dw 0
+			db 12			; capacity
+var_ui_filedialog_nm:			ds 13
 ntc_rg450_e:
 			IF ($ < 65536) && (ntc_rg451_e - ntc_rg451 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg451:
-tmp2:			dw 0
+p_ui_newsong_rs:			dw 0
 ntc_rg451_e:
 			IF ($ < 65536) && (ntc_rg452_e - ntc_rg452 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg452:
-tmp3:			dw 0
+var_ui_sure:			dw 0
 ntc_rg452_e:
 			IF ($ < 65536) && (ntc_rg453_e - ntc_rg453 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg453:
-tmp4:			dw 0
+tmp0:			dw 0
 ntc_rg453_e:
 			IF ($ < 65536) && (ntc_rg454_e - ntc_rg454 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg454:
-tmp5:			dw 0
+tmp1:			dw 0
 ntc_rg454_e:
 			IF ($ < 65536) && (ntc_rg455_e - ntc_rg455 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg455:
-tmp6:			dw 0
+tmp2:			dw 0
 ntc_rg455_e:
 			IF ($ < 65536) && (ntc_rg456_e - ntc_rg456 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg456:
-			db 255			; capacity
-stmp0:			ds 256
+tmp3:			dw 0
 ntc_rg456_e:
 			IF ($ < 65536) && (ntc_rg457_e - ntc_rg457 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg457:
-			db 255			; capacity
-stmp1:			ds 256
+tmp4:			dw 0
 ntc_rg457_e:
 			IF ($ < 65536) && (ntc_rg458_e - ntc_rg458 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg458:
-			db 255			; capacity
-stmp2:			ds 256
+tmp5:			dw 0
 ntc_rg458_e:
 			IF ($ < 65536) && (ntc_rg459_e - ntc_rg459 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg459:
-			db 255			; capacity
-stmp3:			ds 256
+tmp6:			dw 0
 ntc_rg459_e:
 			IF ($ < 65536) && (ntc_rg460_e - ntc_rg460 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg460:
-ltmp0:			dw 0, 0
+			db 255			; capacity
+stmp0:			ds 256
 ntc_rg460_e:
 			IF ($ < 65536) && (ntc_rg461_e - ntc_rg461 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg461:
-ltmp1:			dw 0, 0
+			db 255			; capacity
+stmp1:			ds 256
 ntc_rg461_e:
 			IF ($ < 65536) && (ntc_rg462_e - ntc_rg462 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg462:
-ltmp2:			dw 0, 0
+			db 255			; capacity
+stmp2:			ds 256
 ntc_rg462_e:
 			IF ($ < 65536) && (ntc_rg463_e - ntc_rg463 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg463:
-ltmp3:			dw 0, 0
-
-; numbers passed by address (read only)
+			db 255			; capacity
+stmp3:			ds 256
 ntc_rg463_e:
 			IF ($ < 65536) && (ntc_rg464_e - ntc_rg464 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg464:
-lit_0:			dw 0
+ltmp0:			dw 0, 0
 ntc_rg464_e:
 			IF ($ < 65536) && (ntc_rg465_e - ntc_rg465 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg465:
-lit_1:			dw 1
+ltmp1:			dw 0, 0
 ntc_rg465_e:
 			IF ($ < 65536) && (ntc_rg466_e - ntc_rg466 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg466:
-lit_63:			dw 63
+ltmp2:			dw 0, 0
 ntc_rg466_e:
 			IF ($ < 65536) && (ntc_rg467_e - ntc_rg467 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg467:
-lit_137:			dw 137
+ltmp3:			dw 0, 0
+
+; numbers passed by address (read only)
 ntc_rg467_e:
 			IF ($ < 65536) && (ntc_rg468_e - ntc_rg468 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg468:
-lit_168:			dw 168
+lit_0:			dw 0
 ntc_rg468_e:
 			IF ($ < 65536) && (ntc_rg469_e - ntc_rg469 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg469:
-lit_m17280:			dw -17280
+lit_1:			dw 1
 ntc_rg469_e:
 			IF ($ < 65536) && (ntc_rg470_e - ntc_rg470 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg470:
-vp_var_filesystem_nm:			dw var_filesystem_nm
+lit_63:			dw 63
 ntc_rg470_e:
 			IF ($ < 65536) && (ntc_rg471_e - ntc_rg471 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg471:
-lit_m17408:			dw -17408
+lit_137:			dw 137
 ntc_rg471_e:
 			IF ($ < 65536) && (ntc_rg472_e - ntc_rg472 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg472:
-lit_2:			dw 2
+lit_168:			dw 168
 ntc_rg472_e:
 			IF ($ < 65536) && (ntc_rg473_e - ntc_rg473 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg473:
-lit_169:			dw 169
+lit_m17280:			dw -17280
 ntc_rg473_e:
 			IF ($ < 65536) && (ntc_rg474_e - ntc_rg474 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg474:
-lit_4:			dw 4
+vp_var_filesystem_nm:			dw var_filesystem_nm
 ntc_rg474_e:
 			IF ($ < 65536) && (ntc_rg475_e - ntc_rg475 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg475:
-lit_173:			dw 173
+lit_m17408:			dw -17408
 ntc_rg475_e:
 			IF ($ < 65536) && (ntc_rg476_e - ntc_rg476 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg476:
-lit_172:			dw 172
+lit_2:			dw 2
 ntc_rg476_e:
 			IF ($ < 65536) && (ntc_rg477_e - ntc_rg477 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg477:
-lit_m17344:			dw -17344
-; (vp_var_filesystem_nm2: dw var_filesystem_nm2: its variable is in a routine left out)
+lit_169:			dw 169
 ntc_rg477_e:
 			IF ($ < 65536) && (ntc_rg478_e - ntc_rg478 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg478:
-lit_176:			dw 176
+lit_4:			dw 4
 ntc_rg478_e:
 			IF ($ < 65536) && (ntc_rg479_e - ntc_rg479 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg479:
-llit_m4:			dw 65532, 65535
+lit_173:			dw 173
 ntc_rg479_e:
 			IF ($ < 65536) && (ntc_rg480_e - ntc_rg480 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg480:
-llit_m2:			dw 65534, 65535
+lit_172:			dw 172
 ntc_rg480_e:
 			IF ($ < 65536) && (ntc_rg481_e - ntc_rg481 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg481:
-vp_arr_filesystem_st:			dw arr_filesystem_st
+lit_m17344:			dw -17344
+; (vp_var_filesystem_nm2: dw var_filesystem_nm2: its variable is in a routine left out)
 ntc_rg481_e:
 			IF ($ < 65536) && (ntc_rg482_e - ntc_rg482 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg482:
-lit_11:			dw 11
+lit_176:			dw 176
 ntc_rg482_e:
 			IF ($ < 65536) && (ntc_rg483_e - ntc_rg483 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg483:
-llit_256:			dw 256, 0
+llit_m4:			dw 65532, 65535
 ntc_rg483_e:
 			IF ($ < 65536) && (ntc_rg484_e - ntc_rg484 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg484:
-llit_65536:			dw 0, 1
+llit_m2:			dw 65534, 65535
 ntc_rg484_e:
 			IF ($ < 65536) && (ntc_rg485_e - ntc_rg485 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg485:
-llit_16777216:			dw 0, 256
+vp_arr_filesystem_st:			dw arr_filesystem_st
 ntc_rg485_e:
 			IF ($ < 65536) && (ntc_rg486_e - ntc_rg486 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg486:
-lit_154:			dw 154
+lit_11:			dw 11
 ntc_rg486_e:
 			IF ($ < 65536) && (ntc_rg487_e - ntc_rg487 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg487:
-lit_155:			dw 155
+llit_256:			dw 256, 0
 ntc_rg487_e:
 			IF ($ < 65536) && (ntc_rg488_e - ntc_rg488 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg488:
-lit_157:			dw 157
+llit_65536:			dw 0, 1
 ntc_rg488_e:
 			IF ($ < 65536) && (ntc_rg489_e - ntc_rg489 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg489:
-lit_158:			dw 158
-; (vp_arr_filesystem_readbyte_b: dw arr_filesystem_readbyte_b: its variable is in a routine left out)
-; (vp_arr_filesystem_writebyte_v: dw arr_filesystem_writebyte_v: its variable is in a routine left out)
+llit_16777216:			dw 0, 256
 ntc_rg489_e:
 			IF ($ < 65536) && (ntc_rg490_e - ntc_rg490 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg490:
-llit_65535:			dw 65535, 0
+lit_154:			dw 154
 ntc_rg490_e:
 			IF ($ < 65536) && (ntc_rg491_e - ntc_rg491 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg491:
-lit_159:			dw 159
+lit_155:			dw 155
 ntc_rg491_e:
 			IF ($ < 65536) && (ntc_rg492_e - ntc_rg492 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg492:
-lit_161:			dw 161
-; (vp_var_filesystem_ln: dw var_filesystem_ln: its variable is in a routine left out)
+lit_157:			dw 157
 ntc_rg492_e:
 			IF ($ < 65536) && (ntc_rg493_e - ntc_rg493 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg493:
-lit_13:			dw 13
+lit_158:			dw 158
+; (vp_arr_filesystem_readbyte_b: dw arr_filesystem_readbyte_b: its variable is in a routine left out)
+; (vp_arr_filesystem_writebyte_v: dw arr_filesystem_writebyte_v: its variable is in a routine left out)
 ntc_rg493_e:
 			IF ($ < 65536) && (ntc_rg494_e - ntc_rg494 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg494:
-lit_10:			dw 10
+llit_65535:			dw 65535, 0
 ntc_rg494_e:
 			IF ($ < 65536) && (ntc_rg495_e - ntc_rg495 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg495:
-lit_163:			dw 163
+lit_159:			dw 159
 ntc_rg495_e:
 			IF ($ < 65536) && (ntc_rg496_e - ntc_rg496 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg496:
-lit_164:			dw 164
+lit_161:			dw 161
+; (vp_var_filesystem_ln: dw var_filesystem_ln: its variable is in a routine left out)
 ntc_rg496_e:
 			IF ($ < 65536) && (ntc_rg497_e - ntc_rg497 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg497:
-vp_arr_filesystem_de:			dw arr_filesystem_de
+lit_13:			dw 13
 ntc_rg497_e:
 			IF ($ < 65536) && (ntc_rg498_e - ntc_rg498 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg498:
-lit_32:			dw 32
+lit_10:			dw 10
 ntc_rg498_e:
 			IF ($ < 65536) && (ntc_rg499_e - ntc_rg499 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg499:
-lit_255:			dw 255
+lit_163:			dw 163
 ntc_rg499_e:
 			IF ($ < 65536) && (ntc_rg500_e - ntc_rg500 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg500:
-lit_35:			dw 35
+lit_164:			dw 164
 ntc_rg500_e:
 			IF ($ < 65536) && (ntc_rg501_e - ntc_rg501 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg501:
-lit_34:			dw 34
+vp_arr_filesystem_de:			dw arr_filesystem_de
 ntc_rg501_e:
 			IF ($ < 65536) && (ntc_rg502_e - ntc_rg502 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg502:
-lit_36:			dw 36
+lit_32:			dw 32
 ntc_rg502_e:
 			IF ($ < 65536) && (ntc_rg503_e - ntc_rg503 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg503:
-lit_8:			dw 8
+lit_255:			dw 255
 ntc_rg503_e:
 			IF ($ < 65536) && (ntc_rg504_e - ntc_rg504 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg504:
-lit_28:			dw 28
+lit_35:			dw 35
 ntc_rg504_e:
 			IF ($ < 65536) && (ntc_rg505_e - ntc_rg505 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg505:
-lit_9:			dw 9
+lit_34:			dw 34
 ntc_rg505_e:
 			IF ($ < 65536) && (ntc_rg506_e - ntc_rg506 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg506:
-lit_3:			dw 3
+lit_36:			dw 36
 ntc_rg506_e:
 			IF ($ < 65536) && (ntc_rg507_e - ntc_rg507 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg507:
-lit_16:			dw 16
+lit_8:			dw 8
 ntc_rg507_e:
 			IF ($ < 65536) && (ntc_rg508_e - ntc_rg508 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg508:
-lit_33:			dw 33
+lit_28:			dw 28
 ntc_rg508_e:
 			IF ($ < 65536) && (ntc_rg509_e - ntc_rg509 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg509:
-lit_66:			dw 66
+lit_9:			dw 9
 ntc_rg509_e:
 			IF ($ < 65536) && (ntc_rg510_e - ntc_rg510 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg510:
-lit_56:			dw 56
+lit_3:			dw 3
 ntc_rg510_e:
 			IF ($ < 65536) && (ntc_rg511_e - ntc_rg511 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg511:
-lit_68:			dw 68
+lit_16:			dw 16
 ntc_rg511_e:
 			IF ($ < 65536) && (ntc_rg512_e - ntc_rg512 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg512:
-lit_24:			dw 24
+lit_33:			dw 33
 ntc_rg512_e:
 			IF ($ < 65536) && (ntc_rg513_e - ntc_rg513 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg513:
-lit_79:			dw 79
+lit_66:			dw 66
 ntc_rg513_e:
 			IF ($ < 65536) && (ntc_rg514_e - ntc_rg514 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg514:
-lit_6:			dw 6
+lit_56:			dw 56
 ntc_rg514_e:
 			IF ($ < 65536) && (ntc_rg515_e - ntc_rg515 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg515:
-lit_48:			dw 48
+lit_68:			dw 68
 ntc_rg515_e:
 			IF ($ < 65536) && (ntc_rg516_e - ntc_rg516 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg516:
-lit_18:			dw 18
+lit_24:			dw 24
 ntc_rg516_e:
 			IF ($ < 65536) && (ntc_rg517_e - ntc_rg517 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg517:
-lit_47:			dw 47
+lit_79:			dw 79
 ntc_rg517_e:
 			IF ($ < 65536) && (ntc_rg518_e - ntc_rg518 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg518:
-lit_21:			dw 21
+lit_6:			dw 6
 ntc_rg518_e:
 			IF ($ < 65536) && (ntc_rg519_e - ntc_rg519 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg519:
-lit_57:			dw 57
+lit_48:			dw 48
 ntc_rg519_e:
 			IF ($ < 65536) && (ntc_rg520_e - ntc_rg520 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg520:
-lit_15:			dw 15
+lit_18:			dw 18
 ntc_rg520_e:
 			IF ($ < 65536) && (ntc_rg521_e - ntc_rg521 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg521:
-lit_52:			dw 52
+lit_47:			dw 47
 ntc_rg521_e:
 			IF ($ < 65536) && (ntc_rg522_e - ntc_rg522 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg522:
-lit_40:			dw 40
+lit_21:			dw 21
 ntc_rg522_e:
 			IF ($ < 65536) && (ntc_rg523_e - ntc_rg523 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg523:
-lit_14:			dw 14
+lit_57:			dw 57
 ntc_rg523_e:
 			IF ($ < 65536) && (ntc_rg524_e - ntc_rg524 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg524:
-lit_19:			dw 19
+lit_15:			dw 15
 ntc_rg524_e:
 			IF ($ < 65536) && (ntc_rg525_e - ntc_rg525 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg525:
-lit_5:			dw 5
+lit_52:			dw 52
 ntc_rg525_e:
 			IF ($ < 65536) && (ntc_rg526_e - ntc_rg526 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg526:
-lit_20:			dw 20
+lit_40:			dw 40
 ntc_rg526_e:
 			IF ($ < 65536) && (ntc_rg527_e - ntc_rg527 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg527:
-lit_42:			dw 42
+lit_14:			dw 14
 ntc_rg527_e:
 			IF ($ < 65536) && (ntc_rg528_e - ntc_rg528 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg528:
-lit_12:			dw 12
+lit_19:			dw 19
 ntc_rg528_e:
 			IF ($ < 65536) && (ntc_rg529_e - ntc_rg529 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg529:
-lit_41:			dw 41
+lit_5:			dw 5
 ntc_rg529_e:
 			IF ($ < 65536) && (ntc_rg530_e - ntc_rg530 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg530:
-lit_58:			dw 58
+lit_20:			dw 20
 ntc_rg530_e:
 			IF ($ < 65536) && (ntc_rg531_e - ntc_rg531 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg531:
-lit_49:			dw 49
+lit_42:			dw 42
 ntc_rg531_e:
 			IF ($ < 65536) && (ntc_rg532_e - ntc_rg532 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg532:
-lit_59:			dw 59
+lit_12:			dw 12
 ntc_rg532_e:
 			IF ($ < 65536) && (ntc_rg533_e - ntc_rg533 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg533:
-lit_25:			dw 25
+lit_41:			dw 41
 ntc_rg533_e:
 			IF ($ < 65536) && (ntc_rg534_e - ntc_rg534 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg534:
-lit_51:			dw 51
+lit_58:			dw 58
 ntc_rg534_e:
 			IF ($ < 65536) && (ntc_rg535_e - ntc_rg535 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg535:
-lit_31:			dw 31
+lit_49:			dw 49
 ntc_rg535_e:
 			IF ($ < 65536) && (ntc_rg536_e - ntc_rg536 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg536:
-lit_39:			dw 39
+lit_59:			dw 59
 ntc_rg536_e:
 			IF ($ < 65536) && (ntc_rg537_e - ntc_rg537 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg537:
-lit_17:			dw 17
+lit_25:			dw 25
 ntc_rg537_e:
 			IF ($ < 65536) && (ntc_rg538_e - ntc_rg538 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg538:
-lit_44:			dw 44
+lit_51:			dw 51
 ntc_rg538_e:
 			IF ($ < 65536) && (ntc_rg539_e - ntc_rg539 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg539:
-lit_43:			dw 43
+lit_31:			dw 31
 ntc_rg539_e:
 			IF ($ < 65536) && (ntc_rg540_e - ntc_rg540 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg540:
-lit_71:			dw 71
+lit_39:			dw 39
 ntc_rg540_e:
 			IF ($ < 65536) && (ntc_rg541_e - ntc_rg541 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg541:
-lit_62:			dw 62
+lit_17:			dw 17
 ntc_rg541_e:
 			IF ($ < 65536) && (ntc_rg542_e - ntc_rg542 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg542:
-lit_55:			dw 55
+lit_44:			dw 44
 ntc_rg542_e:
 			IF ($ < 65536) && (ntc_rg543_e - ntc_rg543 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg543:
-lit_69:			dw 69
+lit_43:			dw 43
 ntc_rg543_e:
 			IF ($ < 65536) && (ntc_rg544_e - ntc_rg544 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg544:
-lit_60:			dw 60
+lit_71:			dw 71
 ntc_rg544_e:
 			IF ($ < 65536) && (ntc_rg545_e - ntc_rg545 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg545:
-lit_61:			dw 61
+lit_62:			dw 62
 ntc_rg545_e:
 			IF ($ < 65536) && (ntc_rg546_e - ntc_rg546 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg546:
-lit_53:			dw 53
+lit_55:			dw 55
 ntc_rg546_e:
 			IF ($ < 65536) && (ntc_rg547_e - ntc_rg547 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg547:
-lit_67:			dw 67
+lit_69:			dw 69
 ntc_rg547_e:
 			IF ($ < 65536) && (ntc_rg548_e - ntc_rg548 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg548:
-lit_50:			dw 50
+lit_60:			dw 60
 ntc_rg548_e:
 			IF ($ < 65536) && (ntc_rg549_e - ntc_rg549 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg549:
-lit_27:			dw 27
+lit_61:			dw 61
 ntc_rg549_e:
 			IF ($ < 65536) && (ntc_rg550_e - ntc_rg550 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg550:
-lit_37:			dw 37
+lit_53:			dw 53
 ntc_rg550_e:
 			IF ($ < 65536) && (ntc_rg551_e - ntc_rg551 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg551:
-lit_45:			dw 45
+lit_67:			dw 67
 ntc_rg551_e:
 			IF ($ < 65536) && (ntc_rg552_e - ntc_rg552 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg552:
-lit_38:			dw 38
+lit_50:			dw 50
 ntc_rg552_e:
 			IF ($ < 65536) && (ntc_rg553_e - ntc_rg553 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg553:
-lit_46:			dw 46
+lit_27:			dw 27
 ntc_rg553_e:
 			IF ($ < 65536) && (ntc_rg554_e - ntc_rg554 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg554:
-lit_54:			dw 54
+lit_37:			dw 37
 ntc_rg554_e:
 			IF ($ < 65536) && (ntc_rg555_e - ntc_rg555 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg555:
-lit_64:			dw 64
+lit_45:			dw 45
 ntc_rg555_e:
 			IF ($ < 65536) && (ntc_rg556_e - ntc_rg556 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg556:
-lit_65:			dw 65
+lit_38:			dw 38
 ntc_rg556_e:
 			IF ($ < 65536) && (ntc_rg557_e - ntc_rg557 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg557:
-lit_26:			dw 26
+lit_46:			dw 46
 ntc_rg557_e:
 			IF ($ < 65536) && (ntc_rg558_e - ntc_rg558 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg558:
-lit_254:			dw 254
+lit_54:			dw 54
 ntc_rg558_e:
 			IF ($ < 65536) && (ntc_rg559_e - ntc_rg559 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg559:
-lit_7:			dw 7
+lit_64:			dw 64
 ntc_rg559_e:
 			IF ($ < 65536) && (ntc_rg560_e - ntc_rg560 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg560:
-lit_97:			dw 97
+lit_65:			dw 65
 ntc_rg560_e:
 			IF ($ < 65536) && (ntc_rg561_e - ntc_rg561 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg561:
-vp_arr_song_hdr:			dw arr_song_hdr
+lit_26:			dw 26
 ntc_rg561_e:
 			IF ($ < 65536) && (ntc_rg562_e - ntc_rg562 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg562:
-vp_arr_song_ord:			dw arr_song_ord
+lit_254:			dw 254
 ntc_rg562_e:
 			IF ($ < 65536) && (ntc_rg563_e - ntc_rg563 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg563:
-vp_arr_song_ins:			dw arr_song_ins
+lit_7:			dw 7
 ntc_rg563_e:
 			IF ($ < 65536) && (ntc_rg564_e - ntc_rg564 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg564:
-lit_256:			dw 256
+lit_97:			dw 97
 ntc_rg564_e:
 			IF ($ < 65536) && (ntc_rg565_e - ntc_rg565 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg565:
-vp_arr_song_cn:			dw arr_song_cn
+vp_arr_song_hdr:			dw arr_song_hdr
 ntc_rg565_e:
 			IF ($ < 65536) && (ntc_rg566_e - ntc_rg566 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg566:
-lit_384:			dw 384
+vp_arr_song_ord:			dw arr_song_ord
 ntc_rg566_e:
 			IF ($ < 65536) && (ntc_rg567_e - ntc_rg567 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg567:
-vp_arr_song_cx:			dw arr_song_cx
+vp_arr_song_ins:			dw arr_song_ins
 ntc_rg567_e:
 			IF ($ < 65536) && (ntc_rg568_e - ntc_rg568 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg568:
-lit_80:			dw 80
+lit_256:			dw 256
 ntc_rg568_e:
 			IF ($ < 65536) && (ntc_rg569_e - ntc_rg569 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg569:
-lit_22:			dw 22
+vp_arr_song_cn:			dw arr_song_cn
 ntc_rg569_e:
 			IF ($ < 65536) && (ntc_rg570_e - ntc_rg570 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg570:
-lit_78:			dw 78
+lit_384:			dw 384
 ntc_rg570_e:
 			IF ($ < 65536) && (ntc_rg571_e - ntc_rg571 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg571:
-lit_m1:			dw -1
+vp_arr_song_cx:			dw arr_song_cx
 ntc_rg571_e:
 			IF ($ < 65536) && (ntc_rg572_e - ntc_rg572 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg572:
-lit_76:			dw 76
-
+lit_80:			dw 80
 ntc_rg572_e:
 			IF ($ < 65536) && (ntc_rg573_e - ntc_rg573 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg573:
-; ============================================================
-; Strings
-; ============================================================
-
+lit_22:			dw 22
 ntc_rg573_e:
 			IF ($ < 65536) && (ntc_rg574_e - ntc_rg574 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg574:
-str0:			db "A", 0
+lit_78:			dw 78
 ntc_rg574_e:
 			IF ($ < 65536) && (ntc_rg575_e - ntc_rg575 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg575:
-str1:			db "C", 0
+lit_m1:			dw -1
 ntc_rg575_e:
 			IF ($ < 65536) && (ntc_rg576_e - ntc_rg576 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg576:
-str2:			db "*", 0
+lit_76:			dw 76
+
 ntc_rg576_e:
 			IF ($ < 65536) && (ntc_rg577_e - ntc_rg577 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg577:
-str3:			db "/", 0
+; ============================================================
+; Strings
+; ============================================================
+
 ntc_rg577_e:
 			IF ($ < 65536) && (ntc_rg578_e - ntc_rg578 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg578:
-str4:			db 0, 0
+str0:			db "A", 0
 ntc_rg578_e:
 			IF ($ < 65536) && (ntc_rg579_e - ntc_rg579 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg579:
-str5:			db "LOAD", 0
+str1:			db "C", 0
 ntc_rg579_e:
 			IF ($ < 65536) && (ntc_rg580_e - ntc_rg580 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg580:
-str6:			db "SAVE", 0
+str2:			db "*", 0
 ntc_rg580_e:
 			IF ($ < 65536) && (ntc_rg581_e - ntc_rg581 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg581:
-str7:			db "SEQUENTIAL", 0
+str3:			db "/", 0
 ntc_rg581_e:
 			IF ($ < 65536) && (ntc_rg582_e - ntc_rg582 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg582:
-str8:			db "RANDOMACCESS", 0
+str4:			db 0, 0
 ntc_rg582_e:
 			IF ($ < 65536) && (ntc_rg583_e - ntc_rg583 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg583:
-str9:			db "DELETE", 0
+str5:			db "LOAD", 0
 ntc_rg583_e:
 			IF ($ < 65536) && (ntc_rg584_e - ntc_rg584 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg584:
-str10:			db "RENAME", 0
+str6:			db "SAVE", 0
 ntc_rg584_e:
 			IF ($ < 65536) && (ntc_rg585_e - ntc_rg585 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg585:
-str11:			db "EXISTS", 0
+str7:			db "SEQUENTIAL", 0
 ntc_rg585_e:
 			IF ($ < 65536) && (ntc_rg586_e - ntc_rg586 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg586:
-str12:			db "SIZE", 0
+str8:			db "RANDOMACCESS", 0
 ntc_rg586_e:
 			IF ($ < 65536) && (ntc_rg587_e - ntc_rg587 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg587:
-str13:			db "MULTIPLE", 0
+str9:			db "DELETE", 0
 ntc_rg587_e:
 			IF ($ < 65536) && (ntc_rg588_e - ntc_rg588 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg588:
-str14:			db "DIRECTORY", 0
+str10:			db "RENAME", 0
 ntc_rg588_e:
 			IF ($ < 65536) && (ntc_rg589_e - ntc_rg589 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg589:
-str15:			db "PATHS", 0
+str11:			db "EXISTS", 0
 ntc_rg589_e:
 			IF ($ < 65536) && (ntc_rg590_e - ntc_rg590 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg590:
-str16:			db "MAXOPEN", 0
+str12:			db "SIZE", 0
 ntc_rg590_e:
 			IF ($ < 65536) && (ntc_rg591_e - ntc_rg591 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg591:
-str17:			db "RECORDSIZE", 0
+str13:			db "MULTIPLE", 0
 ntc_rg591_e:
 			IF ($ < 65536) && (ntc_rg592_e - ntc_rg592 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg592:
-str18:			db 0
+str14:			db "DIRECTORY", 0
 ntc_rg592_e:
 			IF ($ < 65536) && (ntc_rg593_e - ntc_rg593 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg593:
-str19:			db "SD", 0
+str15:			db "PATHS", 0
 ntc_rg593_e:
 			IF ($ < 65536) && (ntc_rg594_e - ntc_rg594 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg594:
-str20:			db "UNTITLED", 0
+str16:			db "MAXOPEN", 0
 ntc_rg594_e:
 			IF ($ < 65536) && (ntc_rg595_e - ntc_rg595 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg595:
-str21:			db "DEMO TUNE", 0
+str17:			db "RECORDSIZE", 0
 ntc_rg595_e:
 			IF ($ < 65536) && (ntc_rg596_e - ntc_rg596 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg596:
-str22:			db "0123456789ABCDEF", 0
+str18:			db 0
 ntc_rg596_e:
 			IF ($ < 65536) && (ntc_rg597_e - ntc_rg597 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg597:
-str23:			db "AY1 A", 0
+str19:			db "SD", 0
 ntc_rg597_e:
 			IF ($ < 65536) && (ntc_rg598_e - ntc_rg598 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg598:
-str24:			db "AY1 B", 0
+str20:			db "UNTITLED", 0
 ntc_rg598_e:
 			IF ($ < 65536) && (ntc_rg599_e - ntc_rg599 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg599:
-str25:			db "AY1 C", 0
+str21:			db "DEMO TUNE", 0
 ntc_rg599_e:
 			IF ($ < 65536) && (ntc_rg600_e - ntc_rg600 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg600:
-str26:			db "AY2 A", 0
+str22:			db "0123456789ABCDEF", 0
 ntc_rg600_e:
 			IF ($ < 65536) && (ntc_rg601_e - ntc_rg601 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg601:
-str27:			db "AY2 B", 0
+str23:			db "AY1 A", 0
 ntc_rg601_e:
 			IF ($ < 65536) && (ntc_rg602_e - ntc_rg602 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg602:
-str28:			db "AY2 C", 0
+str24:			db "AY1 B", 0
 ntc_rg602_e:
 			IF ($ < 65536) && (ntc_rg603_e - ntc_rg603 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg603:
-str29:			db "AY3 A", 0
+str25:			db "AY1 C", 0
 ntc_rg603_e:
 			IF ($ < 65536) && (ntc_rg604_e - ntc_rg604 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg604:
-str30:			db "AY3 B", 0
+str26:			db "AY2 A", 0
 ntc_rg604_e:
 			IF ($ < 65536) && (ntc_rg605_e - ntc_rg605 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg605:
-str31:			db "AY3 C", 0
+str27:			db "AY2 B", 0
 ntc_rg605_e:
 			IF ($ < 65536) && (ntc_rg606_e - ntc_rg606 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg606:
-str32:			db "SID 1", 0
+str28:			db "AY2 C", 0
 ntc_rg606_e:
 			IF ($ < 65536) && (ntc_rg607_e - ntc_rg607 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg607:
-str33:			db "SID 2", 0
+str29:			db "AY3 A", 0
 ntc_rg607_e:
 			IF ($ < 65536) && (ntc_rg608_e - ntc_rg608 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg608:
-str34:			db "SID 3", 0
+str30:			db "AY3 B", 0
 ntc_rg608_e:
 			IF ($ < 65536) && (ntc_rg609_e - ntc_rg609 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg609:
-str35:			db "WAVE", 0
+str31:			db "AY3 C", 0
 ntc_rg609_e:
 			IF ($ < 65536) && (ntc_rg610_e - ntc_rg610 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg610:
-str36:			db "ATTACK", 0
+str32:			db "SID 1", 0
 ntc_rg610_e:
 			IF ($ < 65536) && (ntc_rg611_e - ntc_rg611 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg611:
-str37:			db "DECAY", 0
+str33:			db "SID 2", 0
 ntc_rg611_e:
 			IF ($ < 65536) && (ntc_rg612_e - ntc_rg612 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg612:
-str38:			db "SUSTAN", 0
+str34:			db "SID 3", 0
 ntc_rg612_e:
 			IF ($ < 65536) && (ntc_rg613_e - ntc_rg613 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg613:
-str39:			db "RELEAS", 0
+str35:			db "WAVE", 0
 ntc_rg613_e:
 			IF ($ < 65536) && (ntc_rg614_e - ntc_rg614 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg614:
-str40:			db "PULSE", 0
+str36:			db "ATTACK", 0
 ntc_rg614_e:
 			IF ($ < 65536) && (ntc_rg615_e - ntc_rg615 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg615:
-str41:			db "PWSWEP", 0
+str37:			db "DECAY", 0
 ntc_rg615_e:
 			IF ($ < 65536) && (ntc_rg616_e - ntc_rg616 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg616:
-str42:			db "VIBDEP", 0
+str38:			db "SUSTAN", 0
 ntc_rg616_e:
 			IF ($ < 65536) && (ntc_rg617_e - ntc_rg617 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg617:
-str43:			db "VIBRAT", 0
+str39:			db "RELEAS", 0
 ntc_rg617_e:
 			IF ($ < 65536) && (ntc_rg618_e - ntc_rg618 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg618:
-str44:			db "ARP 1", 0
+str40:			db "PULSE", 0
 ntc_rg618_e:
 			IF ($ < 65536) && (ntc_rg619_e - ntc_rg619 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg619:
-str45:			db "ARP 2", 0
+str41:			db "PWSWEP", 0
 ntc_rg619_e:
 			IF ($ < 65536) && (ntc_rg620_e - ntc_rg620 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg620:
-str46:			db "NOISE", 0
+str42:			db "VIBDEP", 0
 ntc_rg620_e:
 			IF ($ < 65536) && (ntc_rg621_e - ntc_rg621 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg621:
-str47:			db "CUTOFF", 0
+str43:			db "VIBRAT", 0
 ntc_rg621_e:
 			IF ($ < 65536) && (ntc_rg622_e - ntc_rg622 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg622:
-str48:			db "RESON", 0
+str44:			db "ARP 1", 0
 ntc_rg622_e:
 			IF ($ < 65536) && (ntc_rg623_e - ntc_rg623 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg623:
-str49:			db "FILTER", 0
+str45:			db "ARP 2", 0
 ntc_rg623_e:
 			IF ($ < 65536) && (ntc_rg624_e - ntc_rg624 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg624:
-str50:			db "SLIDE", 0
+str46:			db "NOISE", 0
 ntc_rg624_e:
 			IF ($ < 65536) && (ntc_rg625_e - ntc_rg625 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg625:
-str51:			db "SONG", 0
+str47:			db "CUTOFF", 0
 ntc_rg625_e:
 			IF ($ < 65536) && (ntc_rg626_e - ntc_rg626 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg626:
-str52:			db " CYBORG SYNTHESIZER  ", 0
+str48:			db "RESON", 0
 ntc_rg626_e:
 			IF ($ < 65536) && (ntc_rg627_e - ntc_rg627 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg627:
-str53:			db "PLAY", 0
+str49:			db "FILTER", 0
 ntc_rg627_e:
 			IF ($ < 65536) && (ntc_rg628_e - ntc_rg628 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg628:
-str54:			db "STOP", 0
+str50:			db "SLIDE", 0
 ntc_rg628_e:
 			IF ($ < 65536) && (ntc_rg629_e - ntc_rg629 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg629:
-str55:			db " EDIT", 0
+str51:			db "SONG", 0
 ntc_rg629_e:
 			IF ($ < 65536) && (ntc_rg630_e - ntc_rg630 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg630:
-str56:			db "     ", 0
+str52:			db " CYBORG SYNTHESIZER  ", 0
 ntc_rg630_e:
 			IF ($ < 65536) && (ntc_rg631_e - ntc_rg631 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg631:
-str57:			db "CAPS+ P play R loop A pat I ins O song M mute S save L load H help", 0
+str53:			db "PLAY", 0
 ntc_rg631_e:
 			IF ($ < 65536) && (ntc_rg632_e - ntc_rg632 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg632:
-str58:			db "CAPS+ P play A pat I ins O song  UP/DOWN pick  LEFT/RIGHT turn", 0
+str54:			db "STOP", 0
 ntc_rg632_e:
 			IF ($ < 65536) && (ntc_rg633_e - ntc_rg633 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg633:
-str59:			db "CAPS+ P play A pat I ins  LEFT/RIGHT pattern  RETURN insert  DEL delete", 0
+str55:			db " EDIT", 0
 ntc_rg633_e:
 			IF ($ < 65536) && (ntc_rg634_e - ntc_rg634 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg634:
-str60:			db "any key: back", 0
+str56:			db "     ", 0
 ntc_rg634_e:
 			IF ($ < 65536) && (ntc_rg635_e - ntc_rg635 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg635:
-str61:			db "   ", 0
+str57:			db "CAPS+ P play R loop A pat I ins O song M mute S save L load H help", 0
 ntc_rg635_e:
 			IF ($ < 65536) && (ntc_rg636_e - ntc_rg636 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg636:
-str62:			db "ORD ", 0
+str58:			db "CAPS+ P play A pat I ins O song  UP/DOWN pick  LEFT/RIGHT turn", 0
 ntc_rg636_e:
 			IF ($ < 65536) && (ntc_rg637_e - ntc_rg637 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg637:
-str63:			db " PAT ", 0
+str59:			db "CAPS+ P play A pat I ins  LEFT/RIGHT pattern  RETURN insert  DEL delete", 0
 ntc_rg637_e:
 			IF ($ < 65536) && (ntc_rg638_e - ntc_rg638 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg638:
-str64:			db " ROW ", 0
+str60:			db "any key: back", 0
 ntc_rg638_e:
 			IF ($ < 65536) && (ntc_rg639_e - ntc_rg639 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg639:
-str65:			db "  INS ", 0
+str61:			db "   ", 0
 ntc_rg639_e:
 			IF ($ < 65536) && (ntc_rg640_e - ntc_rg640 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg640:
-str66:			db " VOL ", 0
+str62:			db "ORD ", 0
 ntc_rg640_e:
 			IF ($ < 65536) && (ntc_rg641_e - ntc_rg641 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg641:
-str67:			db " OCT ", 0
+str63:			db " PAT ", 0
 ntc_rg641_e:
 			IF ($ < 65536) && (ntc_rg642_e - ntc_rg642 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg642:
-str68:			db " STEP ", 0
+str64:			db " ROW ", 0
 ntc_rg642_e:
 			IF ($ < 65536) && (ntc_rg643_e - ntc_rg643 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg643:
-str69:			db " SPEED ", 0
+str65:			db "  INS ", 0
 ntc_rg643_e:
 			IF ($ < 65536) && (ntc_rg644_e - ntc_rg644 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg644:
-str70:			db "INSTRUMENT ", 0
+str66:			db " VOL ", 0
 ntc_rg644_e:
 			IF ($ < 65536) && (ntc_rg645_e - ntc_rg645 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg645:
-str71:			db "(AY: wave bit 0 square, bit 3 noise;  SID: all four bits)", 0
+str67:			db " OCT ", 0
 ntc_rg645_e:
 			IF ($ < 65536) && (ntc_rg646_e - ntc_rg646 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg646:
-str72:			db "WAVE 1 pulse 2 saw 4 triangle 8 noise (add them up: SID); AY: any of 1 2 4 is a square", 0
+str68:			db " STEP ", 0
 ntc_rg646_e:
 			IF ($ < 65536) && (ntc_rg647_e - ntc_rg647 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg647:
-str73:			db "ATTACK 0 = at once ... 15 = slowest", 0
+str69:			db " SPEED ", 0
 ntc_rg647_e:
 			IF ($ < 65536) && (ntc_rg648_e - ntc_rg648 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg648:
-str74:			db "DECAY down to the sustain level, 0 = at once ... 15 = slowest", 0
+str70:			db "INSTRUMENT ", 0
 ntc_rg648_e:
 			IF ($ < 65536) && (ntc_rg649_e - ntc_rg649 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg649:
-str75:			db "SUSTAN level held while the key is down 0-15", 0
+str71:			db "(AY: wave bit 0 square, bit 3 noise;  SID: all four bits)", 0
 ntc_rg649_e:
 			IF ($ < 65536) && (ntc_rg650_e - ntc_rg650 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg650:
-str76:			db "RELEAS fade after the note off, 0 = at once ... 15 = slowest", 0
+str72:			db "WAVE 1 pulse 2 saw 4 triangle 8 noise (add them up: SID); AY: any of 1 2 4 is a square", 0
 ntc_rg650_e:
 			IF ($ < 65536) && (ntc_rg651_e - ntc_rg651 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg651:
-str77:			db "PULSE SID pulse width, 8 = half and half", 0
+str73:			db "ATTACK 0 = at once ... 15 = slowest", 0
 ntc_rg651_e:
 			IF ($ < 65536) && (ntc_rg652_e - ntc_rg652 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg652:
-str78:			db "PWSWEP SID pulse width sweep: 8 = still, more = widening, less = narrowing", 0
+str74:			db "DECAY down to the sustain level, 0 = at once ... 15 = slowest", 0
 ntc_rg652_e:
 			IF ($ < 65536) && (ntc_rg653_e - ntc_rg653 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg653:
-str79:			db "VIBDEP vibrato depth, 0 = off", 0
+str75:			db "SUSTAN level held while the key is down 0-15", 0
 ntc_rg653_e:
 			IF ($ < 65536) && (ntc_rg654_e - ntc_rg654 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg654:
-str80:			db "VIBRAT vibrato speed", 0
+str76:			db "RELEAS fade after the note off, 0 = at once ... 15 = slowest", 0
 ntc_rg654_e:
 			IF ($ < 65536) && (ntc_rg655_e - ntc_rg655 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg655:
-str81:			db "ARP 1 arpeggio: semitones above the note (the chord's 2nd note), 0 = no arpeggio", 0
+str77:			db "PULSE SID pulse width, 8 = half and half", 0
 ntc_rg655_e:
 			IF ($ < 65536) && (ntc_rg656_e - ntc_rg656 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg656:
-str82:			db "ARP 2 arpeggio: semitones above the note (the chord's 3rd note)", 0
+str78:			db "PWSWEP SID pulse width sweep: 8 = still, more = widening, less = narrowing", 0
 ntc_rg656_e:
 			IF ($ < 65536) && (ntc_rg657_e - ntc_rg657 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg657:
-str83:			db "NOISE noise period 0-31 when the wave has noise (AY: one noise generator a chip); SID, WAVE 0: d"
-			db "rum 1-7", 0
+str79:			db "VIBDEP vibrato depth, 0 = off", 0
 ntc_rg657_e:
 			IF ($ < 65536) && (ntc_rg658_e - ntc_rg658 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg658:
-str84:			db "CUTOFF SID filter cutoff", 0
+str80:			db "VIBRAT vibrato speed", 0
 ntc_rg658_e:
 			IF ($ < 65536) && (ntc_rg659_e - ntc_rg659 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg659:
-str85:			db "RESON SID filter resonance", 0
+str81:			db "ARP 1 arpeggio: semitones above the note (the chord's 2nd note), 0 = no arpeggio", 0
 ntc_rg659_e:
 			IF ($ < 65536) && (ntc_rg660_e - ntc_rg660 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg660:
-str86:			db "FILTER SID filter: 0 off  1 low pass  2 band pass  3 high pass", 0
+str82:			db "ARP 2 arpeggio: semitones above the note (the chord's 3rd note)", 0
 ntc_rg660_e:
 			IF ($ < 65536) && (ntc_rg661_e - ntc_rg661 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg661:
-str87:			db "SLIDE the pitch starts higher and falls: how far, 0 = none; 16-31 fast, deeper on the SID", 0
+str83:			db "NOISE noise period 0-31 when the wave has noise (AY: one noise generator a chip); SID, WAVE 0: d"
+			db "rum 1-7", 0
 ntc_rg661_e:
 			IF ($ < 65536) && (ntc_rg662_e - ntc_rg662 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg662:
-str88:			db "  ", 0
+str84:			db "CUTOFF SID filter cutoff", 0
 ntc_rg662_e:
 			IF ($ < 65536) && (ntc_rg663_e - ntc_rg663 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg663:
-str89:			db "SONG ORDER  (a pattern number at each position)   SPEED ", 0
+str85:			db "RESON SID filter resonance", 0
 ntc_rg663_e:
 			IF ($ < 65536) && (ntc_rg664_e - ntc_rg664 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg664:
-str90:			db " frames a row", 0
+str86:			db "FILTER SID filter: 0 off  1 low pass  2 band pass  3 high pass", 0
 ntc_rg664_e:
 			IF ($ < 65536) && (ntc_rg665_e - ntc_rg665 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg665:
-str91:			db "LEFT/RIGHT pattern at position, RETURN adds a position, DEL removes it", 0
+str87:			db "SLIDE the pitch starts higher and falls: how far, 0 = none; 16-31 fast, deeper on the SID", 0
 ntc_rg665_e:
 			IF ($ < 65536) && (ntc_rg666_e - ntc_rg666 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg666:
-str92:			db "CYBORG SYNTHESIZER for the ZX Spectrum Next", 0
+str88:			db "  ", 0
 ntc_rg666_e:
 			IF ($ < 65536) && (ntc_rg667_e - ntc_rg667 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg667:
-str93:			db "12 voices: 3 TurboSound AYs (9) + 3 soft SIDs made in software (DAC)", 0
+str89:			db "SONG ORDER  (a pattern number at each position)   SPEED ", 0
 ntc_rg667_e:
 			IF ($ < 65536) && (ntc_rg668_e - ntc_rg668 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg668:
-str94:			db "PIANO   Z S X D C V G B H N J M = octave, Q 2 W 3 E R 5 T 6 Y 7 U I = above", 0
+str90:			db " frames a row", 0
 ntc_rg668_e:
 			IF ($ < 65536) && (ntc_rg669_e - ntc_rg669 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg669:
-str95:			db "        SYM+N M octave   SYM+Y U instrument   SYM+J H volume", 0
+str91:			db "LEFT/RIGHT pattern at position, RETURN adds a position, DEL removes it", 0
 ntc_rg669_e:
 			IF ($ < 65536) && (ntc_rg670_e - ntc_rg670 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg670:
-str96:			db "CURSOR  CAPS+5 6 7 8 move, CAPS+1 next track, SYM+CAPS+UP/DOWN order", 0
+str92:			db "CYBORG SYNTHESIZER for the ZX Spectrum Next", 0
 ntc_rg670_e:
 			IF ($ < 65536) && (ntc_rg671_e - ntc_rg671 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg671:
-str97:			db "EDIT    SPACE entry on/off, CAPS+C note off, CAPS+0 clears a cell", 0
+str93:			db "12 voices: 3 TurboSound AYs (9) + 3 soft SIDs made in software (DAC)", 0
 ntc_rg671_e:
 			IF ($ < 65536) && (ntc_rg672_e - ntc_rg672 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg672:
-str98:			db "PLAY    CAPS+P play / stop, CAPS+R loop (both follow); CAPS+ENTER plain player", 0
+str94:			db "PIANO   Z S X D C V G B H N J M = octave, Q 2 W 3 E R 5 T 6 Y 7 U I = above", 0
 ntc_rg672_e:
 			IF ($ < 65536) && (ntc_rg673_e - ntc_rg673 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg673:
-str99:			db "VIEWS   CAPS+A pattern  I instrument  O order  M mute track  H help", 0
+str95:			db "        SYM+N M octave   SYM+Y U instrument   SYM+J H volume", 0
 ntc_rg673_e:
 			IF ($ < 65536) && (ntc_rg674_e - ntc_rg674 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg674:
-str100:			db "FILES   CAPS+S save  CAPS+L load  (NAME.CYS, current SD folder)", 0
+str96:			db "CURSOR  CAPS+5 6 7 8 move, CAPS+1 next track, SYM+CAPS+UP/DOWN order", 0
 ntc_rg674_e:
 			IF ($ < 65536) && (ntc_rg675_e - ntc_rg675 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg675:
-str101:			db "NEW     CAPS+N twice = an empty song", 0
+str97:			db "EDIT    SPACE entry on/off, CAPS+C note off, CAPS+0 clears a cell", 0
 ntc_rg675_e:
 			IF ($ < 65536) && (ntc_rg676_e - ntc_rg676 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg676:
-str102:			db "SYM = Symbol Shift, CAPS = Caps Shift  (PC: Ctrl = SYM, Shift = CAPS)", 0
+str98:			db "PLAY    CAPS+P play / stop, CAPS+R loop (both follow); CAPS+ENTER plain player", 0
 ntc_rg676_e:
 			IF ($ < 65536) && (ntc_rg677_e - ntc_rg677 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg677:
-str103:			db "  PLAYING  -  ESC TO STOP  ", 0
+str99:			db "VIEWS   CAPS+A pattern  I instrument  O order  M mute track  H help", 0
 ntc_rg677_e:
 			IF ($ < 65536) && (ntc_rg678_e - ntc_rg678 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg678:
-str104:			db "ESC = CAPS+SPACE", 0
+str100:			db "FILES   CAPS+S save  CAPS+L load  (NAME.CYS, current SD folder)", 0
 ntc_rg678_e:
 			IF ($ < 65536) && (ntc_rg679_e - ntc_rg679 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg679:
-str105:			db "audition on track ", 0
+str101:			db "NEW     CAPS+N twice = an empty song", 0
 ntc_rg679_e:
 			IF ($ < 65536) && (ntc_rg680_e - ntc_rg680 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg680:
-str106:			db "                                                                          ", 0
+str102:			db "SYM = Symbol Shift, CAPS = Caps Shift  (PC: Ctrl = SYM, Shift = CAPS)", 0
 ntc_rg680_e:
 			IF ($ < 65536) && (ntc_rg681_e - ntc_rg681 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg681:
-str107:			db "SAVE as: ", 0
+str103:			db "  PLAYING  -  ESC TO STOP  ", 0
 ntc_rg681_e:
 			IF ($ < 65536) && (ntc_rg682_e - ntc_rg682 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg682:
-str108:			db "_     (RETURN saves, ESC cancels)    ", 0
+str104:			db "ESC = CAPS+SPACE", 0
 ntc_rg682_e:
 			IF ($ < 65536) && (ntc_rg683_e - ntc_rg683 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg683:
-str109:			db "LOAD: ", 0
+str105:			db "audition on track ", 0
 ntc_rg683_e:
 			IF ($ < 65536) && (ntc_rg684_e - ntc_rg684 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg684:
-str110:			db "_     (RETURN loads, ESC cancels)        ", 0
+str106:			db "                                                                          ", 0
 ntc_rg684_e:
 			IF ($ < 65536) && (ntc_rg685_e - ntc_rg685 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg685:
-str111:			db ".CYS", 0
+str107:			db "SAVE as: ", 0
 ntc_rg685_e:
 			IF ($ < 65536) && (ntc_rg686_e - ntc_rg686 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg686:
-str112:			db "SAVED ", 0
+str108:			db "_     (RETURN saves, ESC cancels)    ", 0
 ntc_rg686_e:
 			IF ($ < 65536) && (ntc_rg687_e - ntc_rg687 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg687:
-str113:			db "SAVE FAILED ", 0
+str109:			db "LOAD: ", 0
 ntc_rg687_e:
 			IF ($ < 65536) && (ntc_rg688_e - ntc_rg688 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg688:
-str114:			db "LOADED ", 0
+str110:			db "_     (RETURN loads, ESC cancels)        ", 0
 ntc_rg688_e:
 			IF ($ < 65536) && (ntc_rg689_e - ntc_rg689 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg689:
-str115:			db " NOT FOUND", 0
+str111:			db ".CYS", 0
 ntc_rg689_e:
 			IF ($ < 65536) && (ntc_rg690_e - ntc_rg690 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg690:
-str116:			db " IS A SONG FOR ZXN+", 0
+str112:			db "SAVED ", 0
 ntc_rg690_e:
 			IF ($ < 65536) && (ntc_rg691_e - ntc_rg691 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg691:
-str117:			db "LOAD FAILED ", 0
+str113:			db "SAVE FAILED ", 0
 ntc_rg691_e:
 			IF ($ < 65536) && (ntc_rg692_e - ntc_rg692 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg692:
-str118:			db "NEW SONG", 0
+str114:			db "LOADED ", 0
 ntc_rg692_e:
 			IF ($ < 65536) && (ntc_rg693_e - ntc_rg693 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg693:
-str119:			db "PRESS CAPS+N AGAIN TO CLEAR THE SONG", 0
-
+str115:			db " NOT FOUND", 0
 ntc_rg693_e:
 			IF ($ < 65536) && (ntc_rg694_e - ntc_rg694 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg694:
-; ============================================================
-; Keyword library (used)
-; ============================================================
-
+str116:			db " IS A SONG FOR ZXN+", 0
 ntc_rg694_e:
 			IF ($ < 65536) && (ntc_rg695_e - ntc_rg695 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg695:
+str117:			db "LOAD FAILED ", 0
+ntc_rg695_e:
+			IF ($ < 65536) && (ntc_rg696_e - ntc_rg696 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg696:
+str118:			db "NEW SONG", 0
+ntc_rg696_e:
+			IF ($ < 65536) && (ntc_rg697_e - ntc_rg697 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg697:
+str119:			db "PRESS CAPS+N AGAIN TO CLEAR THE SONG", 0
+
+ntc_rg697_e:
+			IF ($ < 65536) && (ntc_rg698_e - ntc_rg698 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg698:
+; ============================================================
+; Keyword library (used)
+; ============================================================
+
+ntc_rg698_e:
+			IF ($ < 65536) && (ntc_rg699_e - ntc_rg699 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg699:
 ;## ntc_data @shared ntc_d_nmode
 ; ------------------------------------------------------------
 ; Scratch space: the core every program has (with ntc_d_nmode). The rest of
@@ -15388,52 +15476,14 @@ ntc_next:		ret				; IX target that continues the thread
 ntc_csp:		dw 0			; caller SP, for kw_stop (and the normal mode stack)
 ntc_ip:			dw 0			; normal mode: thread position while out of the thread
 
-ntc_rg695_e:
-			IF ($ < 65536) && (ntc_rg696_e - ntc_rg696 + $ > 47616)	; fwdref-ok
-			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
-ntc_oom = 1		; (said once: the parts after this one reach it too)
-			ENDIF
-ntc_rg696:
-;## ntc_d_ticks @data
-ntc_ticks:		dw 0			; interrupt count (normal mode, platform handler)
-
-ntc_rg696_e:
-			IF ($ < 65536) && (ntc_rg697_e - ntc_rg697 + $ > 47616)	; fwdref-ok
-			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
-ntc_oom = 1		; (said once: the parts after this one reach it too)
-			ENDIF
-ntc_rg697:
-;## ntc_d_gnlo @data
-ntc_gnlo:		db 0			; ntc_getn: low byte
-
-ntc_rg697_e:
-			IF ($ < 65536) && (ntc_rg698_e - ntc_rg698 + $ > 47616)	; fwdref-ok
-			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
-ntc_oom = 1		; (said once: the parts after this one reach it too)
-			ENDIF
-ntc_rg698:
-;## ntc_d_nmode @data
-ntc_nmode:		db 0			; 1 = running in normal mode (waits let interrupts in)
-
-ntc_rg698_e:
-			IF ($ < 65536) && (ntc_rg699_e - ntc_rg699 + $ > 47616)	; fwdref-ok
-			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
-ntc_oom = 1		; (said once: the parts after this one reach it too)
-			ENDIF
-ntc_rg699:
-;## ntc_d_div @data
-ntc_mode:		db 0			; div mode 0=quotient 1=remainder
-ntc_sgnq:		db 0			; quotient sign (bit 7)
-ntc_sgnr:		db 0			; remainder sign (bit 7)
-
 ntc_rg699_e:
 			IF ($ < 65536) && (ntc_rg700_e - ntc_rg700 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg700:
-;## ntc_d_lead @data
-ntc_lead:		db 0			; printint: digit seen
+;## ntc_d_ticks @data
+ntc_ticks:		dw 0			; interrupt count (normal mode, platform handler)
 
 ntc_rg700_e:
 			IF ($ < 65536) && (ntc_rg701_e - ntc_rg701 + $ > 47616)	; fwdref-ok
@@ -15441,8 +15491,8 @@ ntc_rg700_e:
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg701:
-;## ntc_d_ivar @data
-ntc_ivar:		dw 0			; inputint / inkey: dest var
+;## ntc_d_gnlo @data
+ntc_gnlo:		db 0			; ntc_getn: low byte
 
 ntc_rg701_e:
 			IF ($ < 65536) && (ntc_rg702_e - ntc_rg702 + $ > 47616)	; fwdref-ok
@@ -15450,11 +15500,8 @@ ntc_rg701_e:
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg702:
-;## ntc_d_hook @data
-ntc_hookon:		db 0			; 1 = the Interrupt hook may run (set, and not running now)
-ntc_hookset:	db 0			; 1 = an Interrupt hook is set
-ntc_hookpend:	db 0			; 1 = an interrupt came, the hook runs at the next safe point
-ntc_hook:		dw 0			; the hook Sub's call stub
+;## ntc_d_nmode @data
+ntc_nmode:		db 0			; 1 = running in normal mode (waits let interrupts in)
 
 ntc_rg702_e:
 			IF ($ < 65536) && (ntc_rg703_e - ntc_rg703 + $ > 47616)	; fwdref-ok
@@ -15462,6 +15509,47 @@ ntc_rg702_e:
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
 ntc_rg703:
+;## ntc_d_div @data
+ntc_mode:		db 0			; div mode 0=quotient 1=remainder
+ntc_sgnq:		db 0			; quotient sign (bit 7)
+ntc_sgnr:		db 0			; remainder sign (bit 7)
+
+ntc_rg703_e:
+			IF ($ < 65536) && (ntc_rg704_e - ntc_rg704 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg704:
+;## ntc_d_lead @data
+ntc_lead:		db 0			; printint: digit seen
+
+ntc_rg704_e:
+			IF ($ < 65536) && (ntc_rg705_e - ntc_rg705 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg705:
+;## ntc_d_ivar @data
+ntc_ivar:		dw 0			; inputint / inkey: dest var
+
+ntc_rg705_e:
+			IF ($ < 65536) && (ntc_rg706_e - ntc_rg706 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg706:
+;## ntc_d_hook @data
+ntc_hookon:		db 0			; 1 = the Interrupt hook may run (set, and not running now)
+ntc_hookset:	db 0			; 1 = an Interrupt hook is set
+ntc_hookpend:	db 0			; 1 = an interrupt came, the hook runs at the next safe point
+ntc_hook:		dw 0			; the hook Sub's call stub
+
+ntc_rg706_e:
+			IF ($ < 65536) && (ntc_rg707_e - ntc_rg707 + $ > 47616)	; fwdref-ok
+			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
+ntc_oom = 1		; (said once: the parts after this one reach it too)
+			ENDIF
+ntc_rg707:
 ;## kw_stop ntc_data ntc_plat_exit @shared
 kw_stop:
 			ld ix, ntc_stop_back
@@ -15471,12 +15559,12 @@ ntc_stop_back:
 			ei
 			ret
 
-ntc_rg703_e:
-			IF ($ < 65536) && (ntc_rg704_e - ntc_rg704 + $ > 47616)	; fwdref-ok
+ntc_rg707_e:
+			IF ($ < 65536) && (ntc_rg708_e - ntc_rg708 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg704:
+ntc_rg708:
 ;## ntc_xnh ntc_data ntc_islots @shared
 ; ntc_xn for a program with an Interrupt hook (Interrupt MySub) or interrupt
 ; classes (Option Class Interrupt): the same window, then a pending hook
@@ -15550,24 +15638,24 @@ ntc_xn_hook:
 			ld hl, (ntc_hook)
 			jp (hl)
 
-ntc_rg704_e:
-			IF ($ < 65536) && (ntc_rg705_e - ntc_rg705 + $ > 47616)	; fwdref-ok
+ntc_rg708_e:
+			IF ($ < 65536) && (ntc_rg709_e - ntc_rg709 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg705:
+ntc_rg709:
 ;## kw_irq ntc_xn @shared
 ;kw_irq  - normal mode: a safe point the compiler puts in long runs
 ;  of keywords without a branch, so interrupts are not held off
 kw_irq:
 			jp ntc_xn
 
-ntc_rg705_e:
-			IF ($ < 65536) && (ntc_rg706_e - ntc_rg706 + $ > 47616)	; fwdref-ok
+ntc_rg709_e:
+			IF ($ < 65536) && (ntc_rg710_e - ntc_rg710 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg706:
+ntc_rg710:
 ;## kw_goto_iffalse (normal mode copy)
 ;kw_goto_iffalse, <label>  - branch if NZ (false)
 kw_goto_iffalse_n:
@@ -15582,12 +15670,12 @@ kw_goto_iffalse_n:
 			ld sp, hl
 			jp ntc_xn
 
-ntc_rg706_e:
-			IF ($ < 65536) && (ntc_rg707_e - ntc_rg707 + $ > 47616)	; fwdref-ok
+ntc_rg710_e:
+			IF ($ < 65536) && (ntc_rg711_e - ntc_rg711 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg707:
+ntc_rg711:
 ;## kw_goto_ifzero (normal mode copy)
 ;kw_goto_ifzero, <var>, <label>  - branch if var = 0
 kw_goto_ifzero_n:
@@ -15606,12 +15694,12 @@ kw_goto_ifzero_n:
 			ld sp, hl
 			jp ntc_xn
 
-ntc_rg707_e:
-			IF ($ < 65536) && (ntc_rg708_e - ntc_rg708 + $ > 47616)	; fwdref-ok
+ntc_rg711_e:
+			IF ($ < 65536) && (ntc_rg712_e - ntc_rg712 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg708:
+ntc_rg712:
 ;## ntc_for_jump (normal mode copy)
 ; tails for the FOR / NEXT keywords. DE = var value, HL = limit,
 ; SP = thread at the label word. Signed compare by flipping bit 15.
@@ -15694,12 +15782,12 @@ ntc_for_end_n:
 			pop hl
 			jp ntc_xn
 
-ntc_rg708_e:
-			IF ($ < 65536) && (ntc_rg709_e - ntc_rg709 + $ > 47616)	; fwdref-ok
+ntc_rg712_e:
+			IF ($ < 65536) && (ntc_rg713_e - ntc_rg713 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg709:
+ntc_rg713:
 ;## kw_forupv (normal mode copy) ntc_for_jump
 ;kw_forupv, <var>, <limit var>, <endlabel>
 kw_forupv_n:
@@ -15714,12 +15802,12 @@ kw_forupv_n:
 			ld l, a
 			jp ntc_for_gt_n
 
-ntc_rg709_e:
-			IF ($ < 65536) && (ntc_rg710_e - ntc_rg710 + $ > 47616)	; fwdref-ok
+ntc_rg713_e:
+			IF ($ < 65536) && (ntc_rg714_e - ntc_rg714 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg710:
+ntc_rg714:
 ;## kw_fordnv (normal mode copy) ntc_for_jump
 ;kw_fordnv, <var>, <limit var>, <endlabel>
 kw_fordnv_n:
@@ -15734,12 +15822,12 @@ kw_fordnv_n:
 			ld l, a
 			jp ntc_for_lt_n
 
-ntc_rg710_e:
-			IF ($ < 65536) && (ntc_rg711_e - ntc_rg711 + $ > 47616)	; fwdref-ok
+ntc_rg714_e:
+			IF ($ < 65536) && (ntc_rg715_e - ntc_rg715 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg711:
+ntc_rg715:
 ;## kw_next1l (normal mode copy) ntc_for_jump
 ;kw_next1l, <var>, <literal limit>, <toplabel>
 ;  NEXT for STEP 1: inc var, back to the top while var <= limit
@@ -15760,12 +15848,12 @@ ntc_n1l_nc_n:
 			sbc a, a
 			jp ntc_for_le_n
 
-ntc_rg711_e:
-			IF ($ < 65536) && (ntc_rg712_e - ntc_rg712 + $ > 47616)	; fwdref-ok
+ntc_rg715_e:
+			IF ($ < 65536) && (ntc_rg716_e - ntc_rg716 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg712:
+ntc_rg716:
 ;## kw_next1v (normal mode copy) ntc_for_jump
 ;kw_next1v, <var>, <limit var>, <toplabel>
 kw_next1v_n:
@@ -15789,12 +15877,12 @@ ntc_n1v_nc_n:
 			sbc a, a
 			jp ntc_for_le_n
 
-ntc_rg712_e:
-			IF ($ < 65536) && (ntc_rg713_e - ntc_rg713 + $ > 47616)	; fwdref-ok
+ntc_rg716_e:
+			IF ($ < 65536) && (ntc_rg717_e - ntc_rg717 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg713:
+ntc_rg717:
 ;## ntc_nextadd
 ; var += literal step. Pops var and step. Leaves DE = new value, A = #FF when
 ; it went past 32767 or -32768 (the loop ends), else 0.
@@ -15817,12 +15905,12 @@ ntc_nextadd:
 ntc_na_ok:
 			jp (ix)
 
-ntc_rg713_e:
-			IF ($ < 65536) && (ntc_rg714_e - ntc_rg714 + $ > 47616)	; fwdref-ok
+ntc_rg717_e:
+			IF ($ < 65536) && (ntc_rg718_e - ntc_rg718 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg714:
+ntc_rg718:
 ;## kw_nextdnv (normal mode copy) ntc_nextadd ntc_for_jump
 ;kw_nextdnv, <var>, <literal step>, <limit var>, <toplabel>
 kw_nextdnv_n:
@@ -15836,12 +15924,12 @@ ntc_ndv_back_n:
 			ld l, c
 			jp ntc_for_ge_n
 
-ntc_rg714_e:
-			IF ($ < 65536) && (ntc_rg715_e - ntc_rg715 + $ > 47616)	; fwdref-ok
+ntc_rg718_e:
+			IF ($ < 65536) && (ntc_rg719_e - ntc_rg719 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg715:
+ntc_rg719:
 ;## kw_ltov
 ;kw_ltov, <literal>, <destvar>
 kw_ltov:
@@ -15852,12 +15940,12 @@ kw_ltov:
 			ld (hl), d
 			ret
 
-ntc_rg715_e:
-			IF ($ < 65536) && (ntc_rg716_e - ntc_rg716 + $ > 47616)	; fwdref-ok
+ntc_rg719_e:
+			IF ($ < 65536) && (ntc_rg720_e - ntc_rg720 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg716:
+ntc_rg720:
 ;## kw_vtov
 ;kw_vtov, <sourcevar>, <destvar>
 kw_vtov:
@@ -15871,12 +15959,12 @@ kw_vtov:
 			ld (hl), d
 			ret
 
-ntc_rg716_e:
-			IF ($ < 65536) && (ntc_rg717_e - ntc_rg717 + $ > 47616)	; fwdref-ok
+ntc_rg720_e:
+			IF ($ < 65536) && (ntc_rg721_e - ntc_rg721 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg717:
+ntc_rg721:
 ;## kw_ztov
 ;kw_ztov, <destvar>
 kw_ztov:
@@ -15887,12 +15975,12 @@ kw_ztov:
 			ld (hl), a
 			ret
 
-ntc_rg717_e:
-			IF ($ < 65536) && (ntc_rg718_e - ntc_rg718 + $ > 47616)	; fwdref-ok
+ntc_rg721_e:
+			IF ($ < 65536) && (ntc_rg722_e - ntc_rg722 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg718:
+ntc_rg722:
 ;## kw_ftov
 ;kw_ftov, <destvar>  - Z flag to var: true = -1, false = 0
 kw_ftov:
@@ -15912,12 +16000,12 @@ ntc_ftov_t:
 ; Arithmetic
 ; ============================================================
 
-ntc_rg718_e:
-			IF ($ < 65536) && (ntc_rg719_e - ntc_rg719 + $ > 47616)	; fwdref-ok
+ntc_rg722_e:
+			IF ($ < 65536) && (ntc_rg723_e - ntc_rg723 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg719:
+ntc_rg723:
 ;## kw_inc
 ;kw_inc, <var>
 kw_inc:
@@ -15928,12 +16016,12 @@ kw_inc:
 			inc (hl)
 			ret
 
-ntc_rg719_e:
-			IF ($ < 65536) && (ntc_rg720_e - ntc_rg720 + $ > 47616)	; fwdref-ok
+ntc_rg723_e:
+			IF ($ < 65536) && (ntc_rg724_e - ntc_rg724 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg720:
+ntc_rg724:
 ;## kw_dec
 ;kw_dec, <var>
 kw_dec:
@@ -15946,12 +16034,12 @@ kw_dec:
 			dec (hl)
 			ret
 
-ntc_rg720_e:
-			IF ($ < 65536) && (ntc_rg721_e - ntc_rg721 + $ > 47616)	; fwdref-ok
+ntc_rg724_e:
+			IF ($ < 65536) && (ntc_rg725_e - ntc_rg725 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg721:
+ntc_rg725:
 ;## kw_add
 ;kw_add, <var1>, <var2>, <destvar>
 kw_add:
@@ -15972,12 +16060,12 @@ kw_add:
 			ld (hl), d
 			ret
 
-ntc_rg721_e:
-			IF ($ < 65536) && (ntc_rg722_e - ntc_rg722 + $ > 47616)	; fwdref-ok
+ntc_rg725_e:
+			IF ($ < 65536) && (ntc_rg726_e - ntc_rg726 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg722:
+ntc_rg726:
 ;## kw_addl
 ;kw_addl, <var>, <literal>, <destvar>
 kw_addl:
@@ -15994,12 +16082,12 @@ kw_addl:
 			ld (hl), d
 			ret
 
-ntc_rg722_e:
-			IF ($ < 65536) && (ntc_rg723_e - ntc_rg723 + $ > 47616)	; fwdref-ok
+ntc_rg726_e:
+			IF ($ < 65536) && (ntc_rg727_e - ntc_rg727 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg723:
+ntc_rg727:
 ;## kw_subvv
 ;kw_subvv, <var1>, <var2>, <destvar>  - var1 - var2
 kw_subvv:
@@ -16022,12 +16110,12 @@ kw_subvv:
 			ld (hl), d
 			ret
 
-ntc_rg723_e:
-			IF ($ < 65536) && (ntc_rg724_e - ntc_rg724 + $ > 47616)	; fwdref-ok
+ntc_rg727_e:
+			IF ($ < 65536) && (ntc_rg728_e - ntc_rg728 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg724:
+ntc_rg728:
 ;## kw_sublv
 ;kw_sublv, <literal>, <var>, <destvar>  - literal - var
 kw_sublv:
@@ -16047,12 +16135,12 @@ kw_sublv:
 			ld (hl), d
 			ret
 
-ntc_rg724_e:
-			IF ($ < 65536) && (ntc_rg725_e - ntc_rg725 + $ > 47616)	; fwdref-ok
+ntc_rg728_e:
+			IF ($ < 65536) && (ntc_rg729_e - ntc_rg729 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg725:
+ntc_rg729:
 ;## kw_2x
 ;kw_2x, <var>, <destvar>
 kw_2x:
@@ -16069,12 +16157,12 @@ kw_2x:
 			ld (hl), d
 			ret
 
-ntc_rg725_e:
-			IF ($ < 65536) && (ntc_rg726_e - ntc_rg726 + $ > 47616)	; fwdref-ok
+ntc_rg729_e:
+			IF ($ < 65536) && (ntc_rg730_e - ntc_rg730 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg726:
+ntc_rg730:
 ;## kw_4x
 ;kw_4x, <var>, <destvar>
 kw_4x:
@@ -16092,12 +16180,12 @@ kw_4x:
 			ld (hl), d
 			ret
 
-ntc_rg726_e:
-			IF ($ < 65536) && (ntc_rg727_e - ntc_rg727 + $ > 47616)	; fwdref-ok
+ntc_rg730_e:
+			IF ($ < 65536) && (ntc_rg731_e - ntc_rg731 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg727:
+ntc_rg731:
 ;## ntc_mul
 ; BC * DE -> pop destvar, store. Low 16 bits (same signed/unsigned)
 ntc_mul:
@@ -16119,12 +16207,12 @@ ntc_mul_skip:
 			ld (hl), d
 			ret
 
-ntc_rg727_e:
-			IF ($ < 65536) && (ntc_rg728_e - ntc_rg728 + $ > 47616)	; fwdref-ok
+ntc_rg731_e:
+			IF ($ < 65536) && (ntc_rg732_e - ntc_rg732 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg728:
+ntc_rg732:
 ;## kw_mulvv ntc_mul
 ;kw_mulvv, <var1>, <var2>, <destvar>
 kw_mulvv:
@@ -16138,12 +16226,12 @@ kw_mulvv:
 			ld d, (hl)
 			jp ntc_mul
 
-ntc_rg728_e:
-			IF ($ < 65536) && (ntc_rg729_e - ntc_rg729 + $ > 47616)	; fwdref-ok
+ntc_rg732_e:
+			IF ($ < 65536) && (ntc_rg733_e - ntc_rg733 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg729:
+ntc_rg733:
 ;## kw_mulvl ntc_mul
 ;kw_mulvl, <var>, <literal>, <destvar>
 kw_mulvl:
@@ -16154,12 +16242,12 @@ kw_mulvl:
 			pop de
 			jp ntc_mul
 
-ntc_rg729_e:
-			IF ($ < 65536) && (ntc_rg730_e - ntc_rg730 + $ > 47616)	; fwdref-ok
+ntc_rg733_e:
+			IF ($ < 65536) && (ntc_rg734_e - ntc_rg734 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg730:
+ntc_rg734:
 ;## ntc_div ntc_data
 ; HL / DE signed, truncating. (ntc_mode) 0 = quotient, 1 = remainder.
 ; Remainder takes the dividend's sign. Divide by zero gives
@@ -16240,12 +16328,12 @@ ntc_div_store:
 			ld (hl), d
 			ret
 
-ntc_rg730_e:
-			IF ($ < 65536) && (ntc_rg731_e - ntc_rg731 + $ > 47616)	; fwdref-ok
+ntc_rg734_e:
+			IF ($ < 65536) && (ntc_rg735_e - ntc_rg735 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg731:
+ntc_rg735:
 ;## kw_divvv ntc_div
 ;kw_divvv, <var1>, <var2>, <destvar>  - var1 / var2
 kw_divvv:
@@ -16264,12 +16352,12 @@ ntc_divvv:
 			ld l, c
 			jp ntc_div
 
-ntc_rg731_e:
-			IF ($ < 65536) && (ntc_rg732_e - ntc_rg732 + $ > 47616)	; fwdref-ok
+ntc_rg735_e:
+			IF ($ < 65536) && (ntc_rg736_e - ntc_rg736 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg732:
+ntc_rg736:
 ;## kw_divvl ntc_div
 ;kw_divvl, <var>, <literal>, <destvar>
 kw_divvl:
@@ -16284,12 +16372,12 @@ ntc_divvl:
 			pop de
 			jp ntc_div
 
-ntc_rg732_e:
-			IF ($ < 65536) && (ntc_rg733_e - ntc_rg733 + $ > 47616)	; fwdref-ok
+ntc_rg736_e:
+			IF ($ < 65536) && (ntc_rg737_e - ntc_rg737 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg733:
+ntc_rg737:
 ;## kw_modvl kw_divvl
 ;kw_modvl, <var>, <literal>, <destvar>
 kw_modvl:
@@ -16297,12 +16385,12 @@ kw_modvl:
 			ld (ntc_mode), a
 			jp ntc_divvl
 
-ntc_rg733_e:
-			IF ($ < 65536) && (ntc_rg734_e - ntc_rg734 + $ > 47616)	; fwdref-ok
+ntc_rg737_e:
+			IF ($ < 65536) && (ntc_rg738_e - ntc_rg738 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg734:
+ntc_rg738:
 ;## kw_andvv
 ;kw_andvv, <var1>, <var2>, <destvar>
 kw_andvv:
@@ -16324,12 +16412,12 @@ kw_andvv:
 			ld (hl), d
 			ret
 
-ntc_rg734_e:
-			IF ($ < 65536) && (ntc_rg735_e - ntc_rg735 + $ > 47616)	; fwdref-ok
+ntc_rg738_e:
+			IF ($ < 65536) && (ntc_rg739_e - ntc_rg739 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg735:
+ntc_rg739:
 ;## kw_andvl
 ;kw_andvl, <var>, <literal>, <destvar>
 kw_andvl:
@@ -16348,12 +16436,12 @@ kw_andvl:
 			ld (hl), d
 			ret
 
-ntc_rg735_e:
-			IF ($ < 65536) && (ntc_rg736_e - ntc_rg736 + $ > 47616)	; fwdref-ok
+ntc_rg739_e:
+			IF ($ < 65536) && (ntc_rg740_e - ntc_rg740 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg736:
+ntc_rg740:
 ;## kw_orvv
 ;kw_orvv, <var1>, <var2>, <destvar>
 kw_orvv:
@@ -16375,12 +16463,12 @@ kw_orvv:
 			ld (hl), d
 			ret
 
-ntc_rg736_e:
-			IF ($ < 65536) && (ntc_rg737_e - ntc_rg737 + $ > 47616)	; fwdref-ok
+ntc_rg740_e:
+			IF ($ < 65536) && (ntc_rg741_e - ntc_rg741 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg737:
+ntc_rg741:
 ;## kw_xorvl
 ;kw_xorvl, <var>, <literal>, <destvar>
 kw_xorvl:
@@ -16399,12 +16487,12 @@ kw_xorvl:
 			ld (hl), d
 			ret
 
-ntc_rg737_e:
-			IF ($ < 65536) && (ntc_rg738_e - ntc_rg738 + $ > 47616)	; fwdref-ok
+ntc_rg741_e:
+			IF ($ < 65536) && (ntc_rg742_e - ntc_rg742 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg738:
+ntc_rg742:
 ;## kw_notv
 ;kw_notv, <var>, <destvar>
 kw_notv:
@@ -16427,12 +16515,12 @@ kw_notv:
 ; Tails take DE = a, HL = b and test a <rel> b.
 ; ============================================================
 
-ntc_rg738_e:
-			IF ($ < 65536) && (ntc_rg739_e - ntc_rg739 + $ > 47616)	; fwdref-ok
+ntc_rg742_e:
+			IF ($ < 65536) && (ntc_rg743_e - ntc_rg743 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg739:
+ntc_rg743:
 ;## ntc_cmp
 ntc_cmp_slt:
 			ld a, d
@@ -16500,12 +16588,12 @@ ntc_cmp_ne_f:
 			or 1
 			ret
 
-ntc_rg739_e:
-			IF ($ < 65536) && (ntc_rg740_e - ntc_rg740 + $ > 47616)	; fwdref-ok
+ntc_rg743_e:
+			IF ($ < 65536) && (ntc_rg744_e - ntc_rg744 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg740:
+ntc_rg744:
 ;## kw_scpltvv ntc_cmp
 ;kw_scpltvv, <var1>, <var2>  - signed var1 < var2
 kw_scpltvv:
@@ -16520,12 +16608,12 @@ kw_scpltvv:
 			ld l, a
 			jp ntc_cmp_slt
 
-ntc_rg740_e:
-			IF ($ < 65536) && (ntc_rg741_e - ntc_rg741 + $ > 47616)	; fwdref-ok
+ntc_rg744_e:
+			IF ($ < 65536) && (ntc_rg745_e - ntc_rg745 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg741:
+ntc_rg745:
 ;## kw_scpltvl ntc_cmp
 ;kw_scpltvl, <var>, <literal>
 kw_scpltvl:
@@ -16536,12 +16624,12 @@ kw_scpltvl:
 			pop hl
 			jp ntc_cmp_slt
 
-ntc_rg741_e:
-			IF ($ < 65536) && (ntc_rg742_e - ntc_rg742 + $ > 47616)	; fwdref-ok
+ntc_rg745_e:
+			IF ($ < 65536) && (ntc_rg746_e - ntc_rg746 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg742:
+ntc_rg746:
 ;## kw_scplevl ntc_cmp
 kw_scplevl:
 			pop hl
@@ -16551,12 +16639,12 @@ kw_scplevl:
 			pop hl
 			jp ntc_cmp_sle
 
-ntc_rg742_e:
-			IF ($ < 65536) && (ntc_rg743_e - ntc_rg743 + $ > 47616)	; fwdref-ok
+ntc_rg746_e:
+			IF ($ < 65536) && (ntc_rg747_e - ntc_rg747 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg743:
+ntc_rg747:
 ;## kw_scpgtvv ntc_cmp
 kw_scpgtvv:
 			pop hl
@@ -16570,12 +16658,12 @@ kw_scpgtvv:
 			ld l, a
 			jp ntc_cmp_sgt
 
-ntc_rg743_e:
-			IF ($ < 65536) && (ntc_rg744_e - ntc_rg744 + $ > 47616)	; fwdref-ok
+ntc_rg747_e:
+			IF ($ < 65536) && (ntc_rg748_e - ntc_rg748 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg744:
+ntc_rg748:
 ;## kw_scpgtvl ntc_cmp
 kw_scpgtvl:
 			pop hl
@@ -16585,12 +16673,12 @@ kw_scpgtvl:
 			pop hl
 			jp ntc_cmp_sgt
 
-ntc_rg744_e:
-			IF ($ < 65536) && (ntc_rg745_e - ntc_rg745 + $ > 47616)	; fwdref-ok
+ntc_rg748_e:
+			IF ($ < 65536) && (ntc_rg749_e - ntc_rg749 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg745:
+ntc_rg749:
 ;## kw_scpgevv ntc_cmp
 kw_scpgevv:
 			pop hl
@@ -16604,12 +16692,12 @@ kw_scpgevv:
 			ld l, a
 			jp ntc_cmp_sge
 
-ntc_rg745_e:
-			IF ($ < 65536) && (ntc_rg746_e - ntc_rg746 + $ > 47616)	; fwdref-ok
+ntc_rg749_e:
+			IF ($ < 65536) && (ntc_rg750_e - ntc_rg750 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg746:
+ntc_rg750:
 ;## kw_scpgevl ntc_cmp
 kw_scpgevl:
 			pop hl
@@ -16619,12 +16707,12 @@ kw_scpgevl:
 			pop hl
 			jp ntc_cmp_sge
 
-ntc_rg746_e:
-			IF ($ < 65536) && (ntc_rg747_e - ntc_rg747 + $ > 47616)	; fwdref-ok
+ntc_rg750_e:
+			IF ($ < 65536) && (ntc_rg751_e - ntc_rg751 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg747:
+ntc_rg751:
 ;## kw_cpeqvv ntc_cmp
 ;kw_cpeqvv, <var1>, <var2>
 kw_cpeqvv:
@@ -16639,12 +16727,12 @@ kw_cpeqvv:
 			ld l, a
 			jp ntc_cmp_eq
 
-ntc_rg747_e:
-			IF ($ < 65536) && (ntc_rg748_e - ntc_rg748 + $ > 47616)	; fwdref-ok
+ntc_rg751_e:
+			IF ($ < 65536) && (ntc_rg752_e - ntc_rg752 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg748:
+ntc_rg752:
 ;## kw_cpeqvl ntc_cmp
 kw_cpeqvl:
 			pop hl
@@ -16654,12 +16742,12 @@ kw_cpeqvl:
 			pop hl
 			jp ntc_cmp_eq
 
-ntc_rg748_e:
-			IF ($ < 65536) && (ntc_rg749_e - ntc_rg749 + $ > 47616)	; fwdref-ok
+ntc_rg752_e:
+			IF ($ < 65536) && (ntc_rg753_e - ntc_rg753 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg749:
+ntc_rg753:
 ;## kw_cpnevv ntc_cmp
 kw_cpnevv:
 			pop hl
@@ -16673,12 +16761,12 @@ kw_cpnevv:
 			ld l, a
 			jp ntc_cmp_ne
 
-ntc_rg749_e:
-			IF ($ < 65536) && (ntc_rg750_e - ntc_rg750 + $ > 47616)	; fwdref-ok
+ntc_rg753_e:
+			IF ($ < 65536) && (ntc_rg754_e - ntc_rg754 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg750:
+ntc_rg754:
 ;## kw_cpnevl ntc_cmp
 kw_cpnevl:
 			pop hl
@@ -16692,12 +16780,12 @@ kw_cpnevl:
 ; Memory (PEEK / POKE / DEEK / DOKE)
 ; ============================================================
 
-ntc_rg750_e:
-			IF ($ < 65536) && (ntc_rg751_e - ntc_rg751 + $ > 47616)	; fwdref-ok
+ntc_rg754_e:
+			IF ($ < 65536) && (ntc_rg755_e - ntc_rg755 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg751:
+ntc_rg755:
 ;## kw_lptrtov8
 ;kw_lptrtov8, <literaladdr>, <destvar>  - PEEK(literal)
 kw_lptrtov8:
@@ -16709,12 +16797,12 @@ kw_lptrtov8:
 			ld (hl), 0
 			ret
 
-ntc_rg751_e:
-			IF ($ < 65536) && (ntc_rg752_e - ntc_rg752 + $ > 47616)	; fwdref-ok
+ntc_rg755_e:
+			IF ($ < 65536) && (ntc_rg756_e - ntc_rg756 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg752:
+ntc_rg756:
 ;## kw_vptrtov8
 ;kw_vptrtov8, <addrvar>, <destvar>  - PEEK(var)
 kw_vptrtov8:
@@ -16729,12 +16817,12 @@ kw_vptrtov8:
 			ld (hl), 0
 			ret
 
-ntc_rg752_e:
-			IF ($ < 65536) && (ntc_rg753_e - ntc_rg753 + $ > 47616)	; fwdref-ok
+ntc_rg756_e:
+			IF ($ < 65536) && (ntc_rg757_e - ntc_rg757 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg753:
+ntc_rg757:
 ;## kw_ltovptr8
 ;kw_ltovptr8, <literal>, <addrvar>  - POKE var, literal
 kw_ltovptr8:
@@ -16747,12 +16835,12 @@ kw_ltovptr8:
 			ld (hl), c
 			ret
 
-ntc_rg753_e:
-			IF ($ < 65536) && (ntc_rg754_e - ntc_rg754 + $ > 47616)	; fwdref-ok
+ntc_rg757_e:
+			IF ($ < 65536) && (ntc_rg758_e - ntc_rg758 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg754:
+ntc_rg758:
 ;## kw_vtovptr8
 ;kw_vtovptr8, <sourcevar>, <addrvar>  - POKE var, var
 kw_vtovptr8:
@@ -16766,12 +16854,12 @@ kw_vtovptr8:
 			ld (hl), c
 			ret
 
-ntc_rg754_e:
-			IF ($ < 65536) && (ntc_rg755_e - ntc_rg755 + $ > 47616)	; fwdref-ok
+ntc_rg758_e:
+			IF ($ < 65536) && (ntc_rg759_e - ntc_rg759 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg755:
+ntc_rg759:
 ;## kw_ltolptr8
 ;kw_ltolptr8, <literal>, <literaladdr>  - POKE literal, literal
 kw_ltolptr8:
@@ -16780,12 +16868,12 @@ kw_ltolptr8:
 			ld (hl), c
 			ret
 
-ntc_rg755_e:
-			IF ($ < 65536) && (ntc_rg756_e - ntc_rg756 + $ > 47616)	; fwdref-ok
+ntc_rg759_e:
+			IF ($ < 65536) && (ntc_rg760_e - ntc_rg760 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg756:
+ntc_rg760:
 ;## kw_vtolptr8
 ;kw_vtolptr8, <sourcevar>, <literaladdr>  - POKE literal, var
 kw_vtolptr8:
@@ -16795,12 +16883,12 @@ kw_vtolptr8:
 			ld (hl), c
 			ret
 
-ntc_rg756_e:
-			IF ($ < 65536) && (ntc_rg757_e - ntc_rg757 + $ > 47616)	; fwdref-ok
+ntc_rg760_e:
+			IF ($ < 65536) && (ntc_rg761_e - ntc_rg761 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg757:
+ntc_rg761:
 ;## kw_aget
 ;kw_aget, <arraybase>, <indexvar>, <destvar>
 kw_aget:
@@ -16821,12 +16909,12 @@ kw_aget:
 			ld (hl), d
 			ret
 
-ntc_rg757_e:
-			IF ($ < 65536) && (ntc_rg758_e - ntc_rg758 + $ > 47616)	; fwdref-ok
+ntc_rg761_e:
+			IF ($ < 65536) && (ntc_rg762_e - ntc_rg762 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg758:
+ntc_rg762:
 ;## kw_aset
 ;kw_aset, <arraybase>, <indexvar>, <sourcevar>
 kw_aset:
@@ -16849,12 +16937,12 @@ kw_aset:
 			ld (hl), b
 			ret
 
-ntc_rg758_e:
-			IF ($ < 65536) && (ntc_rg759_e - ntc_rg759 + $ > 47616)	; fwdref-ok
+ntc_rg762_e:
+			IF ($ < 65536) && (ntc_rg763_e - ntc_rg763 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg759:
+ntc_rg763:
 ;## kw_aget8
 ;kw_aget8, <arraybase>, <indexvar>, <destvar>  - Byte array element (0 .. 255)
 kw_aget8:
@@ -16872,12 +16960,12 @@ kw_aget8:
 			ld (hl), 0
 			ret
 
-ntc_rg759_e:
-			IF ($ < 65536) && (ntc_rg760_e - ntc_rg760 + $ > 47616)	; fwdref-ok
+ntc_rg763_e:
+			IF ($ < 65536) && (ntc_rg764_e - ntc_rg764 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg760:
+ntc_rg764:
 ;## kw_aset8
 ;kw_aset8, <arraybase>, <indexvar>, <sourcevar>  - set a Byte array element (low byte)
 kw_aset8:
@@ -16894,12 +16982,12 @@ kw_aset8:
 			ld (de), a
 			ret
 
-ntc_rg760_e:
-			IF ($ < 65536) && (ntc_rg761_e - ntc_rg761 + $ > 47616)	; fwdref-ok
+ntc_rg764_e:
+			IF ($ < 65536) && (ntc_rg765_e - ntc_rg765 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg761:
+ntc_rg765:
 ;## kw_asetl
 ;kw_asetl, <arraybase>, <indexvar>, <literal>
 kw_asetl:
@@ -16921,12 +17009,12 @@ kw_asetl:
 ; Random (16 bit xorshift 7,9,8 - period 65535)
 ; ============================================================
 
-ntc_rg761_e:
-			IF ($ < 65536) && (ntc_rg762_e - ntc_rg762 + $ > 47616)	; fwdref-ok
+ntc_rg765_e:
+			IF ($ < 65536) && (ntc_rg766_e - ntc_rg766 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg762:
+ntc_rg766:
 ;## kw_strcpy
 ;kw_strcpy, <destaddr>, <srcaddr>  - cut at the destination's capacity byte
 kw_strcpy:
@@ -16948,12 +17036,12 @@ ntc_strcpy_loop:
 			ld (de), a
 			ret
 
-ntc_rg762_e:
-			IF ($ < 65536) && (ntc_rg763_e - ntc_rg763 + $ > 47616)	; fwdref-ok
+ntc_rg766_e:
+			IF ($ < 65536) && (ntc_rg767_e - ntc_rg767 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg763:
+ntc_rg767:
 ;## kw_strcpyn kw_strcpy
 ;kw_strcpyn, <destaddr>, <srcaddr>, <capacity>  - into an array element (no capacity byte)
 kw_strcpyn:
@@ -16963,12 +17051,12 @@ kw_strcpyn:
 			ld b, c
 			jp ntc_strcpy_loop		; (jr: another part, maybe across Option Memory Reserved)
 
-ntc_rg763_e:
-			IF ($ < 65536) && (ntc_rg764_e - ntc_rg764 + $ > 47616)	; fwdref-ok
+ntc_rg767_e:
+			IF ($ < 65536) && (ntc_rg768_e - ntc_rg768 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg764:
+ntc_rg768:
 ;## kw_strcat
 ;kw_strcat, <destaddr>, <srcaddr>  - cut at the destination's capacity byte
 kw_strcat:
@@ -16999,12 +17087,12 @@ ntc_strcat_loop:
 			ld (de), a
 			ret
 
-ntc_rg764_e:
-			IF ($ < 65536) && (ntc_rg765_e - ntc_rg765 + $ > 47616)	; fwdref-ok
+ntc_rg768_e:
+			IF ($ < 65536) && (ntc_rg769_e - ntc_rg769 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg765:
+ntc_rg769:
 ;## kw_strlen
 ;kw_strlen, <straddr>, <destvar>
 kw_strlen:
@@ -17024,12 +17112,12 @@ ntc_strlen_done:
 			ld (hl), b
 			ret
 
-ntc_rg765_e:
-			IF ($ < 65536) && (ntc_rg766_e - ntc_rg766 + $ > 47616)	; fwdref-ok
+ntc_rg769_e:
+			IF ($ < 65536) && (ntc_rg770_e - ntc_rg770 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg766:
+ntc_rg770:
 ;## ntc_itoa ntc_data
 ; HL = signed value, DE = buffer: writes the digits and a 0 (DE ends on
 ; the 0). jp (ix) back. Uses A, BC, IY.
@@ -17088,12 +17176,12 @@ ntc_ia_last:
 			jp (ix)
 ntc_pow10:		dw 10000, 1000, 100, 10, 0
 
-ntc_rg766_e:
-			IF ($ < 65536) && (ntc_rg767_e - ntc_rg767 + $ > 47616)	; fwdref-ok
+ntc_rg770_e:
+			IF ($ < 65536) && (ntc_rg771_e - ntc_rg771 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg767:
+ntc_rg771:
 ;## kw_inkey ntc_data ntc_plat_key
 ;kw_inkey, <destvar>  - new key press or 0, no wait
 kw_inkey:
@@ -17108,12 +17196,12 @@ ntc_inkey_got:
 			ld (hl), 0
 			ret
 
-ntc_rg767_e:
-			IF ($ < 65536) && (ntc_rg768_e - ntc_rg768 + $ > 47616)	; fwdref-ok
+ntc_rg771_e:
+			IF ($ < 65536) && (ntc_rg772_e - ntc_rg772 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg768:
+ntc_rg772:
 ;## kw_scrinit ntc_data ntc_plat_screen
 ;kw_scrinit  - first word of any program that prints or reads keys:
 ;  mode 1, ROMs off, clear screen
@@ -17122,24 +17210,24 @@ kw_scrinit:
 			ld ix, ntc_next
 			jp ntc_plat_mode
 
-ntc_rg768_e:
-			IF ($ < 65536) && (ntc_rg769_e - ntc_rg769 + $ > 47616)	; fwdref-ok
+ntc_rg772_e:
+			IF ($ < 65536) && (ntc_rg773_e - ntc_rg773 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg769:
+ntc_rg773:
 ;## kw_cls ntc_data ntc_plat_screen
 ;kw_cls
 kw_cls:
 			ld ix, ntc_next
 			jp ntc_plat_cls
 
-ntc_rg769_e:
-			IF ($ < 65536) && (ntc_rg770_e - ntc_rg770 + $ > 47616)	; fwdref-ok
+ntc_rg773_e:
+			IF ($ < 65536) && (ntc_rg774_e - ntc_rg774 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg770:
+ntc_rg774:
 ;## kw_model ntc_data ntc_plat_screen
 ;kw_model, <literal>  - 0, 1 or 2, clears the screen
 kw_model:
@@ -17148,24 +17236,24 @@ kw_model:
 			ld ix, ntc_next
 			jp ntc_plat_mode
 
-ntc_rg770_e:
-			IF ($ < 65536) && (ntc_rg771_e - ntc_rg771 + $ > 47616)	; fwdref-ok
+ntc_rg774_e:
+			IF ($ < 65536) && (ntc_rg775_e - ntc_rg775 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg771:
+ntc_rg775:
 ;## kw_frame ntc_data ntc_plat_frame
 ;kw_frame  - wait for the start of the next frame flyback
 kw_frame:
 			ld ix, ntc_next
 			jp ntc_plat_frame
 
-ntc_rg771_e:
-			IF ($ < 65536) && (ntc_rg772_e - ntc_rg772 + $ > 47616)	; fwdref-ok
+ntc_rg775_e:
+			IF ($ < 65536) && (ntc_rg776_e - ntc_rg776 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg772:
+ntc_rg776:
 ;## ntc_getn ntc_data
 ; BC = address of a word: A = its value limited to 0..255
 ; (below 0 = 0, above 255 = 255). jp (ix) back. Keeps DE, HL.
@@ -17186,12 +17274,12 @@ ntc_gn_max:
 			ld a, 255
 			jp (ix)
 
-ntc_rg772_e:
-			IF ($ < 65536) && (ntc_rg773_e - ntc_rg773 + $ > 47616)	; fwdref-ok
+ntc_rg776_e:
+			IF ($ < 65536) && (ntc_rg777_e - ntc_rg777 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg773:
+ntc_rg777:
 ;## kw_strleft ntc_getn
 ;kw_strleft, <dest>, <src>, <nvar>  - Left$(src, n)
 kw_strleft:
@@ -17220,12 +17308,12 @@ ntc_sn_end:
 			ld (de), a
 			ret
 
-ntc_rg773_e:
-			IF ($ < 65536) && (ntc_rg774_e - ntc_rg774 + $ > 47616)	; fwdref-ok
+ntc_rg777_e:
+			IF ($ < 65536) && (ntc_rg778_e - ntc_rg778 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg774:
+ntc_rg778:
 ;## kw_strmid ntc_getn kw_strleft
 ;kw_strmid, <dest>, <src>, <startvar>, <lenvar>  - Mid$(src, start, len)
 kw_strmid:
@@ -17257,12 +17345,12 @@ ntc_sm_n:
 			ld b, a
 			jp ntc_strncpy
 
-ntc_rg774_e:
-			IF ($ < 65536) && (ntc_rg775_e - ntc_rg775 + $ > 47616)	; fwdref-ok
+ntc_rg778_e:
+			IF ($ < 65536) && (ntc_rg779_e - ntc_rg779 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg775:
+ntc_rg779:
 ;## kw_strchr
 ;kw_strchr, <dest>, <nvar>  - Chr$(n)
 kw_strchr:
@@ -17275,12 +17363,12 @@ kw_strchr:
 			ld (de), a
 			ret
 
-ntc_rg775_e:
-			IF ($ < 65536) && (ntc_rg776_e - ntc_rg776 + $ > 47616)	; fwdref-ok
+ntc_rg779_e:
+			IF ($ < 65536) && (ntc_rg780_e - ntc_rg780 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg776:
+ntc_rg780:
 ;## kw_strstr ntc_itoa
 ;kw_strstr, <dest>, <nvar>  - Str$(n): a space before 0 and positives
 kw_strstr:
@@ -17299,12 +17387,12 @@ ntc_st_go:
 			ld ix, ntc_next
 			jp ntc_itoa
 
-ntc_rg776_e:
-			IF ($ < 65536) && (ntc_rg777_e - ntc_rg777 + $ > 47616)	; fwdref-ok
+ntc_rg780_e:
+			IF ($ < 65536) && (ntc_rg781_e - ntc_rg781 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg777:
+ntc_rg781:
 ;## kw_strspace ntc_getn
 ;kw_strspace, <dest>, <nvar>  - Space$(n)
 kw_strspace:
@@ -17336,12 +17424,12 @@ ntc_sf_end:
 			ld (de), a
 			ret
 
-ntc_rg777_e:
-			IF ($ < 65536) && (ntc_rg778_e - ntc_rg778 + $ > 47616)	; fwdref-ok
+ntc_rg781_e:
+			IF ($ < 65536) && (ntc_rg782_e - ntc_rg782 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg778:
+ntc_rg782:
 ;## kw_strasc
 ;kw_strasc, <src>, <destvar>  - Asc(src), 0 if empty
 kw_strasc:
@@ -17353,12 +17441,12 @@ kw_strasc:
 			ld (hl), 0
 			ret
 
-ntc_rg778_e:
-			IF ($ < 65536) && (ntc_rg779_e - ntc_rg779 + $ > 47616)	; fwdref-ok
+ntc_rg782_e:
+			IF ($ < 65536) && (ntc_rg783_e - ntc_rg783 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg779:
+ntc_rg783:
 ;## ntc_saddr ntc_data
 ; DE = base, HL = index var address, (ntc_sasz) = element size:
 ; HL = base + index * size. jp (ix)
@@ -17392,12 +17480,12 @@ ntc_sa_no:
 			jp (ix)
 ntc_sasz:		dw 0
 
-ntc_rg779_e:
-			IF ($ < 65536) && (ntc_rg780_e - ntc_rg780 + $ > 47616)	; fwdref-ok
+ntc_rg783_e:
+			IF ($ < 65536) && (ntc_rg784_e - ntc_rg784 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg780:
+ntc_rg784:
 ;## kw_sget ntc_saddr
 ;kw_sget, <arraybase>, <indexvar>, <dest>, <element size>  - dest = array(index)
 kw_sget:
@@ -17416,12 +17504,12 @@ ntc_sg_a:
 			ret
 ntc_sgd:		dw 0
 
-ntc_rg780_e:
-			IF ($ < 65536) && (ntc_rg781_e - ntc_rg781 + $ > 47616)	; fwdref-ok
+ntc_rg784_e:
+			IF ($ < 65536) && (ntc_rg785_e - ntc_rg785 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg781:
+ntc_rg785:
 ;## kw_sset ntc_saddr kw_strcpy
 ;kw_sset, <arraybase>, <indexvar>, <src>, <element size>  - array(index) = src, cut at the element
 kw_sset:
@@ -17449,12 +17537,12 @@ ntc_sgs:		dw 0
 ; descriptor; ReDim fills a dynamic array's descriptor.
 ; ============================================================
 
-ntc_rg781_e:
-			IF ($ < 65536) && (ntc_rg782_e - ntc_rg782 + $ > 47616)	; fwdref-ok
+ntc_rg785_e:
+			IF ($ < 65536) && (ntc_rg786_e - ntc_rg786 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg782:
+ntc_rg786:
 ;## ntc_font
 ; 8x8 font buffer, chars 32-126, 8 bytes each, bit 7 = leftmost pixel.
 ; The platform fills it at start: the CPC copies its own font from the
@@ -17466,12 +17554,12 @@ ntc_font:		ds 95 * 8
 ; Platform class capabilities
 ; ============================================================
 
-ntc_rg782_e:
-			IF ($ < 65536) && (ntc_rg783_e - ntc_rg783 + $ > 47616)	; fwdref-ok
+ntc_rg786_e:
+			IF ($ < 65536) && (ntc_rg787_e - ntc_rg787 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg783:
+ntc_rg787:
 ;## ntc_islots ntc_data @shared
 ; ------------------------------------------------------------
 ; ntc_islots - interrupt classes (Option Class Interrupt rate | Frame | Share n):
@@ -17646,12 +17734,12 @@ ntc_it_end:
 			pop bc
 			ret
 
-ntc_rg783_e:
-			IF ($ < 65536) && (ntc_rg784_e - ntc_rg784 + $ > 47616)	; fwdref-ok
+ntc_rg787_e:
+			IF ($ < 65536) && (ntc_rg788_e - ntc_rg788 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg784:
+ntc_rg788:
 ;## kw_bssinit ntc_data ntc_plat_memtop ntc_plat_screen kw_stop @shared
 ;kw_bssinit, <start>, <size>  - the start of the main thread: the program's arrays live after
 ;  it (from ntc_end, not in its file). Check they fit under the platform's top (and 256 bytes
@@ -17721,12 +17809,12 @@ ntc_bsz:		dw 0
 ntc_bsp:		dw 0
 ntc_bstxt:		db "GURU 001", 0
 
-ntc_rg784_e:
-			IF ($ < 65536) && (ntc_rg785_e - ntc_rg785 + $ > 47616)	; fwdref-ok
+ntc_rg788_e:
+			IF ($ < 65536) && (ntc_rg789_e - ntc_rg789 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg785:
+ntc_rg789:
 ;## ntc_plat_data
 ntc_curx:		db 0			; cursor column (0 based)
 ntc_cury:		db 0			; cursor row (0 based)
@@ -17753,12 +17841,12 @@ ZXN_ROWS		equ 32
 ZXN_PAPER		equ #02			; RRRGGGBB: blue
 ZXN_INK			equ #FC			; yellow
 
-ntc_rg785_e:
-			IF ($ < 65536) && (ntc_rg786_e - ntc_rg786 + $ > 47616)	; fwdref-ok
+ntc_rg789_e:
+			IF ($ < 65536) && (ntc_rg790_e - ntc_rg790 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg786:
+ntc_rg790:
 ;## ntc_plat_screen ntc_plat_data ntc_font ntc_data ntc_plat_scroll @shared
 ; ------------------------------------------------------------
 ; ntc_plat_putc - A = character 32-126 (others print as ?), draw it
@@ -17856,12 +17944,12 @@ ntc_nl_do:
 			ld (ntc_cury), a
 			jp (ix)
 
-ntc_rg786_e:
-			IF ($ < 65536) && (ntc_rg787_e - ntc_rg787 + $ > 47616)	; fwdref-ok
+ntc_rg790_e:
+			IF ($ < 65536) && (ntc_rg791_e - ntc_rg791 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg787:
+ntc_rg791:
 ;## ntc_plat_mode @unit ntc_plat_screen ntc_plat_data ntc_font ntc_data ntc_plat_scroll @shared
 ; ------------------------------------------------------------
 ; ntc_plat_mode - A = mode: 0, 1 = 40 x 32, 2 (3) = 80 x 32. The first time the
@@ -18113,12 +18201,12 @@ ntc_zxfont:
 			db #70, #18, #18, #0E, #18, #18, #70, #00	; 125 }
 			db #76, #DC, #00, #00, #00, #00, #00, #00	; 126 ~
 
-ntc_rg787_e:
-			IF ($ < 65536) && (ntc_rg788_e - ntc_rg788 + $ > 47616)	; fwdref-ok
+ntc_rg791_e:
+			IF ($ < 65536) && (ntc_rg792_e - ntc_rg792 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg788:
+ntc_rg792:
 ;## ntc_plat_scroll ntc_plat_data ntc_data @shared
 ; ------------------------------------------------------------
 ; ntc_plat_scroll - move rows 1-31 up one, clear row 31
@@ -18163,12 +18251,12 @@ ntc_plat_cls:
 			ld (ntc_cury), a
 			jp (ix)
 
-ntc_rg788_e:
-			IF ($ < 65536) && (ntc_rg789_e - ntc_rg789 + $ > 47616)	; fwdref-ok
+ntc_rg792_e:
+			IF ($ < 65536) && (ntc_rg793_e - ntc_rg793 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg789:
+ntc_rg793:
 ;## ntc_plat_key ntc_plat_data ntc_data @shared
 ; ------------------------------------------------------------
 ; ntc_plat_scankey - A = ASCII of a key pressed since the last scan,
@@ -18313,12 +18401,12 @@ ntc_keymapy:								; Symbol Shift: the symbols on the keys (+ the 128's ~ | \ {
 			db 13, "=", "+", "-", "^", 0, 0, 0
 			db " ", 0, ".", ",", "*", 0, 0, 0
 
-ntc_rg789_e:
-			IF ($ < 65536) && (ntc_rg790_e - ntc_rg790 + $ > 47616)	; fwdref-ok
+ntc_rg793_e:
+			IF ($ < 65536) && (ntc_rg794_e - ntc_rg794 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg790:
+ntc_rg794:
 ;## ntc_plat_frame ntc_plat_data ntc_data @shared
 ; ------------------------------------------------------------
 ; ntc_plat_frame - wait for the end of the display (raster line 192: the
@@ -18418,12 +18506,12 @@ ntc_fr_done:
 			ld ix, (ntc_klink)
 			jp (ix)
 
-ntc_rg790_e:
-			IF ($ < 65536) && (ntc_rg791_e - ntc_rg791 + $ > 47616)	; fwdref-ok
+ntc_rg794_e:
+			IF ($ < 65536) && (ntc_rg795_e - ntc_rg795 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg791:
+ntc_rg795:
 ;## ntc_plat_irq ntc_plat_data ntc_data ntc_plat_irqh @shared
 ; ------------------------------------------------------------
 ; ntc_plat_irqon - put the interrupt handler at #38 (IM 1: the stub set it) and
@@ -18458,12 +18546,12 @@ ntc_plat_irqon:
 			ld (ntc_irqset), a
 			jp (ix)
 
-ntc_rg791_e:
-			IF ($ < 65536) && (ntc_rg792_e - ntc_rg792 + $ > 47616)	; fwdref-ok
+ntc_rg795_e:
+			IF ($ < 65536) && (ntc_rg796_e - ntc_rg796 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg792:
+ntc_rg796:
 ;## ntc_plat_irqh ntc_plat_data ntc_data @shared
 ; the handler: runs on the real stack, between keywords. The line interrupt, every 52 raster
 ; lines - 6 a frame of 312 lines, 300 a second, as the CPC's: counts the ticks and sets the
@@ -18623,12 +18711,12 @@ ntc_irq_jp:						; takes it as the end of the interrupt - in IM 1 the same as re
 			jp (hl)
 ntc_irqn:		db 1			; the ticks this interrupt counted (1-6)
 
-ntc_rg792_e:
-			IF ($ < 65536) && (ntc_rg793_e - ntc_rg793 + $ > 47616)	; fwdref-ok
+ntc_rg796_e:
+			IF ($ < 65536) && (ntc_rg797_e - ntc_rg797 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg793:
+ntc_rg797:
 ;## ntc_plat_exit ntc_plat_data
 ; ------------------------------------------------------------
 ; ntc_plat_exit - the end: interrupts off, a soft reset (NextReg 2 bit 0) -
@@ -18645,12 +18733,12 @@ ntc_plat_exit:
 ntc_ex_wait:
 			jr ntc_ex_wait
 
-ntc_rg793_e:
-			IF ($ < 65536) && (ntc_rg794_e - ntc_rg794 + $ > 47616)	; fwdref-ok
+ntc_rg797_e:
+			IF ($ < 65536) && (ntc_rg798_e - ntc_rg798 + $ > 47616)	; fwdref-ok
 			ASSERT ntc_oom, "out of memory: the program does not fit below #BA00 (Option Memory Reserved #BA00-#FFFF is the top of memory)"
 ntc_oom = 1		; (said once: the parts after this one reach it too)
 			ENDIF
-ntc_rg794:
+ntc_rg798:
 ;## ntc_plat_memtop
 ; ntc_plat_memtop - HL = the first byte the program's arrays and the Memory class's heap in
 ; main memory must not use. ZXN_MEMTOP (the compiler's): #BA00 with the FileSystem or Loader
@@ -18670,7 +18758,7 @@ ntc_plat_memtop:
 
 ntc_pgloaded:	db 7		; the pages taken from the start (Loaded n, Option SaveNex, Option Memory Reserve Pages, the program's own: 0 1 2 5 7): how many, then the pages
 			dw 0, 1, 2, 5, 7, 22, 23
-ntc_rg794_e:
+ntc_rg798_e:
 ntc_end:				; the end of the program (and of its file)
 var_filesystem_doscall_a		equ var_filesystem_doscall_hook + 2
 var_filesystem_doscall_bc		equ var_filesystem_doscall_hook + 4

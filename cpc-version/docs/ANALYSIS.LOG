@@ -53,5 +53,9 @@
 - Checked with tools/cpcrt: kick, snare and hat give the SID the same control and pitch for every frame as the original tune; the earlier songs' chip writes are in the same order as before. tools/jnextcheck.py: ZXN+ whole song, no stutter.
 
 ## 2026-12-29T14:53Z - claude-opus-5-6 - user guide, two lines of on-screen help
-- README-CPC.md: the guide for users.
+- README-CPC.txt: the guide for users.
 - The NOISE help named the drum method that was replaced; the song order view said [ ] for the speed, the keys are - and ^.
+
+## 2026-12-29T19:16Z - claude-opus-5-6 - the song stops at its end
+- Asked for: the player not to loop. pl_row went back to position 0 after the last one; now it sets Playing 0 and Ended, with Pos back at PlayPos, where Play started. Ui.SongEnd calls Stop and draws. The plain player leaves by itself (it looked at Playing already). Looping a pattern is as before. Done in the CPC and the Next versions alike.
+- Checked with a 3 position song: cpcrt: 96 rows and it stops, plays again, the plain player ends, f2 goes on.

@@ -51,6 +51,9 @@ Dim sst(NSLOT - 1) As Byte  ' 255 = the extra memory has a copy of it, 254 = not
 Dim sdi(NSLOT - 1) As Byte  ' 1 = changed since
 Dim skeep As Byte           ' the pattern the editor shows: it stays in its slot
 Dim spv As Integer, sk As Integer
+#If PLUS Then
+Dim kpg As Integer, kad As Integer      ' Kit: the page and the address a K goes to
+#End If
 Public OrdLen As Integer    ' how many entries the order has
 Public Speed As Integer     ' frames a row lasts (6 = 125 beats a minute at 4 rows a beat)
 Public Title As String Max 24
@@ -578,6 +581,48 @@ Private Function Cells(ByVal h As Integer, ByVal a As Integer, ByVal t As Intege
     End If
     Cells = r
 End Function
+
+#If PLUS Then
+' The song's own digidrums, NAME.KIT (tools/make_kit.mjs): into the 8K pages 32-43, a K at a time through the soft SID's work page (#CC00: the
+' player's interrupts are off while files are read). Without one, or with a name of nothing, the built in kit
+Public Sub Kit(ByVal name As String Max 12)
+    Dim h As Integer, r As Integer, i As Integer, ok As Integer
+    ok = 18
+    If Len(name) > 0 Then
+        h = FileSystem.Open(name, FileSystem.ForRead)
+        If h >= 0 Then
+            i = 0
+            Do
+                r = FileSystem.Read(h, &HCC00, 1024)
+                If i = 0 And r > 255 Then
+                    If Peek(&HCC40) = 67 And Peek(&HCC41) = 89 And Peek(&HCC42) = 75 And Peek(&HCC43) = 84 Then ok = 32      ' CYKT
+                End If
+                If ok = 32 And r > 0 Then
+                    kpg = 32 + i \ 8
+                    kad = &HE000 + (i And 7) * 1024
+#asm
+                    ld ({spv}), sp
+                    ld sp, (ntc_csp)
+                    di
+                    ld de, ({kad})
+                    ld a, ({kpg})
+                    call nx_kput
+                    ei
+                    ld sp, ({spv})
+#endasm
+                End If
+                i = i + 1
+            Loop Until r < 1024 Or i = 96 Or ok = 18
+            i = FileSystem.Close(h)
+        End If
+    End If
+    kpg = ok
+#asm
+            ld a, ({kpg})
+            ld (dg_kit), a
+#endasm
+End Sub
+#End If
 
 ' Load NAME.CYS: 0, or a FileSystem error, -100 when it is not one of ours, -101 when it has more voices than this version, or -2 when there is no such file
 Public Function Load(ByVal name As String Max 12) As Integer

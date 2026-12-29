@@ -1,0 +1,8 @@
+[
+  { "builtin": 1 }, { "builtin": 3 }, { "builtin": 5 }, { "builtin": 8 }, { "builtin": 9 }, { "builtin": 7 }, { "builtin": 14 }, { "builtin": 11 },
+  { "file": "silver_skies.wav", "drive": 0.3 },
+  { "of": 8, "from": 0.88 },
+  { "file": "still_crying.wav", "drive": 0.3 },
+  { "of": 10, "from": 1.24 },
+  { "file": "beep_bop.wav", "drive": 0.3 }
+]

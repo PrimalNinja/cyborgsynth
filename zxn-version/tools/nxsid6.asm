@@ -1094,7 +1094,7 @@ nx_dig:     add     a, a
             call    nx_sel
             in      a, (c)
             ld      e, a
-            ld      a, NX_DPG
+            ld      a, (dg_kit)
             out     (c), a
             pop     hl
             ld      a, (hl)
@@ -1147,6 +1147,7 @@ dg_u2:      sla     e
 dg_s:       ld      (dg_st), de
             ret
 nx_dst:     dw      256, 271, 287, 304, 323, 342, 362, 384, 406, 431, 456, 483
+dg_kit:     db      NX_DPG              ; the page of the table: the built in kit, or 32, the song's own (Song.Kit)
 dg_on:      db      0
 dg_m:       db      0                       ; it sounds in this tick
 dg_pg:      db      0
@@ -1155,6 +1156,25 @@ dg_fr:      db      0
 dg_st:      dw      0
 dg_n:       db      0                       ; the 256s left
 dg_k:       db      0
+
+; ---- nx_kput: a K of the song's own kit from the work page (NXWK) to the page A, address DE. The player's interrupts are off (Player.FileBegin)
+nx_kput:    push    af
+            push    de
+            ld      a, #57
+            call    nx_sel
+            in      a, (c)
+            pop     de
+            ld      h, a
+            pop     af
+            out     (c), a
+            ld      a, h
+            ld      hl, NXWK
+            push    bc
+            ld      bc, 1024
+            ldir
+            pop     bc
+            out     (c), a
+            jp      nx_uns
 
 ; ---- dg_r: N samples of the digidrum into NXDG, signed: (U * K >> 8) - K / 2
 dg_r:       ld      a, (dg_pg)
