@@ -32,6 +32,8 @@ NEONRAIN, IRONHRZN, CRIMSRAD, ORBITDEB, PULSENGN (the SID-heavy ones) and ONDESS
 
 YAADUMRX is a remix of it for ZXN+ alone, using all 15 tracks: load it with CAPS+L.
 
+ONDESS15 is the whole Ondes song for ZXN+ alone, using all 15 tracks (tools/make_ondes15.md). ONDESSIN has room for 16 of its 46 patterns; this one has them all.
+
 ## SID drums
 
 On a SID track an instrument with WAVE 0 and NOISE 1-7 is a drum: 1 kick, 2 snare, 3 hat, 4 clap, 5 crash, 6 rim, 7 tom. It plays its own wave and pitch for each frame, whatever the note, and is silent after 3 to 7 frames (SUSTAIN 15, and RELEASE 5, 6, 3, 4, 7, 2, 5, as the C64 player has them).

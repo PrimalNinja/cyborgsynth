@@ -33,6 +33,7 @@ run('node', [path.join(here, 'gen_tables.mjs'), path.join(src, 'Tables.cls')]);
 run('node', [path.join(here, 'make_demo.mjs'), path.join(out, 'NEONRAIN.CYS')]);
 run('node', [path.join(here, 'make_yaa.mjs'), out]);
 run('node', [path.join(here, 'make_remix.mjs'), out]);
+run('node', [path.join(here, 'make_ondes15.mjs'), out]);
 run('node', [path.join(here, 'gen_embed.mjs'), path.join(gen, 'Embed.cls'), path.join(out, plus ? 'YAADUMD6.CYS' : 'NEONRAIN.CYS'), path.join(out, 'EMBSONG.BIN')].concat([plus ? '15' : '12']));
 run('node', [path.join(here, 'gen_sid_cls.mjs'), path.join(gen, 'Sid.cls')]);
 

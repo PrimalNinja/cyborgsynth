@@ -157,3 +157,10 @@
 ## 2026-12-29T14:11Z - claude-opus-5-6 - the remix
 - Asked for: a full on remix with all the AY channels and the 6 SID channels. tools/make_remix.mjs writes build/YAADUMRX.CYS (ZXN+). The programs are unchanged.
 - Checked with tools/jnextcheck.py over the whole song: no stutter.
+
+## 2026-12-29T14:53Z - claude-opus-5-6 - user guide
+- README-ZXN.txt: the guide for users. The program is unchanged.
+
+## 2026-12-29T16:05Z - claude-opus-5-6 - Ondes Sinusoidales for 15 channels
+- Asked for: a 15 channel version, from ondes_sinusoidales.jsmm.json (the web song). tools/make_ondes15.mjs writes build/ONDESS15.CYS (ZXN+): all 46 patterns, 97.5% of the different pitches. ONDESSIN.CYS and the programs are unchanged.
+- Checked with tools/jnextcheck.py over the whole song, plain and in the editor: no stutter (0.00%).
