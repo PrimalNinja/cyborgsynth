@@ -164,3 +164,15 @@
 ## 2026-12-29T16:05Z - claude-opus-5-6 - Ondes Sinusoidales for 15 channels
 - Asked for: a 15 channel version, from ondes_sinusoidales.jsmm.json (the web song). tools/make_ondes15.mjs writes build/ONDESS15.CYS (ZXN+): all 46 patterns, 97.5% of the different pitches. ONDESSIN.CYS and the programs are unchanged.
 - Checked with tools/jnextcheck.py over the whole song, plain and in the editor: no stutter (0.00%).
+
+## 2026-12-29T16:42Z - claude-opus-5-6 - ZXN+: 303, glide, digidrum channel; the Ondes acid remix
+- Asked for: a remix with two long oscillating saw leads and an electric guitar, as near a TB-303 as it goes; then a digidrum channel for ZXN+ (RABID_DOG_DRUMS.zip).
+- nxsid6.asm: waves 3 and 7 are resonant 303 waves from tables (pages 80-95), with their own filter envelope and accent; a glide in the pulse width register's unused top 4 bits (SLIDE 33-47); nx_dig / dg_r / nm_d, the digidrum (pages 18-31). Player.cls: SLIDE 33-47, the cutoff knob that carries on, track 16. Song.cls: 16 tracks (a pattern is 1K). gen_embed.mjs widens a song with fewer tracks.
+- tools: gen_acid.mjs, make_kit.mjs, tools/kit, make_ondesrx.mjs (build/ONDESSRX.CYS).
+- The standard version's NEX is byte for byte the same.
+- Checked: tools/jnextcheck.py over all of ONDESSRX, plain and in the editor, and YAADUMRX, ONDESS15, YAADUMD6 in part: no stutter (0.00%). tools/zxsynth_run.py: a 16, a 15 and a 12 track song loaded, saved and compared: the same. In JNEXT's sound: glides, the filter sweep and the accents measured, every sample heard.
+
+## 2026-12-29T18:36Z - claude-opus-5-6 - ZXN+: the DIGI heading
+- The heading showed DIGI6 when the tracks scrolled (drawn over SID 6, one letter short). Ui.cls: the name is padded to 5. Nothing else changed.
+- Checked in JNEXT: scrolled right and back.
+- README.md: YAADUMRX uses the 9 AY and 6 SID tracks (it said all 15). DESIGN.md: the song file line.

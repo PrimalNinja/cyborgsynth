@@ -1,4 +1,4 @@
-' Player - the sequencer and the voices (12, or 15 in the ZXN+ version: Song.NTRK).
+' Player - the sequencer and the voices (12, or 16 in the ZXN+ version: Song.NTRK).
 ' All machine code, run 300 times a second from NTC's interrupt handler (a frame every 6th tick) whatever the editor is doing, the song
 ' playing or not (the piano keys play through it): the row, the notes, the voices, the chips and the soft SID (Engine: pl_event).
 ' Cyborg Synthesizer for the ZX Spectrum Next. © 2026 Cyborg Unicorn Pty Ltd
@@ -173,6 +173,22 @@ Private Sub NoteOnA(ByVal v As Integer, ByVal note As Integer, ByVal iv As Integ
             call idx
             ld a, ({pvol})
             ld (hl), a
+            IF {Song.NTRK} > 12
+            ld a, ({cv})                ; the digidrum: the instrument is the sample
+            cp 15
+            jr nz, ns_nd
+            ld hl, {vs}
+            call idx
+            ld (hl), 3
+            ld a, ({pnote})
+            ld b, a
+            ld a, ({pvol})
+            ld c, a
+            ld a, ({pins})
+            call nx_dig
+            jp nsend
+ns_nd:
+            ENDIF
             ld hl, {vt}                 ; the time, the vibrato's phase and the arpeggio's step start at 0 (idx leaves A = cv + the
             call idx                    ; address's low byte, not 0: the old code stored that, so the slide, the noise sweep, the
             ld (hl), 0                  ; vibrato's start and the arpeggio began from garbage)
@@ -183,12 +199,25 @@ Private Sub NoteOnA(ByVal v As Integer, ByVal note As Integer, ByVal iv As Integ
             call idx
             ld (hl), 0
             call insptr                 ; ix = the instrument
+            IF {Song.NTRK} > 12
+            ld a, (ix+0)                ; a 303 wave (3, 7) whose cutoff sweeps: the knob goes on from where it is, note after note
+            and 11
+            cp 3
+            jr nz, ns_pw
+            ld a, (ix+6)
+            cp 8
+            jr nz, ns_pk
+ns_pw:
+            ENDIF
             ld hl, {vpw}
             call idx2
             ld (hl), 0
             inc hl
             ld a, (ix+5)
             ld (hl), a
+            IF {Song.NTRK} > 12
+ns_pk:
+            ENDIF
             ld a, (ix+1)
             or a
             jr nz, ns_slow
@@ -223,6 +252,16 @@ ns_set:     ld hl, {vl}
             inc hl
             inc hl
             inc hl
+            IF {Song.NTRK} > 12
+            ld b, a
+            ld a, (ix+15)               ; SLIDE 33-47: it glides from the note before, whose gate stays
+            cp 33
+            ld a, 0
+            jr c, ns_gl
+            ld a, (hl)
+            and 1
+ns_gl:      or b
+            ENDIF
             ld (hl), a                  ; control: the wave, gate off
             inc hl
             ld a, (ix+1)
@@ -490,6 +529,38 @@ voice:      ld hl, {vs}
             call idx
             ld a, (hl)
             ld ({stg}), a
+            IF {Song.NTRK} > 12
+            ld b, a
+            ld a, ({cv})
+            cp 15
+            jr nz, vo_n
+            ld a, b                     ; the digidrum: it plays by itself (nx_dig). A note off or a mute stops it
+            and 3
+            jr z, vo_o
+            ld hl, {Mute}
+            call idx
+            ld a, (hl)
+            or a
+            jr nz, vo_o
+            ld a, (dg_on)
+            or a
+            jr z, vo_o
+            ld hl, {vv}
+            call idx
+            ld c, (hl)
+            jr vo_a
+vo_o:       xor a
+            ld (dg_on), a
+            ld c, a
+            ld hl, {vs}
+            call idx
+            ld (hl), c
+vo_a:       ld hl, {Amp}
+            call idx
+            ld (hl), c
+vo_r:       ret
+vo_n:       ld a, b
+            ENDIF
             or a
             jp z, vsilent
             call insptr
@@ -632,6 +703,10 @@ tt_sat:     ld a, ({cv})
             ld a, (ix+15)               ; the slide: p - ((p >> 4) * s * (16 - t)) >> 4
             or a
             jr z, ay_nosl
+            IF {Song.NTRK} > 12
+            cp 32                       ; (the glide is the SID's)
+            jr nc, ay_nosl
+            ENDIF
             call sl_get                 ; C = s, A = t
             cp 16
             jr nc, ay_nosl
@@ -812,6 +887,10 @@ sidv:       ld a, ({nn})
             ld a, (ix+15)               ; the slide: f + (f >> 8) * s * (16 - t)
             or a
             jr z, sd_nosl
+            IF {Song.NTRK} > 12
+            cp 32
+            jr nc, sd_nosl
+            ENDIF
             call sl_get                 ; C = s, A = t
             cp 16
             jr nc, sd_nosl
@@ -948,6 +1027,18 @@ sd_pw:      ld hl, {vpw}
             call addhl
             ld (hl), e
             inc hl
+            IF {Song.NTRK} > 12
+            ld a, (ix+15)               ; SLIDE 33-47: the soft SID's glide, 1-15, in the bits a pulse width does not use
+            sub 32
+            jr nc, sd_gl
+            xor a
+sd_gl:      add a, a
+            add a, a
+            add a, a
+            add a, a
+            or d
+            ld d, a
+            ENDIF
             ld (hl), d
             inc hl                      ; the control register: wave + gate
             call sidwave

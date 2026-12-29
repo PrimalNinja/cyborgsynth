@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 
 const test = process.argv.includes('--test');   // --test: a build for the test host (tools/zxsynth_run.py), which has no SD card: no song file is loaded; it goes to build/test/
 if (test) process.argv.splice(process.argv.indexOf('--test'), 1);
-const plus = process.argv.includes('--plus');         // the ZXN+ version: 15 tracks, 6 SID voices (#If PLUS in src)
+const plus = process.argv.includes('--plus');         // the ZXN+ version: 16 tracks, 6 SID voices and the digidrum (#If PLUS in src)
 if (plus) process.argv.splice(process.argv.indexOf('--plus'), 1);
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -34,7 +34,10 @@ run('node', [path.join(here, 'make_demo.mjs'), path.join(out, 'NEONRAIN.CYS')]);
 run('node', [path.join(here, 'make_yaa.mjs'), out]);
 run('node', [path.join(here, 'make_remix.mjs'), out]);
 run('node', [path.join(here, 'make_ondes15.mjs'), out]);
-run('node', [path.join(here, 'gen_embed.mjs'), path.join(gen, 'Embed.cls'), path.join(out, plus ? 'YAADUMD6.CYS' : 'NEONRAIN.CYS'), path.join(out, 'EMBSONG.BIN')].concat([plus ? '15' : '12']));
+run('node', [path.join(here, 'make_ondesrx.mjs'), out]);
+if (plus) run('node', [path.join(here, 'gen_acid.mjs'), path.join(out, 'EMBACID.BIN')]);
+if (plus) run('node', [path.join(here, 'make_kit.mjs'), path.join(here, 'kit'), out]);
+run('node', [path.join(here, 'gen_embed.mjs'), path.join(gen, 'Embed.cls'), path.join(out, plus ? 'YAADUMD6.CYS' : 'NEONRAIN.CYS'), path.join(out, 'EMBSONG.BIN')].concat([plus ? '16' : '12']));
 run('node', [path.join(here, 'gen_sid_cls.mjs'), path.join(gen, 'Sid.cls')]);
 
 // Main.bas first, then the classes

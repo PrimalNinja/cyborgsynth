@@ -10,12 +10,13 @@ const cys = fs.readFileSync(process.argv[3] || '../build/NEONRAIN.CYS');
 const binPath = process.argv[4] || '../build/EMBSONG.BIN';
 // The song's first 352 bytes (header, order, instruments) go in bank 22, its patterns in EMBPAT0.BIN .. (Next banks 23 ..) exactly as Song keeps
 // them in the extra memory: 8 to an 8K page, the notes then the instruments / volumes. A version 1 file has 16 patterns of 12 tracks, all the
-// notes first; a version 2 file says how many. The fourth argument: how many tracks the program has (12, or 15 for ZXN+), which must be the song's
+// notes first; a version 2 file says how many. The fourth argument: how many tracks the program has (12, or 16 for ZXN+)
 const NT = +(process.argv[5] || 12), HALF = 32 * NT;
 if (cys.toString('latin1', 0, 4) !== 'CYSY') throw new Error('not a song file');
 const npats = cys[4] === 1 ? 16 : cys[352];
-if ((cys[4] === 1 ? 12 : cys[353]) !== NT) throw new Error('the song does not have ' + NT + ' tracks');
-const half = (p, k) => { const at = cys[4] === 1 ? 352 + k * 6144 + p * HALF : 368 + (p * 2 + k) * HALF; return cys.subarray(at, at + HALF); };
+const FT = cys[4] === 1 ? 12 : cys[353], FH = 32 * FT;          // the file's tracks: the ones it does not have are empty
+if (FT > NT) throw new Error('the song has more than ' + NT + ' tracks');
+const half = (p, k) => { const at = cys[4] === 1 ? 352 + k * 6144 + p * FH : 368 + (p * 2 + k) * FH, o = Buffer.alloc(HALF, k ? 15 : 0); for (let r = 0; r < 32; r++) cys.copy(o, r * NT, at + r * FT, at + (r + 1) * FT); return o; };
 for (let b = 0; b < (NT === 12 ? 1 : 4); b++) {
   const bk = Buffer.alloc(16384);
   for (let p = b * 16; p < Math.min(npats, b * 16 + 16); p++) for (let k = 0; k < 2; k++) half(p, k).copy(bk, ((p >> 3) & 1) * 8192 + ((p & 7) * 2 + k) * HALF);

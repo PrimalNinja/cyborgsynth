@@ -28,7 +28,7 @@ Dim livek As Integer            ' its key
 Dim pk(28) As Byte              ' the piano: key number of each semitone from the octave's C
 Dim rowLab(63) As String Max 2
 Dim trkName(Song.NTRK - 1) As String Max 7
-Dim tfirst As Integer           ' the first track shown (the ZXN+ version has 15, and room on the screen for 12)
+Dim tfirst As Integer           ' the first track shown (the ZXN+ version has 16, and room on the screen for 12)
 Dim pname(15) As String Max 6
 Dim pmax(15) As Byte
 Dim repc(3) As Integer           ' key repeat counters for up, down, left, right
@@ -57,6 +57,7 @@ Public Sub Init()
     trkName(9) = "SID 1" : trkName(10) = "SID 2" : trkName(11) = "SID 3"
 #If PLUS Then
     trkName(12) = "SID 4" : trkName(13) = "SID 5" : trkName(14) = "SID 6"
+    trkName(15) = "DIGI "       ' (5 letters, as the others: it is drawn over SID 6)
 #End If
     pname(0) = "WAVE" : pname(1) = "ATTACK" : pname(2) = "DECAY" : pname(3) = "SUSTAN"
     pname(4) = "RELEAS" : pname(5) = "PULSE" : pname(6) = "PWSWEP" : pname(7) = "VIBDEP"
@@ -68,6 +69,9 @@ Public Sub Init()
     pmax(11) = 31
     pmax(14) = 3
     pmax(15) = 31
+#If PLUS Then
+    pmax(15) = 47
+#End If
     view = VPat
     edit = 0
     curRow = 0
@@ -316,7 +320,11 @@ End Sub
 Private Function HelpOf(ByVal p As Integer) As String Max 80
     Select Case p
     Case 0
+#If PLUS Then
+        HelpOf = "WAVE 1 pulse 2 saw 4 triangle 8 noise; SID: 3 = 303 saw, 7 = 303 square; AY: square"
+#Else
         HelpOf = "WAVE 1 pulse 2 saw 4 triangle 8 noise (add them up: SID); AY: any of 1 2 4 is a square"
+#End If
     Case 1
         HelpOf = "ATTACK 0 = at once ... 15 = slowest"
     Case 2
@@ -326,7 +334,11 @@ Private Function HelpOf(ByVal p As Integer) As String Max 80
     Case 4
         HelpOf = "RELEAS fade after the note off, 0 = at once ... 15 = slowest"
     Case 5
+#If PLUS Then
+        HelpOf = "PULSE SID pulse width, 8 = half and half; the cutoff when WAVE is 3 or 7 (303)"
+#Else
         HelpOf = "PULSE SID pulse width, 8 = half and half"
+#End If
     Case 6
         HelpOf = "PWSWEP SID pulse width sweep: 8 = still, more = widening, less = narrowing"
     Case 7
@@ -358,7 +370,11 @@ Private Function HelpOf(ByVal p As Integer) As String Max 80
         HelpOf = "FILTER SID filter: 0 off  1 low pass  2 band pass  3 high pass"
 #End If
     Case Else
+#If PLUS Then
+        HelpOf = "SLIDE start higher and fall: 1-15, 16-31 fast; SID 33-47: glide from the note before"
+#Else
         HelpOf = "SLIDE the pitch starts higher and falls: how far, 0 = none; 16-31 fast, deeper on the SID"
+#End If
     End Select
 End Function
 
@@ -398,7 +414,7 @@ End Sub
 Private Sub DrawHelp()
 #If PLUS Then
     Screen.Text 2, 2, "CYBORG SYNTHESIZER ZXN+ for the ZX Spectrum Next", 0
-    Screen.Text 2, 3, "15 voices: 3 TurboSound AYs (9) + 2 soft SIDs (6) made in software (DAC)", 0
+    Screen.Text 2, 3, "16 voices: 3 TurboSound AYs (9) + 2 soft SIDs (6) + a digidrum channel (DAC)", 0
 #Else
     Screen.Text 2, 2, "CYBORG SYNTHESIZER for the ZX Spectrum Next", 0
     Screen.Text 2, 3, "12 voices: 3 TurboSound AYs (9) + 3 soft SIDs made in software (DAC)", 0

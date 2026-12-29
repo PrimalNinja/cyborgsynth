@@ -5,7 +5,7 @@ A realtime chiptune tracker in NTC BASIC (NTC platform zxn): 12 tracks, 32 rows 
 Two programs, from the same source:
 
 - CYBSYNTH.NEX, the standard version: 12 tracks, 9 AY and 3 SID voices. Its songs are the CPC's.
-- CYBSYNTHPLUS.NEX, ZXN+: 15 tracks, 9 AY and 6 SID voices (SID 1-6). It loads the standard songs too (SID 4-6 empty); what it saves is for ZXN+ only. The screen shows 12 of the 15 tracks and moves along with the cursor.
+- CYBSYNTHPLUS.NEX, ZXN+: 16 tracks, 9 AY and 6 SID voices (SID 1-6) and a digidrum channel (DIGI). It loads the standard songs and the 15 track ones too (the other tracks empty); what it saves has 16 tracks and is for ZXN+ only. The screen shows 12 of the 16 tracks and moves along with the cursor.
 
 The voices:
 
@@ -30,13 +30,21 @@ Output in build/: CYBSYNTH.NEX, CYBSYNTHPLUS.NEX, their .asm and .sym, and the s
 
 NEONRAIN, IRONHRZN, CRIMSRAD, ORBITDEB, PULSENGN (the SID-heavy ones) and ONDESSIN (the Ondes song from the stem MIDIs). f8 loads one by name. Yaa Dum Dee, all 107 bars, is there three times: YAADUMDE for 3 SID channels (SID 1-3, nothing on the AYs) and YAADUMAY for 3 AY channels (AY1 A-C, nothing on the SID), both from the one-SID C64 arrangement, and YAADUMD6 for ZXN+'s 6 SID channels, from the two-SID one; it is inside CYBSYNTHPLUS.NEX, which starts with it. NEONRAIN is also inside CYBSYNTH.NEX, so the program starts with it when there is no card (a NEONRAIN.CYS on the card replaces it).
 
-YAADUMRX is a remix of it for ZXN+ alone, using all 15 tracks: load it with CAPS+L.
+YAADUMRX is a remix of it for ZXN+ alone, using its 9 AY and 6 SID tracks: load it with CAPS+L.
 
-ONDESS15 is the whole Ondes song for ZXN+ alone, using all 15 tracks (tools/make_ondes15.md). ONDESSIN has room for 16 of its 46 patterns; this one has them all.
+ONDESSRX is an acid remix of the Ondes song for ZXN+, using all 16 tracks: two long oscillating saw leads, 303s, a guitar solo and the digidrums (tools/make_ondesrx.md).
+
+ONDESS15 is the whole Ondes song for ZXN+ alone, using its AY and SID tracks (tools/make_ondes15.md). ONDESSIN has room for 16 of its 46 patterns; this one has them all.
 
 ## SID drums
 
 On a SID track an instrument with WAVE 0 and NOISE 1-7 is a drum: 1 kick, 2 snare, 3 hat, 4 clap, 5 crash, 6 rim, 7 tom. It plays its own wave and pitch for each frame, whatever the note, and is silent after 3 to 7 frames (SUSTAIN 15, and RELEASE 5, 6, 3, 4, 7, 2, 5, as the C64 player has them).
+
+## The 303 waves, the glide and the digidrums (ZXN+)
+
+- WAVE 3 (saw) and 7 (square) on a SID track are a TB-303's: ready made waves at 32 cutoffs and 8 levels (tools/gen_acid.md), so they cost no more time than a plain saw. PULSE is the cutoff, PWSWEEP moves it and carries on from note to note, DECAY is the filter envelope's, and the volume is the accent. In the standard version these waves are pulse+saw, as before.
+- SLIDE 33-47 on a SID track glides from the note before without starting the envelope again (33 slow, 47 fast), for any wave.
+- The DIGI track plays 8 bit samples: the instrument is the sample (0-F), C-4 its own pitch, 16 volumes. The kit is tools/kit, made by tools/make_kit.mjs (tools/make_kit.md) into the NEX: up to 112K, about 8 seconds.
 
 ## Keys
 

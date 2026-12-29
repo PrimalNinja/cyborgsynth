@@ -70,11 +70,11 @@ Song keeps up to 64 patterns in the Next's 8K pages 46-53 (8 to a page: the note
 
 The song inside the NEX has its patterns in banks 23-26, which are those pages, so nothing is copied at the start.
 
-Song files: version 1 is 16 patterns of 12 tracks (all the notes, then all the instrument / volume bytes); version 2 up to 64 patterns of 12 tracks (after the instruments 16 bytes: the number of patterns, of tracks, zeros; then each pattern's notes and its instrument / volume bytes); version 3 the same with 15 tracks (ZXN+). A song is saved as version 1 when it fits.
+Song files: version 1 is 16 patterns of 12 tracks (all the notes, then all the instrument / volume bytes); version 2 up to 64 patterns of 12 tracks (after the instruments 16 bytes: the number of patterns, of tracks, zeros; then each pattern's notes and its instrument / volume bytes); version 3 the same with 15 or 16 tracks (ZXN+). A song is saved as version 1 when it fits.
 
 ## ZXN+ (PLUS)
 
-build.mjs --plus compiles the same source with PLUS defined: Song.NTRK is 15, the second SID's registers are at Chips.Rs + 32, and the soft SID is tools/nxsid6.asm in place of nxsid.asm. It has six voices and no filter, 14113 samples a second. The ring is played at 28226 (the DMA's prescaler 31): the sample between every two is their mean, so the DAC's steps are above hearing.
+build.mjs --plus compiles the same source with PLUS defined: Song.NTRK is 16 (the last is the digidrum: README.md), the second SID's registers are at Chips.Rs + 32, and the soft SID is tools/nxsid6.asm in place of nxsid.asm. It has six voices and no filter, 14113 samples a second. The ring is played at 28226 (the DMA's prescaler 31): the sample between every two is their mean, so the DAC's steps are above hearing.
 
 The waves are read ready made. At the start (nx_lev, about 0.7 s) every band-limited saw and the triangle are written out at 64 levels, 256 bytes each, in the 8K pages 54-79; a voice's page is shown at #E000 (MMU slot 7) while its samples are made, and what was there is put back (the main program may be copying a pattern by way of the same slot). A saw's or triangle's sample is a 16-bit phase step, a read and an add; a pulse is two reads. The phase is kept to 24 bits from tick to tick. Voices 1-3 and 4-6 have a plane each and the output is the mean of the two, so nothing clips. Noise and the combined waves are made as in nxsid.asm.
 

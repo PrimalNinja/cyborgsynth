@@ -1,0 +1,17 @@
+[
+  { "file": "kick.wav",        "secs": 0.24, "drive": 1.6 },
+  { "file": "kick_hard.wav",   "secs": 0.40, "drive": 1.8 },
+  { "file": "snare.wav",       "secs": 0.50, "drive": 1.6 },
+  { "file": "snare_hard.wav",  "secs": 0.24, "drive": 1.8 },
+  { "file": "sidestick.wav",   "secs": 0.30, "drive": 1.4 },
+  { "file": "clap_a.wav",      "secs": 0.46, "drive": 1.6 },
+  { "file": "clap_b.wav",      "secs": 0.46, "drive": 1.6 },
+  { "file": "hat_closed.wav",  "secs": 0.12, "drive": 1.4 },
+  { "file": "hat_open.wav",    "secs": 0.70, "drive": 1.4 },
+  { "file": "crash.wav",       "secs": 1.80, "drive": 1.6 },
+  { "file": "tom_39.wav",      "secs": 0.24, "drive": 1.5 },
+  { "file": "tom_53.wav",      "secs": 0.35, "drive": 1.5 },
+  { "file": "tom_59.wav",      "secs": 0.60, "drive": 1.5 },
+  { "file": "tom_61.wav",      "secs": 0.35, "drive": 1.5 },
+  { "file": "tom_69.wav",      "secs": 0.24, "drive": 1.5 }
+]

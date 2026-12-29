@@ -9,10 +9,11 @@ This is an early release, and it is free.
 TWO VERSIONS
 ------------
 
-File                      Channels             SID filter
------------------------   ------------------   ----------
-CYBSYNTH.NEX              12: 9 AY and 3 SID   Yes
-CYBSYNTHPLUS.NEX (ZXN+)   15: 9 AY and 6 SID   No
+File                      Channels                       SID filter
+-----------------------   ----------------------------   ----------
+CYBSYNTH.NEX              12: 9 AY and 3 SID             Yes
+CYBSYNTHPLUS.NEX (ZXN+)   16: 9 AY, 6 SID, 1 digidrum    No, but it
+                                                         has a 303
 
 Use ZXN+ for the most channels. Use the standard version for songs you want
 to share with the Amstrad CPC version.
@@ -43,8 +44,9 @@ THE SONGS
 
 Name       Version     Uses
 --------   ---------   ----
-YAADUMRX   ZXN+ only   All 15 channels: the Yaa Dum Dee remix
-ONDESS15   ZXN+ only   All 15 channels: the whole Ondes Sinusoidales
+ONDESSRX   ZXN+ only   All 16 channels: the Ondes acid remix
+YAADUMRX   ZXN+ only   9 AY and 6 SID: the Yaa Dum Dee remix
+ONDESS15   ZXN+ only   9 AY and 6 SID: the whole Ondes Sinusoidales
 YAADUMD6   ZXN+ only   6 SID channels
 YAADUMDE   Both        3 SID channels
 YAADUMAY   Both        3 AY channels
@@ -55,7 +57,7 @@ CRIMSRAD   Both        AY and SID
 ORBITDEB   Both        AY and SID
 ONDESSIN   Both        AY and SID
 
-Start with YAADUMRX in ZXN+.
+Start with ONDESSRX in ZXN+.
 
 KEYS
 ----
@@ -87,7 +89,7 @@ CAPS+H                      Help
 
 In an emulator on a PC, Shift is CAPS and Ctrl is SYM.
 
-ZXN+ shows 12 of its 15 tracks at a time. Move the cursor past the edge to
+ZXN+ shows 12 of its 16 tracks at a time. Move the cursor past the edge to
 see the rest.
 
 WRITING A SONG
@@ -128,7 +130,9 @@ ARP 1, ARP 2                    Semitones above the note for a fast chord: 4
 NOISE                           Noise pitch, 0 to 31. Low is hissy
 CUTOFF, RESON, FILTER           The SID filter (standard version only)
 SLIDE                           The note starts higher and falls. 16 to 31
-                                falls fast
+                                falls fast. In ZXN+, 33 to 47 on a SID track
+                                glides from the note before: 33 is slow, 47
+                                fast
 
 SID drums
 ---------
@@ -138,6 +142,29 @@ On a SID track, set WAVE to 0, SUSTAN to 15 and pick a drum with NOISE:
 1 kick, 2 snare, 3 hat, 4 clap, 5 crash, 6 rim, 7 tom
 
 The note you enter does not matter.
+
+The 303 (ZXN+)
+--------------
+
+On a SID track, set WAVE to 3 for a TB-303's saw, or 7 for its square.
+
+- PULSE is the cutoff knob, 0 to 15
+- PWSWEP turns the knob while you play: 9 opens it slowly, 7 closes it, and
+  it carries on from note to note. 8 leaves it still
+- DECAY is how fast each note's squelch closes
+- Volume is the accent: louder notes open further
+- For slides, make a second instrument with the same settings and SLIDE 42
+
+The digidrums (ZXN+)
+--------------------
+
+The DIGI track plays recorded drums. The instrument picks the drum:
+
+0 kick, 1 hard kick, 2 snare, 3 hard snare, 4 side stick, 5 and 6 claps,
+7 closed hat, 8 open hat, 9 crash, A to E toms
+
+C-4 plays a drum as it was recorded. Other notes make it lower or higher.
+It plays one drum at a time.
 
 TIPS
 ----

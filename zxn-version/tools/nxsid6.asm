@@ -7,6 +7,11 @@
 ; of its 256 points, one for each level of the envelope: 26 pages of 8K (NX_PG on), two a wave, 32 levels a page. The voice's page is shown at
 ; #E000 (MMU slot 7) while it is made. So a sample is a phase step, a read and an add: no multiply. The pulse is the difference of two saws PW apart.
 ; Noise and the combined waves (pulse and saw, pulse and triangle) are made as in nxsid.asm, with MUL.
+; The SID's waves pulse+saw and all three together are a TB-303's here: a saw and a square through a resonant low pass, ready made at 32
+; cutoffs and 8 levels (tools/gen_acid.mjs, nx_acid: pages 80-95). The pulse width's top 5 bits are the cutoff knob; an envelope of their own opens
+; it at each gate and falls at the decay's rate, further for a louder (higher sustain) note: the accent. See nv_acid.
+; The top 4 bits of the pulse width's high register, which a SID does not have, are the glide: 0 = none, 1 slow - 15 fast (nx_voice).
+; The digidrum channel (nx_dig, dg_r): 8 bit samples in the 8K pages 18-31 (tools/make_kit.mjs), at any pitch and 16 volumes, added after the voices' mean.
 ; Voices 1-3 are summed in one plane and 4-6 in another (signed bytes, the levels of the three voice version: no overflow); the output is the mean
 ; of the two planes + 128.
 ;
@@ -18,6 +23,9 @@ NX_MAXN     equ 60                  ; most made in one tick (a tick plays 47)
 NX_KMAX     equ 96                  ; the loudest K of the band-limited waves (their swing is about 198)
 NX_PRE      equ 31                  ; the DMA's prescaler: 875 kHz / 31 = 28226 Hz
 NX_PG       equ 54                  ; the first 8K page of the ready made waves (54-79)
+NX_APG      equ 80                  ; the 303 waves: their loudest saw and square (from the NEX, bank 40), then the 7 lower levels of each (82-95)
+NX_DPG      equ 18                  ; the digidrums: the table of them is this page's first 64 bytes
+NXDG        equ NXWK + 256          ; the digidrum's samples this tick
 NXPL        equ NXWK                ; the planes: 128 bytes each
 NX_PMID     equ 110                 ; the pulse's middle: it is half the difference of its two saws round this (so its K is doubled)
 NX_KMAXT    equ 75                  ; the triangle, noise and the triangle combination (swing 255)
@@ -30,6 +38,8 @@ V_ACC   equ 7                       ; the envelope's fraction
 V_GATE  equ 8
 V_NACC  equ 9                       ; 2
 V_LVLP  equ 11                      ; (free)
+V_GF    equ 12                      ; 2: the pitch now, on its way to the register's (the glide)
+V_FE    equ 14                      ; 2: the 303's filter envelope, 8.8
 C_WP    equ NX_NV * 16              ; 2: where the next sample goes (an address in the ring)
 C_PREV  equ NX_NV * 16 + 2          ; the last sample
 C_N     equ NX_NV * 16 + 4          ; samples this tick
@@ -58,6 +68,7 @@ nx_init:
             ld      (nx_dma + 2), hl
             call    nx_gen                  ; the sine table and the band tables
             call    nx_lev                  ; the waves at every level
+            call    nx_acid                 ; the 303 waves' lower levels
             ld      a, 128
             ld      (NXVST + C_PREV), a
             ; the DMA: the ring to the DAC, round and round (auto restart)
@@ -259,6 +270,85 @@ nl_bh:      sbc     a, 0
             jp      nx_uns
 nl_pg:      db      0
 nl_lv:      db      0
+; ---- nx_acid: the 303 waves at the 7 lower levels, from the loudest: v * K / 256, rounded
+nx_acid:    ld      a, #57
+            call    nx_sel
+            in      a, (c)
+            push    af
+            xor     a
+na_l:       ld      (na_ix), a              ; 0-6 the saw's levels, 8-14 the square's
+            and     7
+            ld      e, a
+            ld      d, 0
+            ld      hl, nx_akt
+            add     hl, de
+            ld      a, (hl)
+            ld      (na_k + 1), a
+            srl     a
+            ld      (na_b + 1), a
+            ld      de, #E000
+na_r:       push    de
+            ld      a, (na_ix)              ; a row of the loudest to the work page
+            rlca                            ; (bit 3: which wave)
+            rlca
+            rlca
+            rlca
+            rlca
+            and     1
+            add     a, NX_APG
+            ld      bc, #253B
+            out     (c), a
+            ld      h, d
+            ld      l, e
+            ld      de, NXWK
+            ld      bc, 256
+            ldir
+            ld      a, (na_ix)
+            call    nx_apage
+            ld      bc, #253B
+            out     (c), a
+            pop     de
+            ld      hl, NXWK
+na_i:       ld      a, (hl)
+            xor     #80
+            push    de
+            ld      d, a
+na_k:       ld      e, 0
+            MULDE
+            ld      a, e
+            add     a, a                    ; (the carry rounds)
+            ld      a, d
+na_b:       sbc     a, 0
+            inc     a
+            pop     de
+            ld      (de), a
+            inc     de
+            inc     l
+            jr      nz, na_i
+            ld      a, d
+            or      e
+            jr      nz, na_r                ; 32 rows: to #FFFF
+            ld      a, (na_ix)
+            inc     a
+            cp      7
+            jr      nz, na_n
+            inc     a
+na_n:       cp      15
+            jr      nz, na_l
+            pop     af
+            ld      bc, #253B
+            out     (c), a
+            jp      nx_uns
+na_ix:      db      0
+nx_akt:     db      16, 40, 62, 86, 114, 150, 196
+; the page of the level A & 7 of the wave A & 8
+nx_apage:   ld      e, a
+            ld      d, 0
+            ld      hl, nx_apt
+            add     hl, de
+            ld      a, (hl)
+            ret
+nx_apt:     db      82, 83, 84, 85, 86, 87, 88, 80, 89, 90, 91, 92, 93, 94, 95, 81
 ; NextReg A selected, BC = the data port; and back to the one that was selected (nx_uns)
 nx_sel:     ld      bc, #243B
             out     (c), a
@@ -287,6 +377,7 @@ nt_v:       push    bc
             or      a
             ld      a, 4
             jr      z, nt_gs
+            ld      (ix+V_FE+1), 255        ; the 303's filter opens
             ld      a, 1
 nt_gs:      ld      (ix+V_STG), a
 nt_g:       ld      a, (ix+V_STG)
@@ -444,6 +535,11 @@ nt_w1:      ld      (nx_out), hl
             add     iy, de
 nt_w2:      or      a
             jr      nz, nt_w
+            ; ======== the digidrum
+            ld      a, (dg_on)
+            ld      (dg_m), a
+            or      a
+            call    nz, dg_r
             ; ======== the mix
             ld      a, (nx_mmu)
             ld      bc, #253B
@@ -540,9 +636,49 @@ nx_voice:   ld      (nx_vs), ix
             ld      (nv_ph+1), a
             ld      a, (ix+V_PH+2)
             ld      (nv_ph+2), a
-            ; the step as a 24-bit number in C:HL: F * 70.857 (#46DB / 256)
+            ; the pitch: the register's, or on its way there: a (2 * glide + 1) / 256 part of what is left, a tick
             ld      l, (iy+0)
             ld      h, (iy+1)
+            ld      a, (iy+3)
+            and     #F0
+            jr      z, ng_s
+            rrca
+            rrca
+            rrca
+            inc     a
+            ld      c, a                    ; C = the part
+            ld      e, (ix+V_GF)
+            ld      d, (ix+V_GF+1)
+            ld      a, d
+            or      e
+            jr      z, ng_s                 ; (the voice's first note)
+            push    hl
+            or      a
+            sbc     hl, de                  ; HL = what is left
+            jr      c, ng_dn
+            call    ng_part
+            jr      z, ng_t
+            add     hl, de
+            pop     de
+            jr      ng_s
+ng_dn:      add     hl, de                  ; downwards
+            ex      de, hl
+            or      a
+            sbc     hl, de
+            call    ng_part
+            jr      z, ng_t
+            ld      e, (ix+V_GF)
+            ld      d, (ix+V_GF+1)
+            ex      de, hl
+            or      a
+            sbc     hl, de
+            pop     de
+            jr      ng_s
+ng_t:       pop     hl                      ; there
+ng_s:       ld      (ix+V_GF), l
+            ld      (ix+V_GF+1), h
+            ld      (nx_f), hl
+            ; the step as a 24-bit number in C:HL: F * 70.857 (#46DB / 256)
             ld      d, l                    ; FL * #DB, its high byte
             ld      e, #DB
             MULDE
@@ -595,8 +731,7 @@ nv_s1:      ld      b, d                    ; BC = (F * #DB) >> 8
             ld      (nx_pwh), a
 ; @@PATCHW@@
             ; the band: the first table whose pitch limit is not below F
-            ld      l, (iy+0)
-            ld      h, (iy+1)
+            ld      hl, (nx_f)
             ld      de, nx_bth
             ld      b, 0
 nv_b1:      ld      a, (de)
@@ -644,6 +779,10 @@ nv_w:       rrca
             rrca
             rrca
             and     7
+            cp      6
+            jp      z, nv_acid              ; pulse and saw (WAVE 3): the 303's saw
+            cp      7
+            jp      z, nv_acid              ; all three (WAVE 7): its square
             cp      5
             jr      nc, nv_wo               ; the combinations: as noise, with MUL
             or      a
@@ -752,9 +891,107 @@ nx_inch:    db      0
 nx_k:       db      0
 nx_pwh:     db      0
 nx_band:    db      0
+nx_f:       dw      0
 nv_ph:      db      0, 0, 0
 
 ; ---- saw, triangle and pulse from the ready made waves. The page: NX_PG + the table * 2 + the level's bit 5; B = #E0 + the level's low 5 bits
+; the 303: A = 6 the saw, 7 the square. The page is the level, the row (B) the cutoff
+nv_acid:    and     1
+            add     a, a
+            add     a, a
+            add     a, a
+            ld      (nv_as + 1), a
+            ld      hl, nf_saw
+            ld      (nv_loop), hl
+            ; its envelope: less a part of itself a tick, by the decay
+            ld      a, (iy+5)
+            and     15
+            ld      e, a
+            ld      d, 0
+            ld      hl, nx_fdr
+            add     hl, de
+            ld      e, (hl)
+            ld      d, (ix+V_FE+1)
+            MULDE
+            ld      l, (ix+V_FE)
+            ld      h, (ix+V_FE+1)
+            or      a
+            sbc     hl, de
+            ld      (ix+V_FE), l
+            ld      (ix+V_FE+1), h
+            ; the level: the sustain's (attack and release: the envelope's, when that is lower)
+            ld      a, (iy+6)
+            rrca
+            rrca
+            rrca
+            rrca
+            and     15
+            ld      c, a                    ; C = the sustain
+            ld      e, a
+            ld      d, h
+            MULDE                           ; D = how far the envelope opens it: up to the sustain, 0-15 rows
+            ld      a, (ix+V_STG)
+            and     3                       ; 1 attack, 4 release (0 here); 2, 3
+            cp      2
+            jr      nc, nv_a1
+            ld      a, (ix+V_ENV)
+            rrca
+            rrca
+            rrca
+            rrca
+            and     15
+            cp      c
+            jr      nc, nv_a1
+            ld      c, a
+nv_a1:      ld      a, (nx_pwh)             ; the cutoff: the knob and the envelope
+            rrca
+            rrca
+            rrca
+            and     31
+            add     a, d
+            ld      e, a
+            ld      a, (nx_f + 1)           ; the highest for the note: past it its harmonics would fold
+            ld      b, 31
+            cp      10
+            jr      c, nv_a2
+            ld      b, 26
+            cp      18
+            jr      c, nv_a2
+            ld      b, 21
+            cp      34
+            jr      c, nv_a2
+            ld      b, 14
+nv_a2:      ld      a, e
+            cp      b
+            jr      c, nv_a3
+            ld      a, b
+nv_a3:      add     a, #E0
+            ld      b, a
+            ld      a, c
+            srl     a
+nv_as:      or      0
+            push    bc
+            call    nx_apage
+            ld      bc, #253B
+            out     (c), a
+            pop     bc
+            jr      nf_g2
+nx_fdr:     db      128, 80, 56, 40, 28, 20, 14, 10, 7, 5, 4, 3, 2, 2, 1, 1
+; HL * C / 256: Z if that is nothing. Keeps DE
+ng_part:    push    de
+            ld      d, l
+            ld      e, c
+            MULDE
+            ld      l, d
+            ld      d, h
+            ld      e, c
+            MULDE
+            ld      h, 0
+            add     hl, de
+            pop     de
+            ld      a, h
+            or      l
+            ret
 nf_go:      ld      a, (ix+V_ENV)
             rrca
             rrca
@@ -778,7 +1015,7 @@ nf_go:      ld      a, (ix+V_ENV)
             and     31
             add     a, #E0
             ld      b, a
-            ld      a, (NXVST + C_N)        ; IYL = the rounds
+nf_g2:      ld      a, (NXVST + C_N)        ; IYL = the rounds
             rrca
             rrca
             and     31
@@ -840,12 +1077,155 @@ nf_pul:
 
 ; @@ROUTINES@@
 
+; ---- nx_dig: a digidrum: A = the sample 0-15, B = the note (49, C-4, is the pitch it was recorded at), C = the volume 0-15. Interrupts off
+nx_dig:     add     a, a
+            add     a, a
+            ld      l, a
+            ld      h, #E0
+            ld      a, c                    ; the volume: K = 9 v (15: about three voices' height)
+            add     a, a
+            add     a, a
+            add     a, a
+            add     a, c
+            ld      (dg_k), a
+            push    bc
+            push    hl
+            ld      a, #57
+            call    nx_sel
+            in      a, (c)
+            ld      e, a
+            ld      a, NX_DPG
+            out     (c), a
+            pop     hl
+            ld      a, (hl)
+            ld      (dg_pg), a
+            inc     l
+            ld      d, (hl)
+            inc     l
+            ld      a, (hl)
+            ld      (dg_n), a
+            ld      (dg_on), a              ; (0: there is no such sample)
+            out     (c), e
+            ld      e, 0
+            ld      (dg_ad), de
+            call    nx_uns
+            pop     bc
+            xor     a
+            ld      (dg_fr), a
+            ld      a, b                    ; the step: the semitone's, for the octave of C-4, then halved or doubled
+            dec     a
+            ld      b, -1
+dg_o:       inc     b
+            sub     12
+            jr      nc, dg_o
+            add     a, 12
+            add     a, a
+            ld      e, a
+            ld      d, 0
+            ld      hl, nx_dst
+            add     hl, de
+            ld      e, (hl)
+            inc     hl
+            ld      d, (hl)
+            ld      a, b
+            sub     4
+            jr      z, dg_s
+            jr      nc, dg_u
+            neg
+            ld      b, a
+dg_h:       srl     d
+            rr      e
+            djnz    dg_h
+            jr      dg_s
+dg_u:       cp      2                       ; (two octaves up at most)
+            jr      c, dg_u1
+            ld      a, 1
+dg_u1:      ld      b, a
+dg_u2:      sla     e
+            rl      d
+            djnz    dg_u2
+dg_s:       ld      (dg_st), de
+            ret
+nx_dst:     dw      256, 271, 287, 304, 323, 342, 362, 384, 406, 431, 456, 483
+dg_on:      db      0
+dg_m:       db      0                       ; it sounds in this tick
+dg_pg:      db      0
+dg_ad:      dw      0
+dg_fr:      db      0
+dg_st:      dw      0
+dg_n:       db      0                       ; the 256s left
+dg_k:       db      0
+
+; ---- dg_r: N samples of the digidrum into NXDG, signed: (U * K >> 8) - K / 2
+dg_r:       ld      a, (dg_pg)
+            ld      bc, #253B               ; (NextReg #57 is selected)
+            out     (c), a
+            ld      a, (dg_k)
+            exx
+            ld      c, a
+            ld      hl, NXDG
+            exx
+            srl     a
+            ld      (dg_b + 1), a
+            ld      a, (NXVST + C_N)
+            ld      iyl, a
+            ld      hl, (dg_ad)
+            ld      bc, (dg_st)
+            ld      a, (dg_fr)
+            ld      e, a
+dg_l:       ld      a, (hl)
+            exx
+            ld      d, a
+            ld      e, c
+            MULDE
+            ld      a, d
+dg_b:       sub     0
+            ld      (hl), a
+            inc     l
+            exx
+            ld      a, e
+            add     a, c
+            ld      e, a
+            ld      a, l
+            adc     a, b
+            ld      l, a
+            jr      c, dg_w
+dg_c:       dec     iyl
+            jp      nz, dg_l
+            ld      (dg_ad), hl
+            ld      a, e
+            ld      (dg_fr), a
+            ret
+dg_w:       inc     h                       ; the next 256
+            jr      nz, dg_w1
+            ld      h, #E0                  ; the next page
+            push    bc
+            ld      a, (dg_pg)
+            inc     a
+            ld      (dg_pg), a
+            ld      bc, #253B
+            out     (c), a
+            pop     bc
+dg_w1:      ld      a, (dg_n)
+            dec     a
+            ld      (dg_n), a
+            jr      nz, dg_c
+            ld      (dg_on), a              ; the end: silence for what is left of the tick
+            ld      (dg_b + 1), a
+            exx
+            ld      c, a
+            exx
+            jr      dg_c
+
 ; ---- nx_mix: the mean of the two planes (+ 128) into the ring, each sample after the mean of it and the one before
 nx_mix:     ld      a, (NXVST + C_N)
             ld      iyl, a
             ld      hl, NXPL
             ld      de, (NXVST + C_WP)
             ld      bc, (NXVST + C_PREV)    ; C = the one before
+            ld      a, (dg_m)
+            or      a
+            jr      nz, nm_d
 nm_l:       ld      a, (hl)
             xor     #80
             ld      b, a
@@ -868,9 +1248,44 @@ nm_l:       ld      a, (hl)
             res     2, d
             dec     iyl
             jp      nz, nm_l
-            ld      (NXVST + C_WP), de
+nm_e:       ld      (NXVST + C_WP), de
             ld      a, c
             ld      (NXVST + C_PREV), a
             ret
+nm_d:       ld      a, (hl)
+            xor     #80
+            ld      b, a
+            set     7, l
+            ld      a, (hl)
+            xor     #80
+            res     7, l
+            add     a, b
+            rra
+            xor     #80                     ; and the digidrum, held at the ends
+            inc     h
+            ld      b, (hl)
+            dec     h
+            inc     l
+            add     a, b
+            jp      pe, nm_o
+nm_d1:      xor     #80
+            ld      b, a
+            add     a, c
+            rra
+            ld      (de), a
+            inc     e
+            ld      a, b
+            ld      (de), a
+            ld      c, a
+            inc     de
+            res     2, d
+            dec     iyl
+            jp      nz, nm_d
+            jp      nm_e
+nm_o:       ld      a, b
+            add     a, a
+            sbc     a, a
+            xor     #7F
+            jp      nm_d1
 nx_rwc:     db      0,0
 ; @@DATA@@

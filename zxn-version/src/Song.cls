@@ -1,14 +1,14 @@
 ' Song - the song: patterns, the order they play in, the 16 instruments. Cyborg Synthesizer for the Amstrad CPC
 ' (c) 2026 Cyborg Unicorn Pty Ltd
 '
-' 12 tracks = 12 voices: 0-2 the first AY, 3-5 the second, 6-8 the third, 9-11 the SID. The ZXN+ version (PLUS) has 15: 12-14 are the second SID.
+' 12 tracks = 12 voices: 0-2 the first AY, 3-5 the second, 6-8 the third, 9-11 the SID. The ZXN+ version (PLUS) has 16: 12-14 are the second SID, 15 the digidrum.
 ' A pattern is 32 rows of 12 cells; a cell is a note (0 = none, 1-96 = C-0 to B-7, 97 = note off),
 ' an instrument and a volume (0-15 each, packed: instrument * 16 + volume). The order lists the patterns in play order.
 Option Explicit
 
 #If PLUS Then
-Const FVER = 3              ' the newest song file version it knows: 1 = 16 patterns of 12 tracks, 2 = up to 64 of 12, 3 = up to 64 of 15
-Public Const NTRK = 15      ' the ZXN+ version: 9 AY voices and 6 SID voices
+Const FVER = 3              ' the newest song file version it knows: 1 = 16 patterns of 12 tracks, 2 = up to 64 of 12, 3 = up to 64 of the tracks it says (15 or 16)
+Public Const NTRK = 16      ' the ZXN+ version: 9 AY voices, 6 SID voices and the digidrum
 #Else
 Public Const NTRK = 12
 Const FVER = 2              ' the newest song file version it knows: 1 = 16 patterns of 12 tracks, 2 = up to 64 of 12, 3 = up to 64 of 15 (ZXN+)
