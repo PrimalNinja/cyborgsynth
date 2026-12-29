@@ -23,8 +23,8 @@ The files in `cpc-version` and `zxn-version` do not run on a PC by themselves: t
 
 | | Web | CPC | Next | Next, ZXN+ |
 |---|---|---|---|---|
-| Channels | up to 64 | 12 | 12 | 15 |
-| Sound | made in the browser | 9 AY, 3 SID | 9 AY, 3 SID | 9 AY, 6 SID |
+| Channels | up to 64 | 12 | 12 | 16 |
+| Sound | made in the browser | 9 AY, 3 SID | 9 AY, 3 SID | 9 AY, 6 SID, 1 Digidrum |
 | Extra hardware | none | PlayCity and Speak&SID, both optional | none | none |
 | How you use it | typed commands, mouse and touch | keyboard, tracker screens | keyboard, tracker screens | keyboard, tracker screens |
 | Song files | JSON | .CYS | .CYS | .CYS |
