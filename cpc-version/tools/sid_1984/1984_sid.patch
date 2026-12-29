@@ -1,0 +1,176 @@
+--- src/cpc.c.orig
++++ src/cpc.c
+@@ -424,6 +424,10 @@
+     u8 result = 0xFF;
+     unsigned selected = cpc_io_decode(port);
+ 
++    /* (local) Speak&SID: &FBDE present check */
++    if (sid_io_read(&cpc->sid, port, &result))
++        return result;
++
+     /* (local) PlayCity: CTC &F880-&F883, sound chips &F884/&F888 */
+     if (cpc->playcity.enabled && playcity_io_read(&cpc->playcity, port, &result))
+         return result;
+@@ -579,6 +583,10 @@
+     u8 hi = port >> 8;
+     unsigned selected = cpc_io_decode(port);
+ 
++    /* (local) Speak&SID: registers &FAC0-&FADF */
++    if (sid_io_write(&cpc->sid, port, val))
++        return;
++
+     /* (local) PlayCity */
+     if (cpc->playcity.enabled && playcity_io_write(&cpc->playcity, port, val)) {
+         if (cpc->pc_offered && !playcity_irq(&cpc->playcity, NULL, NULL)) {
+@@ -958,6 +966,7 @@
+     ppi_init(&cpc->ppi);
+     psg_init(&cpc->psg);
+     playcity_init(&cpc->playcity);
++    sid_init(&cpc->sid);
+     kbd_init(&cpc->kbd);
+     disk_init(&cpc->drive[0]);
+     disk_init(&cpc->drive[1]);
+@@ -1029,6 +1038,7 @@
+     psg_set_volume(&cpc->psg, cfg->audio_volume);
+     psg_set_stereo(&cpc->psg, cfg->audio_stereo_sep);
+     playcity_set_enabled(&cpc->playcity, cfg->playcity);
++    sid_set_enabled(&cpc->sid, cfg->sid);
+     playcity_set_audio(&cpc->playcity, cfg->audio_volume, cfg->audio_stereo_sep);
+     cpc->mem.ram_size = cfg->memory_kb * 1024;
+     cpc->snapshot_breakpoints = cfg->snapshot_breakpoints;
+@@ -1143,6 +1153,7 @@
+     ppi_init(&cpc->ppi);
+     psg_reset(&cpc->psg);
+     playcity_reset(&cpc->playcity);
++    sid_reset(&cpc->sid);
+     cpc->pc_offered = false;
+     kbd_init(&cpc->kbd);
+     fdc_reset(&cpc->fdc);
+@@ -1502,6 +1513,7 @@
+             s16 *dst = &cpc->audio_frame[cpc->audio_frame_pos * 2];
+             psg_render_stereo(&cpc->psg, dst, 1, PSG_CLOCK_HZ, AUDIO_SAMPLE_RATE);
+             playcity_render(&cpc->playcity, dst, AUDIO_SAMPLE_RATE);
++            sid_render(&cpc->sid, dst, AUDIO_SAMPLE_RATE);
+             int t = 0;
+             if (real_input && (cassette_pins & 0x10))
+                 t = real_tape_monitor_sample(&cpc->real_tape);
+--- src/cpc.h.orig
++++ src/cpc.h
+@@ -9,6 +9,7 @@
+ #include "ppi.h"
+ #include "psg.h"
+ #include "playcity.h"
++#include "sid.h"
+ #include "kbd.h"
+ #include "display.h"
+ #include "fdc.h"
+@@ -147,6 +148,7 @@
+     CrtcType   crtc_type;     /* configured type, or AUTO for model default */
+     PPI        ppi;
+     PSG        psg;
++    Sid        sid;          /* (local) Speak&SID: a software 6581 */
+     PlayCity   playcity;     /* (local) PlayCity: CTC + 2 sound chips */
+     bool       pc_offered;   /* a PlayCity interrupt is on offer to the Z80 */
+     int        pc_channel;
+--- src/config.c.orig
++++ src/config.c
+@@ -506,6 +506,8 @@
+         "mx4=true\n"
+         "# playcity: PlayCity card (Z80 CTC at &F880, two sound chips at &F884/&F888).\n"
+         "playcity=false\n"
++        "# sid: Speak&SID (a software 6581, registers at &FAC0-&FADF, present check at &FBDE).\n"
++        "sid=false\n"
+         "# PowerGraph V9990 graphics card. Auto keeps the CPC display until\n"
+         "# software enables the V9990 output; source may be auto, cpc, or v9990.\n"
+         "powergraph_v9990=false\n"
+@@ -799,6 +801,9 @@
+             if (!strcmp(key, "mx4")) {
+                 if (parse_bool(val, &b)) cfg->mx4 = b;
+                 else { fprintf(stderr, "1984.conf:%d: mx4 must be true/false\n", lineno); rc = -1; }
++            } else if (!strcmp(key, "sid")) {
++                if (parse_bool(val, &b)) cfg->sid = b;
++                else { fprintf(stderr, "1984.conf:%d: sid must be true/false\n", lineno); rc = -1; }
+             } else if (!strcmp(key, "playcity")) {
+                 if (parse_bool(val, &b)) cfg->playcity = b;
+                 else { fprintf(stderr, "1984.conf:%d: playcity must be true/false\n", lineno); rc = -1; }
+@@ -1221,6 +1226,7 @@
+         "[hardware]\n"
+         "mx4=%s\n"
+         "playcity=%s\n"
++        "sid=%s\n"
+         "powergraph_v9990=%s\n"
+         "powergraph_video_source=%s\n"
+         "rom_board=%s\n"
+@@ -1300,6 +1306,7 @@
+         cfg->external_tape ? "true" : "false",
+         cfg->mx4        ? "true" : "false",
+         cfg->playcity   ? "true" : "false",
++        cfg->sid        ? "true" : "false",
+         cfg->powergraph_v9990 ? "true" : "false",
+         cfg->powergraph_video_source == CPC_VIDEO_SOURCE_INTERNAL ? "cpc" :
+             cfg->powergraph_video_source == CPC_VIDEO_SOURCE_POWERGRAPH
+--- src/config.h.orig
++++ src/config.h
+@@ -75,6 +75,7 @@
+ 
+     /* [hardware] */
+     bool mx4;        /* MX4 expansion bus connected (gates all extension I/O) */
++    bool sid;        /* (local) Speak&SID: a software 6581 at &FAC0-&FADF */
+     bool playcity;   /* (local) PlayCity: Z80 CTC + two sound chips (&F880-&F988), independent of mx4 */
+     bool powergraph_v9990; /* PowerGraph V9990 video extension at &FF60-&FF6F */
+     CpcVideoSource powergraph_video_source;
+--- Makefile.am.orig
++++ Makefile.am
+@@ -30,6 +30,7 @@
+ 	src/ppi.c \
+ 	src/psg.c \
+ 	src/playcity.c \
++	src/sid.c \
+ 	src/rtc.c \
+ 	src/ide.c \
+ 	src/fat.c \
+@@ -101,6 +102,7 @@
+ 	src/printer.h \
+ 	src/psg.h \
+ 	src/playcity.h \
++	src/sid.h \
+ 	src/rtc.h \
+ 	src/real_tape.h \
+ 	src/remu.h \
+--- src/overlay.c.orig
++++ src/overlay.c
+@@ -89,7 +89,7 @@
+  * "External Tape" toggle, only meaningful on the 6128 since the 464 has
+  * the cassette deck built in). Other sections are fixed.
+  * The Advanced tab (OV_TINKER) is hidden unless cfg->tinker is enabled. */
+-static const int sec_row_count[OV_SEC_COUNT] = { 8, 3, 20, 24 };   /* (local) Extensions +3: the Albireos' media */
++static const int sec_row_count[OV_SEC_COUNT] = { 8, 3, 21, 24 };   /* (local) Extensions +3: the Albireos' media, +1: Speak&SID */
+ 
+ static int ov_section_rows(const Overlay *ov, OvSection s) {
+     if (s == OV_GENERAL) {
+@@ -1192,6 +1192,10 @@
+             snprintf(lbl, lsz, "PlayCity");
+             snprintf(val, vsz, "%s", ov->cfg->playcity ? "enabled" : "disabled");
+             break;
++        case 20:   /* (local) Speak&SID: a software 6581 */
++            snprintf(lbl, lsz, "Speak&SID");
++            snprintf(val, vsz, "%s", ov->cfg->sid ? "enabled" : "disabled");
++            break;
+         case 16: case 17: case 18: {   /* (local) the Albireos' other media */
+             static const char *lb[] = { "CH376-B USB stick", "Albireo 2 SD card", "Albireo 2 USB stick" };
+             const char *pth = row == 16 ? ov->cfg->albireo_usb_image
+@@ -2186,6 +2190,14 @@
+             }
+             ov->dirty = true;
+             break;
++        case 20:   /* (local) Speak&SID toggles live; the chip restarts silent */
++            ov->cfg->sid = !ov->cfg->sid;
++            if (ov->cpc) {
++                sid_reset(&ov->cpc->sid);
++                sid_set_enabled(&ov->cpc->sid, ov->cfg->sid);
++            }
++            ov->dirty = true;
++            break;
+         case 16: case 17: case 18: {   /* (local) set: Enter clears; none: Enter chooses */
+             if (!ov->cfg->mx4 || !ov->cfg->albireo) break;
+             if (ov->row > 16 && ov->cfg->albireo_mouse) break;

@@ -1,0 +1,43 @@
+--- cpc_a.c	2026-12-10 02:12:27.983097910 +1100
++++ cpc_b.c	2026-12-10 02:12:27.995662973 +1100
+@@ -415,6 +415,11 @@
+         }
+         value = psg_read(&cpc->psg);
+     }
++    /* (local) KROW=frame: from that frame, the first 150 reads of PPI port A (ctrl = the PSG's BDIR/BC1) that are not
++     * an idle keyboard row (value FF with register 14 selected) */
++    { static int en=-1, cnt=0; if(en<0) en=getenv("KROW")?1:0;
++      if(en && cpc_frame_count>=atoi(getenv("KROW")) && cnt<150 && (value!=0xFF || psg_ctrl!=1 || cpc->psg.selected!=14)){ cnt++;
++        fprintf(stderr,"KR f%d pc=%04X ctrl=%d sel=%d row=%d val=%02X\n",cpc_frame_count,cpc->cpu.pc,psg_ctrl,cpc->psg.selected,cpc->ppi.kbd_row,value); } }
+     ppi_set_port_a_input(&cpc->ppi, value);
+ }
+ 
+@@ -612,6 +617,10 @@
+                 if (dbg_getenv("ONE_K_TRACE_PSG"))
+                     fprintf(stderr, "[PSG f%d] select=%02X PC=%04X port=%04X\n",
+                             cpc_frame_count, cpc->ppi.port_a, cpc->cpu.pc, port);
++                /* (local) KSEL=frame: the first 60 PSG register selects from that frame, with the PC that made them */
++                { static int en=-1, cnt=0; if(en<0) en=getenv("KSEL")?1:0;
++                  if(en && cpc_frame_count>=atoi(getenv("KSEL")) && cnt<60){ cnt++;
++                    fprintf(stderr,"KS f%d sel<-%02X pc=%04X port=%04X sp=%04X\n",cpc_frame_count,cpc->ppi.port_a,cpc->cpu.pc,port,cpc->cpu.sp); } }
+                 psg_select(&cpc->psg, cpc->ppi.port_a);
+             }
+             else if (psg_ctrl == 0x02) {
+@@ -2079,7 +2088,17 @@
+             }
+             cpc->ga_irq_asserted = false;
+         }
++        u16 pcb_ = cpc->cpu.pc;
+         int t = z80_step(&cpc->cpu, &cpc->bus);
++        /* (local) PCRING=1: the last 256 PCs and SPs, printed when the CPU reaches PC 0 (a reset) after frame 800.
++         * SCANCNT=1: how often the firmware's keyboard scan loop (OS 6128 #1D62) ran, per 100 frames, on stderr. */
++        { static unsigned short rp[256], rs[256]; static unsigned char ri; static int done, en=-1, en2=-1; static long sc=0, lf=0;
++          if(en<0){ en=getenv("PCRING")?1:0; en2=getenv("SCANCNT")?1:0; }
++          if(en){ rp[ri]=pcb_; rs[ri]=cpc->cpu.sp; ri++;
++            if(!done && cpc_frame_count>800 && cpc->cpu.pc==0 && pcb_!=0){ done=1; fprintf(stderr,"RESET at frame %d\n",cpc_frame_count);
++              for(int k=0;k<256;k++){ unsigned char j=(unsigned char)(ri+k); fprintf(stderr,"R %04X %04X\n",rp[j],rs[j]); } } }
++          if(en2){ if(pcb_==0x1D62 && cpc->mem.lower_rom_enabled) sc++;
++            if(cpc_frame_count!=lf && cpc_frame_count%100==0){ lf=cpc_frame_count; fprintf(stderr,"SCANS f%ld %ld\n",lf,sc/10); sc=0; } } }
+         if (cpc->playcity.enabled) {   /* (local) PlayCity: ack on accept, RETI */
+             if (cpc->cpu.int_accepted && cpc->pc_offered) {
+                 playcity_irq_ack(&cpc->playcity, cpc->pc_channel);

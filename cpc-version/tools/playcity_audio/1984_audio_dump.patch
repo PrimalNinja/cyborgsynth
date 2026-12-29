@@ -1,0 +1,16 @@
+--- /tmp/up1/src/src/cpc.c	2026-12-09 03:25:59.206539319 +1100
++++ cpc_ship.c	2026-12-10 00:30:14.221588311 +1100
+@@ -1501,7 +1501,12 @@
+         if (cpc->audio_frame_pos < CPC_AUDIO_FRAME_CAPACITY) {
+             s16 *dst = &cpc->audio_frame[cpc->audio_frame_pos * 2];
+             psg_render_stereo(&cpc->psg, dst, 1, PSG_CLOCK_HZ, AUDIO_SAMPLE_RATE);
+-            playcity_render(&cpc->playcity, dst, AUDIO_SAMPLE_RATE);
++            { s16 pcs[2]={0,0}; playcity_render(&cpc->playcity, pcs, AUDIO_SAMPLE_RATE);
++              static FILE *fa=0,*fp=0; static int init=0;
++              if(!init){init=1; const char*e=getenv("PCDUMP"); if(e){char b[512]; snprintf(b,512,"%s.pc",e); fp=fopen(b,"wb"); snprintf(b,512,"%s.cpc",e); fa=fopen(b,"wb");}}
++              if(getenv("PCLOG")){ static int lf=-1; static unsigned ta=0,fa2=0; if(!ta){ sscanf(getenv("PCLOG"),"%x,%x",&ta,&fa2); } if(lf!=cpc_frame_count && cpc_frame_count%100==0){ lf=cpc_frame_count; fprintf(stderr,"emuframe %d ticks %d player.frames %d\n",lf, mem_read(&cpc->mem,(u16)ta)|(mem_read(&cpc->mem,(u16)(ta+1))<<8), mem_read(&cpc->mem,(u16)fa2)|(mem_read(&cpc->mem,(u16)(fa2+1))<<8)); fflush(stderr);} }
++              if(fp){ fwrite(pcs,2,2,fp); fwrite(dst,2,2,fa);} 
++              dst[0]=(s16)((int)dst[0]+pcs[0]); dst[1]=(s16)((int)dst[1]+pcs[1]); }
+             int t = 0;
+             if (real_input && (cassette_pins & 0x10))
+                 t = real_tape_monitor_sample(&cpc->real_tape);

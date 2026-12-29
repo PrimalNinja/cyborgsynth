@@ -1,0 +1,7 @@
+# cpcrt.c
+
+What it does: a CPC 6128 for timing. It runs the built program on the real firmware ROM with a 4 MHz Z80 (every instruction stretched to whole microseconds), the gate array's interrupt every 52 lines (held until it is taken; one that comes while another waits is LOST and counted), the keyboard matrix, and a PlayCity and a Speak&SID that answer. It has the 6128's extra memory (NOEXT=1: only 64K). DISC=<folder> answers the firmware's disc calls from that folder, as for files with no AMSDOS header. SONGCHK=<song.CYS> compares every row the player reads with the song file. keys.py writes the key list for loading and saving. Without DISC: build a copy whose src/Main.bas has the `If Song.Load("NEONRAIN.CYS") ... End If` block taken out. It prints, for every 2 seconds: the sequencer's rows a second, the player's events a second (300.5 is right), the interrupts lost, the main loop's passes a second, how late the cursor is; then the time a page redraw of the pattern takes, and with PROF=<second> where the CPU's time goes from then on.
+
+Build: gcc -O3 -I<z80> -o cpcrt cpcrt.c <z80>/z80.c, with github.com/superzazu/z80 (MIT). The ROM (32K: the firmware and BASIC) is not part of this project; any CPC emulator has it as cpc6128.rom.
+
+Run: `cpcrt <rom> <project folder> <song.CYS> <seconds> "<keys>" <chip log or -> <screen dump or ->`. Keys: `T:+n;T:-n`, seconds after the program starts, CPC key numbers down / up; `T:+999` puts the song in memory. songs.sh does all six songs. RAMOUT=file saves the 64K at the end.

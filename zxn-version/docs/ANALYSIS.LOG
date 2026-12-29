@@ -1,0 +1,159 @@
+## 2026-12-12T09:22Z - claude-sonnet-5-5 - the plain player is assembler (CPC and ZXN)
+- Julian's spec: the actual play (pad ENTER on the CPC, CAPS+ENTER on the ZXN) must be a clean handover to assembler, with NTC BASIC not running; the editing play (f1, f2 / CAPS+P, CAPS+R) stays as it is.
+- I wrote ntc_zxn_inthold and ntc_zxn_tickpoll myself (NTC's done.md, 2026-10-21). I read them, NTC.md (an #asm that calls switches to the real stack: ld (ntc_ip), sp / ld sp, (ntc_csp) ... ld sp, (ntc_ip)) and the zxn handler before choosing. The held interrupt (builds 0546 and 0549, which crashed) is gone from the whole project.
+- Player.PlainRun (both projects): the documented real-stack handover; a loop in assembler. ZXN: the interrupts stay ON in the loop, so the Next's 32 T pulse is taken and the player's event runs per tick; the loop reads CAPS+SPACE and the order number (written to the text screen) and calls ntc_zxn_tickpoll with the interrupts off for the rare tick lost inside the handler. CPC: halt until the firmware's 300 Hz fast ticker; Esc (keyboard line 8) read every 12th tick with the interrupts off (every tick made it lose ticks: 3.3 % slow); the order number drawn by Screen.Hex2's routine (scr_ord). Kbd.Scan's line read is shared (kb_rd, entered with jp: SP is the thread there).
+- Editing play on the ZXN: the held interrupt removed; Chips.Poll (ntc_zxn_tickpoll) kept in Pace and Screen.Text. Not exact and not meant to be.
+- Kept: the AY 1.75 MHz period table (0007).
+- Ran: ZXN test host (tools/zxsynth_run.py, NTC_INTPULSE=32, the real 32 T pulse), plain player: 300.4 ticks a second, 50 frames a second, ESC returns to the editor. CPC in the 1984 emulator (tools/play_1984.py): plain player, the banner and the order number, Esc back to the editor; 502 rows expected after 3012 frames, the editor showed row 22 of order 16 (within 2 rows). The 3.3 % slow of the first CPC version found and fixed this way.
+- Not run: JNext, a real Next, a real CPC; the song's end ending the plain player (Neon Rain loops, so it never ends; the Playing = 0 exit is the same code path as the end of a song that does not loop).
+- Process: for a stretch the ZXN test host ran an old build/test NEX (built without --test); those numbers were thrown away and every figure above is from a fresh `node tools/build.mjs --test`.
+- files: src/Player.cls, src/Ui.cls, src/Screen.cls, src/Kbd.cls, src/Chips.cls, README.md, docs/DESIGN.md (ZXN), docs/ANALYSIS.LOG
+## 2026-12-13T00:50Z - claude-sonnet-5-5 - why the soft SID sounded bad, and the fix
+- Julian: "analyse why this sounds like SHIT", then "fix it". Measured the old build first (tools/test_nxsid.py, the full host on the 6 songs).
+- Causes found: the oscillators were plain and aliased (saw off-harmonic energy 220 Hz -25 dB, 880 Hz -11.5, 3520 Hz -6.2); output was unsigned 0-201 with the mean moving with every note (20% of NEONRAIN's variance under 20 Hz); envelope 16 levels once per tick (300 Hz stairs); filter without resonance, band pass played as low pass, octave steps, bypassed above 2.8 kHz; the Player wrote fcut x 16 to reg22 so instruments with cutoff 4 or more were never filtered; IRONHRZN and PULSENGN clipped 8% of the samples. AY tuning is up to 20 cents off in octave 7 (integer periods, inherent). Streaming, ring and tick timing were fine.
+- Changed: tools/nxsid.asm, gen_nxsid.mjs, gen_sid_cls.mjs, gen_tables.mjs (per-note rounding), src/Player.cls (cutoff mapping, a behaviour change: fcut x 5/4 so 0-18; instruments with fcut 4+ are now actually filtered). Band-limited saw and pulse tables, centred mean-exact waves, K multiply envelope (Z80N MUL), state variable filter with resonance, pair-rate only.
+- Result: aliasing -33.8 dB at 880 Hz and -33.5 dB at 3520 Hz; DC under 0.3% of variance, silence = 128; envelope steps 5 or less; resonance peak 11.7 dB; LP -3 dB at the set cutoff (300, 590, 870 Hz); clipped samples IRONHRZN 23.7k -> 26-38. tools/check_nxsid.py: all pass. 6 songs x 24 s on the full host: 0 late ticks, 0 missed.
+- Limits: the pair filter lets 3-5 kHz through at reg22 25 and above (the Player does not go there); 8-bit quantisation floor -33 dB; AY tuning; start-up table build 0.4 s; per-voice level about 1 dB below the old.
+- Not measured: DAC against AY loudness on a real Next; I could not listen, only measure.
+- Tools: tools/check_nxsid.py (new), test_nxsid.py (MUL by breakpoint, env FQ and REGS), zxsynth_run.py (MUL by breakpoint, EVSTAT=1 tick costs, late-tick count).
+## 2026-12-13T04:20Z - claude-sonnet-5-5 - AY check, and a test build with the soft SID off
+- Julian: both the AY and the SID sound bad (grinding, not a pure AY sound), in JNEXT. I looked at the AY register writes (NEONRAIN, ORBITDEB, one held key): steady periods, sensible volumes and mixer, 50.05 frames a second, no stray writes. Found: the first frame of a key press writes period 440 and then the note sits on 418 (about 30 ms of wrong pitch); a period change writes the low byte before the high byte (a few microseconds at a wrong period).
+- Not run: JNEXT itself (building it here was blocked), so the DMA/DAC behaviour in JNEXT is unchecked.
+- Added NX_OFF=1 (tools/gen_nxsid.mjs) for a build with the soft SID off, to tell whether the grit is the DAC path. Test build: CYBSYNTH_NOSID.NEX. Test host: 0 DAC samples, AY frames 50.08 a second; the host's interrupt count read low with the SID off (ints 2531, missed 733 in 12 s), probably the host's clock (it is driven by the DMA); the AY frame rate from the log is right.
+## 2026-12-13T04:40Z - claude-sonnet-5-5 - note start bug in Player.pl_noteon (found by reading the code and tracing)
+- Julian: even held keys do not sound normal, music is horrid. I traced the first frame of a key press (NOTETRACE=1 in tools/zxsynth_run.py: breakpoints at pl_noteon and in the AY voice): the period was 440 for one frame, then 418 (the right C4).
+- Cause: pl_noteon did `xor a` then `call idx` (which overwrites A with cv + the address's low byte) and stored A into the voice's time (vt), vibrato phase (vph) and arpeggio step (va). So every note, from the keyboard or the sequencer, started with the time at 208 (the low byte of vt's address), the phase at 220, and so on, never 0. Effects: the slide (time under 16) and the noise period sweep (the kick and snare) did not run unless the low byte happened to be under 16; the vibrato started at a wrong phase; the arpeggio started from a wrong step. This bug is in the program as uploaded, not from my changes.
+- Fix: ld (hl), 0 after each idx. After it: first frame 418, time 0, phase 0.
+- Re-run: tools/check_nxsid.py 17 PASS. Song runs on the host with the real 32 T interrupt pulse: soft SID late ticks 2 in 24 s on each of 4 songs (the DMA got ahead twice), the interrupt count is far below 7200 (pulses lost during the event; tickpoll makes the ticks up). The earlier "0 late ticks" runs did not set NTC_INTPULSE=32.
+- Not heard: I cannot listen. Not run: JNEXT.
+## 2026-12-13T05:00Z - claude-sonnet-5-5 - AYREPLAY.NEX: the AY register stream alone, in a plain 50 Hz loop
+- Julian: games play AY fine, this program does not. The CPC zip he uploaded has byte-identical songs and an identical voice engine and row sequencer (also the same note-start bug). So the difference is in the Next-only parts: the period table, the chip setup, the event/timing, the soft SID.
+- Test: build/AYREPLAY.NEX replays 18 s of the AY writes of NEONRAIN (from the host log), frame by frame from its own 50 Hz interrupt, with no SID/event/NTC. In the host: 50 Hz, 301 interrupts in 6 s, the register state matches the original run (1-2 of 11-18 registers differ at the checked times, from frame rounding).
+- Not heard, not run in JNEXT. The log is from the build with the note-start fix.
+- 2026-12-13T05:50Z: Julian ran AYREPLAY.NEX in JNEXT: it plays fine, so the AY register stream (the song, the instruments, the note-start fix) is fine. Added AYREPLAY_28 / _DAC / _ALL (28 MHz; DAC on + the DMA playing a silent ring; both) to find which of the real program's other settings breaks it. Host check: 50 Hz, same AY writes; the DAC variants play 15625 samples a second of 128.
+- 2026-12-13T05:55Z: Julian: the build with the soft SID off (CYBSYNTH_NOSID.NEX) already sounded bad, so the DAC is not the cause. Added AYREPLAY_L300 / _L300_28: the replay clocked by NTC's 300 Hz line-interrupt chain (not the 50 Hz frame interrupt). Host: 300 ints a second, the writes in 50 Hz frames.
+- 2026-12-13T05:56Z: Julian runs CYBSYNTH.NEX with no card, so it plays the built-in DEMO TUNE, while my AYREPLAY variants replayed NEONRAIN: two different songs (his words: not remotely the same songs). Added AYREPLAY_DEMO.NEX, the AY writes of the built-in tune from the host (no song file), 20 s from 2.07 s. Host: 50 Hz, same writes.
+
+2026-12-13 05:2x  Song in the NEX.  CYBSYNTH.NEX run with no card plays the short built-in DEMO TUNE (Song.Demo), not NEONRAIN: Song.Load("NEONRAIN.CYS") fails
+  with no card. NEONRAIN is now inside the NEX file: tools/gen_embed.mjs writes build/EMBSONG.BIN (the .CYS padded to 16K, Option SaveNex "EMBSONG.BIN", 22
+  in Main.bas, so it is Next bank 22 in the file) and src/Embed.cls. Embed.Load (start of Main, before Song.Clear) maps the bank's two 8K pages into slot 6
+  with NextReg #56, interrupts off, copies them into Song.Cn/Cx/Ord/Ins/Hdr, and puts slot 6 back to page 10. Song.UseEmbedded reads the header (OrdLen, Speed,
+  Title). Main keeps the embedded song, and only falls back on Song.Demo when the header is not there. A NEONRAIN.CYS on the card still replaces it.
+  (First tried writing the song over the arrays in the NEX file: the program clears its arrays at start-up, so it was gone.)
+  Test: build --test, run with no song file: screen shows NEON RAIN, ORD 00/10; the AY writes (2602 compared) are identical to the run that loaded NEONRAIN from file.
+  check_nxsid: ALL PASS. NEX is 82432 bytes now (16K bank added). Program ends 0x81EB, arrays end 0xB9E0 (limit #BA00).
+
+2026-12-13 05:3x  Tempo.  Julian: the animated player plays too slow, the plain player is too fast, then slow, uneven. He asked for a 100% assembler player and it was not one:
+  the clock of both players was NTC's interrupt handler (ntc_irq), and the animated play runs NTC BASIC with interrupts off but for one-instruction windows.
+  Measured in the host (new ROWTRACE=1 in tools/zxsynth_run.py: sequencer rows per second, right is 8.33 at speed 6): the animated play 4.5-5 rows/s with the
+  Next's 32 T interrupt pulse (NTC_INTPULSE=32), about 55% of the tempo: the pulses fell while BASIC had the interrupts off and were lost (ints 1063 of 7200).
+  The plain player's loop was ei / checks / di / ntc_zxn_tickpoll: interrupts off for most of every pass, lost pulses made up late by tickpoll, in bunches.
+  Now: Player.PlainRun has its own handler at #0038 (pr_isr: sets the next line first, runs pl_event, ei, reti), its own line chain (pr_set: NextReg #22 / #23),
+  the interrupt held until taken (NextReg #C4 = 2, #C0 = 1, written by the player itself: no NTC call in it), a HALT loop, no tickpoll. At the end NTC's handler (jp ntc_irq) and its line
+  chain are put back. IrqOn (the animated play) also calls ntc_zxn_inthold.
+  Host results with NTC_INTPULSE=32 (the host holds the interrupt when NextReg #C0 bit 0 is written): animated 8.0-8.5 rows/s, plain 8.0-8.5 rows/s, ints 6450 in 22 s
+  (300 a second), CAPS+SPACE returns to the editor and CAPS+P plays again at 8.3-8.5.
+  Memory: the program was 0x8181 too full by a few bytes: Song.cls ApplyHdr (the header check and title, shared by Load and UseEmbedded), the Song arrays are declared
+  Hdr, Ord, Ins, Cn, Cx so the file is copied in one block (build.mjs checks the addresses follow each other), Embed.Load is a table loop.
+
+## 2026-12-25T14:09Z - claude-fable-5-2 (analysis, the fix, irqcheck.py), claude-opus-5-6 (file calls, docs, final checks and build) - noise instead of music: the Next was giving the program no interrupts
+- Report: barely like a sound chip, just noise that represents the music.
+- Cause: IrqOn and PlainRun set NextReg #C0 bit 0 (hardware IM2 mode) with the Z80 in IM 1. In that state the Next gives no line interrupt (JNEXT's src/cpu/im2.cpp, which follows the core's VHDL). The editing play ran on ntc_zxn_tickpoll alone; the plain player's HALT never woke. The soft SID was not fed, so the DMA repeated the 65 ms ring.
+- Why earlier entries passed: zxsynth_run.py held the interrupt whatever the Z80's mode. The builds before the hold lost most pulses (editing play about 4 rows a second of 8.33).
+- Measured with the corrected host (tools/irqcheck.py), before: editing play about half tempo, 54-74 % of the DAC's output a repeat; plain player 0 rows. After: 14 PASS, right tempo in all six songs in both modes, repeats 0-0.4 % plain, 0.1-4.9 % editing.
+- Changed: Player.IrqOn (IM 2, vectors at #D400), Player.PlainRun (its own vectors; no #0038 patch), Player.FileBegin / FileEnd (new: no interrupt in a DOS call, the ring silenced), Ui.cls (they go round load and save), Chips.Poll and its two calls removed (nothing to make up), an ei with SP on the thread removed in Embed.Load, IrqOn and IrqOff.
+- Tools: irqcheck.py (new), zxsynth_run.py (NEXTIRQ=1; file calls), gen_embed.mjs.
+- The release NEX on the host: load while playing, save, both play modes; the saved file equals the loaded one; 0 of 113 DOS calls open to the player's interrupts.
+- Not changed: NTC (ntc_zxn_inthold has the same fault for any other caller), the CPC version.
+- Not run: JNEXT, a real Next.
+
+## 2026-12-25T15:22Z - claude-opus-5-6 - from a real Next: the SID playback wrecks the AYs, and every load fails
+- SID: the mixer did not fit the tick. The Next adds a wait state to every memory read at 28 MHz (zxnext.vhd:3171-3181); the budget and the host left it out. With it (host: WAIT28=1), the last build: ORBITDEB at 50 Hz 7-8 rows a second of 10, 28 % of the AY frames off their time; NEONRAIN at 60 Hz fell to 3.5 rows a second after 10 s. A second fault: more than 64 samples behind read as "far ahead", so it made nothing and the DMA repeated the ring.
+- Changed in tools/nxsid.asm, gen_nxsid.mjs: the voice loops (plane address and count in the shadow registers), the pulse (half difference, no clipping), the filter and the mix inline, the behind test at half the ring, 62 samples a tick at most. Cost without waits: pulse 23.4k -> 14.2k, three voices 41.5k -> 28.6k, with the filter 70.9k -> 52.6k. check_nxsid.py: 16 PASS (the filter and envelope figures as before, aliasing the same or up to 4 dB better).
+- Files: NTC's FileSystem.FirstUse does F_CHDIR "/", so songs beside the NEX were looked for in the card's top. src/FileSystem.cls: NTC's class, copied, FirstUse keeps the current folder (F_GETCWD; "/" only when there is none). Player.FileBegin / FileEnd: the event out, the DMA stopped, #C0 = 0 and IM 1 during the DOS calls (the version before gave the SD driver no interrupts at all and left the DMA on a ring the DOS may page out).
+- Host (zxsynth_run.py): WAIT28, HZ60, held interrupts not dropped after 4000 instructions, the card's folder. With it the last build says NOT FOUND, as on the Next; this one loads while playing and saves an identical file.
+- irqcheck.py runs with the wait states. At 60 Hz the ticks are 360 a second, so songs play a fifth fast (as before).
+- Not changed: NTC. Its FileSystem has the same folder behaviour for any program that uses it.
+
+## 2026-12-25T16:09Z - claude-opus-5-6 - still bad with the three SID tracks muted, on a real Next
+- Host: with them muted the DAC gets only 128 and the AY register states are those of ayreplay.bin (870 frames, frame drift allowed for). So the notes are right and the cause is not found yet.
+- Added build/AYTEST.NEX (tools/aytest.asm): a held tone, the set-up added a step at a time, NextRegs read back. Stages 1 to 8 checked on the host; 9 (a disk call) cannot run there.
+
+## 2026-12-25T16:12Z - claude-opus-5-6 - AYTEST on a real Next: 1 and 2 pure, 3 (TurboSound, a chord on three AYs) oscillates
+- The chord itself beats at 5.2 Hz (difference tones 67.8 and 62.6 Hz), so 3 proves nothing by itself. AYTEST2.NEX compares one AY with three, chord and octaves.
+
+## 2026-12-25T16:20Z - claude-opus-5-6 - AYTEST2 on a real Next: one AY, one tone steady; one AY, a chord pulses; three AYs worse; on a CPC the same chord does not pulse to the ear
+- So the pulsing is made on the Next side with no player running. AYTEST3.NEX: the same chord with the clock, YM / AY mode, mono and tuning changed. Separate suspect for the whole mess: tracks 7-9 are pure noise, 48-64 % of the AY power in NEONRAIN, the noise period not converted from 1 MHz to 1.75 MHz.
+
+## 2026-12-25T16:22Z - claude-opus-5-6 - AYTEST4.NEX: nine channels at once, to compare with the same nine notes from BASIC5 on a CPC
+
+## 2026-12-25T16:23Z - claude-opus-5-6 - nine channels at once sound pleasant (AYTEST4), so three AYs together are not the fault
+- AYTEST5.NEX: the tune with and without the drums, to hear whether the noise tracks are the mess.
+
+## 2026-12-25T16:27Z - claude-opus-5-6 - JNEXT was set to +24 dB on every AY and +24 dB on the master: 251 times, clipped
+- One tone survives clipping, a chord does not, so the AYTEST results heard in JNEXT are void. A real Next has no such gain and was also reported bad: still open.
+- AYTEST5: the lead is in tune on paper (within 8 cents); the drums fade too slowly (each hit runs into the next).
+
+## 2026-12-25T16:43Z - claude-opus-5-6 - the three AYs placed as on the CPC
+- JNEXT at normal gains: the synth and its SID sound right to the ear; the +48 dB was the cause there.
+- NextReg 9 bits 7-5 (each AY mono) in Chips.Init, the chip selects #FF / #BE / #DD in Chips.Flush: AY1 middle, AY2 right, AY3 left. Before, channel A of every chip was on the left only. The AY register writes are the same 5399, in the same order. irqcheck.py: 14 PASS.
+
+## 2026-12-25T17:48Z - claude-opus-5-6 - build/ holds one NEX
+- The seven AYREPLAY and five AYTEST NEX files moved from build/ to build/test/, unchanged; the notes that named them follow. No source or program change.
+
+## 2026-12-25T18:35Z - claude-opus-5-6 - faster screen and keyboard in the editing play
+- Measured with the wait states (tools/uitime.py): the music was at tempo, but the main loop ran 7.3 times a second in NEONRAIN and 3.4 in IRONHRZN: Kbd.Scan 56-90 ms a pass, HandleKeys 28-45 ms, a page flip up to 812 ms. That is why the screen looked slow and quick taps (mute) were missed.
+- Kbd.Scan, Held, Hit, Idle, Screen text, Grid and Meters are machine code; HandleKeys only while a key is down, as the CPC does. Main loop 50 a second, the screen follows every row, mute taps of 0.06 s all taken.
+- Player.voice: the SID tracks' Amp (the meters) stored an address byte, not the level (call idx changes A): fixed. What is written to the chips is not changed.
+- Checks: 11 screens the same as the old build's for the same keys; kbdcheck.py 3000 key sets, 0 wrong; irqcheck.py all PASS on the release sources.
+
+## 2026-12-25T19:35Z - claude-opus-5-6 - stutter at screen changes in the editing play
+- Julian: some screen changes stutter, some screens stay on stutter; the plain player is fine.
+- Sound, measured over whole songs with view changes (tick times, samples in hand in the SID's ring): never dry, 175 of 256 samples at least, also with the CPU made 5% and 10% slower (WAIT28=1.25, 1.5). So not found in the sound here. The display: a change of view held it 150-290 ms, a page change of the pattern made a row up to 57 ms late (PULSENGN, 52 of 896 rows over 30 ms).
+- Soft SID in PULSENGN: 65903 T of 93333 a tick on average (71%), 73558 at most; the player's slice 7708 (8%). The editor gets what is left.
+- Screen.Text, Bar, Forget in machine code, MeterInit and Layout only work when something changed, the pattern page drawn in slices that end with the frame, Pace does not wait when the drawing took the frame. Now: a change of view 60-130 ms, no row over 17 ms late in the whole song.
+- Checks: 12 screens the same as the last build's, kbdcheck.py 0 wrong, irqcheck.py all PASS.
+
+## 2026-12-25T19:45Z - claude-opus-5-6 - ONDESSIN: patterns replaced by the converter
+- Julian: ONDESSIN stutters around pattern 7. The song has 46 chunks of 32 rows, all different, and the format holds 16 patterns, so make_ondes.mjs replaced 30 with the nearest one kept: position 8 plays pattern 1 (8 notes) for a chunk of 66. 2254 of 4576 cells are exact. Not a timing fault.
+- make_ondes.mjs --parts writes the song in three files with nothing replaced. ONDESSIN.CYS and the programs are unchanged.
+
+## 2026-12-25T21:20Z - claude-opus-5-6 - music skipping in the editing play with a 60 Hz display
+- Julian: ONDESSIN stutters at pattern 7; some screen changes stutter and some screens stay so; the plain player is fine. My checks until now were all at 50 Hz.
+- With HZ60=1: the editing play lost a whole frame (a 16.8 ms gap between ticks) 5 times in 40 s of ONDESSIN (positions 2, 6 and 7) and 18 times in 40 s of PULSENGN; the SID's ring ran dry each time. The plain player: none. Cause: ntc_irq in NTC works with 312 lines a frame (312 - 16 and -312 in it), a 60 Hz frame has 262, so a late tick after the wrap was counted wrong.
+- Player: its own handler in both players while a song plays, with the display's own lines (docs/DESIGN.md). NTC is not changed: its handler still has the fault for other programs with a 60 Hz display.
+- Tempo at 60 Hz: 302 ticks a second, was 360 (20% fast).
+- Checks: irqcheck.py all PASS at 50 Hz and with HZ60=1; ONDESSIN 160 s at 60 Hz with a change of view every 4 s: never dry; load during play, both players, release NEX, both rates; 12 screens the same.
+- The entry of 2026-12-25T19:45Z took the song file for the cause of the stutter: that was wrong. The replaced patterns in ONDESSIN.CYS are a fault of their own.
+
+## 2026-12-29T12:08Z - claude-opus-5-6 - ZXN+ (6 SID voices), long songs, Yaa Dum Dee
+- Asked: 3 more SID channels as a ZXN+ version, and the song in both forms.
+- Yaa Dum Dee (107 bars, two-SID C64 arrangement) ported by tools/make_yaa.mjs: 54 patterns, so songs can now have up to 64 (song file version 2; version 1 is still written when a song fits in 16).
+- Instruments: SLIDE 16-31 is the same fall as 0-15 over 4 frames, for the kick and the bass.
+- ZXN+: build.mjs --plus, CYBSYNTHPLUS.NEX, 15 tracks, song file version 3. Six voices at 10417 samples a second (52,700 T of 93,333 a tick with the wait states).
+- Patterns are kept in pages 46-53 and brought into 8 slots (docs/DESIGN.md).
+- Checked on the test host: NEONRAIN, ONDESSIN and IRONHRZN give the same AY writes as before for 40 s, the 12 screens the same; the whole of Yaa Dum Dee in both players on both programs (tools/songcheck.py): no row missing, wrong or out of order; load and save give the same files back; check_nxsid.py, kbdcheck.py and irqcheck.py (50 and 60 Hz) pass.
+- The soft SID's noise is now clocked at its own rate (no earlier song uses SID noise).
+
+## 2026-12-29T13:26Z - claude-opus-5-6 - the stutter's cause, ZXN+ sound engine, first pattern, three Yaa songs
+- Julian: the 6 SID version stutters. JNEXT, run here with tools/jnextcheck.py, showed it: 22.7% of the sound was the ring played again, up to 46% in busy parts. Earlier checks used only the project's own test host, which does not have the rule that caused it.
+- Cause: a line interrupt that comes before the running one's reti is lost, and the next is a frame away. Fixed in Player's handler (docs/DESIGN.md); the standard version lost a third of its ticks in NEONRAIN in the same way.
+- ZXN+: a new soft SID, tools/nxsid6.asm: 14113 Hz, played at 28226, no filter (asked for).
+- Play began at the position after the one asked for, so a song's first pattern was not heard until it came round again. Fixed (it was so in the version uploaded on 20261226, on the CPC too).
+- Yaa Dum Dee as asked: 3 SID, 3 AY, 6 SID. The 3 SID + 3 AY mix of 20261229 is gone; YAADUMDE.CYS is the 3 SID one now.
+- Checked against the C64 player's registers, 430 rows, at its tempo: lead, bass and echo have the same notes, starting and ending on the same rows.
+
+## 2026-12-29T13:49Z - claude-opus-5-6 - Yaa Dum Dee's drums on the SID
+- Julian: the drums are like sound effects, really long. They rang on after the hit (release 5 and 6) and had no noise at the start.
+- Player: a SID tone with NOISE set starts with one frame of noise (NOISE * 3 is its pitch's high byte); no earlier song's SID instruments have that. The fast slide (16-31) is twice as deep on the SID.
+- make_yaa.mjs: drums stop after a row, as the C64 player's do; kick, snare, rim, tom and bass reset against its registers, frame by frame; the bass's cutoff lower.
+- Checked: the earlier songs give the same chip writes in the same order (tools/cpcrt).
+
+## 2026-12-29T14:01Z - claude-opus-5-6 - the C64 player's own drums
+- Julian: the drums still are not like drums. They were ordinary instruments (one wave and a slide); the C64 player's change wave and pitch each frame.
+- Player: WAVE 0 with NOISE 1-7 on a SID track plays those frame tables (dr_t). It takes the place of the one frame of noise added earlier the same day.
+- Checked with tools/cpcrt: kick, snare and hat give the SID the same control and pitch for every frame as the original tune; the earlier songs' chip writes are in the same order as before. tools/jnextcheck.py: ZXN+ whole song, no stutter.
+
+## 2026-12-29T14:11Z - claude-opus-5-6 - the remix
+- Asked for: a full on remix with all the AY channels and the 6 SID channels. tools/make_remix.mjs writes build/YAADUMRX.CYS (ZXN+). The programs are unchanged.
+- Checked with tools/jnextcheck.py over the whole song: no stutter.

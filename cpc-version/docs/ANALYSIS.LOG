@@ -1,0 +1,57 @@
+## 2026-12-12T09:22Z - claude-sonnet-5-5 - the plain player is assembler (CPC and ZXN)
+- Julian's spec: the actual play (pad ENTER on the CPC, CAPS+ENTER on the ZXN) must be a clean handover to assembler, with NTC BASIC not running; the editing play (f1, f2 / CAPS+P, CAPS+R) stays as it is.
+- I wrote ntc_zxn_inthold and ntc_zxn_tickpoll myself (NTC's done.md, 2026-10-21). I read them, NTC.md (an #asm that calls switches to the real stack: ld (ntc_ip), sp / ld sp, (ntc_csp) ... ld sp, (ntc_ip)) and the zxn handler before choosing. The held interrupt (builds 0546 and 0549, which crashed) is gone from the whole project.
+- Player.PlainRun (both projects): the documented real-stack handover; a loop in assembler. ZXN: the interrupts stay ON in the loop, so the Next's 32 T pulse is taken and the player's event runs per tick; the loop reads CAPS+SPACE and the order number (written to the text screen) and calls ntc_zxn_tickpoll with the interrupts off for the rare tick lost inside the handler. CPC: halt until the firmware's 300 Hz fast ticker; Esc (keyboard line 8) read every 12th tick with the interrupts off (every tick made it lose ticks: 3.3 % slow); the order number drawn by Screen.Hex2's routine (scr_ord). Kbd.Scan's line read is shared (kb_rd, entered with jp: SP is the thread there).
+- Editing play on the ZXN: the held interrupt removed; Chips.Poll (ntc_zxn_tickpoll) kept in Pace and Screen.Text. Not exact and not meant to be.
+- Kept: the AY 1.75 MHz period table (0007).
+- Ran: ZXN test host (tools/zxsynth_run.py, NTC_INTPULSE=32, the real 32 T pulse), plain player: 300.4 ticks a second, 50 frames a second, ESC returns to the editor. CPC in the 1984 emulator (tools/play_1984.py): plain player, the banner and the order number, Esc back to the editor; 502 rows expected after 3012 frames, the editor showed row 22 of order 16 (within 2 rows). The 3.3 % slow of the first CPC version found and fixed this way.
+- Not run: JNext, a real Next, a real CPC; the song's end ending the plain player (Neon Rain loops, so it never ends; the Playing = 0 exit is the same code path as the end of a song that does not loop).
+- Process: for a stretch the ZXN test host ran an old build/test NEX (built without --test); those numbers were thrown away and every figure above is from a fresh `node tools/build.mjs --test`.
+- files: src/Player.cls, src/Ui.cls, src/Screen.cls, src/Kbd.cls, src/Chips.cls, README.md, docs/DESIGN.md (ZXN), docs/ANALYSIS.LOG
+
+2026-12-13  CPC plain player 100% assembler.  Julian: the fast (plain) player must not use the firmware or NTC BASIC. It ran from the firmware's 300 Hz fast ticker
+  (KL NEW FAST TICKER, hooked by Play) with a HALT loop. Now: Player.Play has a third argument, plain (-1: no firmware ticker hooked); the pad ENTER start in
+  Ui.RealPlay calls Player.Play ordPos, 0, -1. Player.PlainRun saves the three bytes at &0038 (RAM: the program runs with the lower ROM off), puts JP pr_isr there,
+  and the gate array's interrupt (every 52 lines, held until the Z80 takes it) runs pl_event directly (pr_isr: call pl_event, ei, reti). No firmware call in it. At the end
+  &0038 is put back. The Esc look is every tick now (it was every 12th: the old comment said a look with the interrupts off made it lose ticks - that was with the firmware's
+  ticker; the interrupt is held and the look takes microseconds). Memory: the program ends at &6A16, arrays at &9FEB (limit &9FF0: 5 bytes spare; it was 61).
+  Test: tools/plainrun.py in NTC's CPC host with tools/plainrun_main.bas as Main (the full editor does not start in that host: its start-up reaches a ROM message): 8.0-8.5 rows
+  a second (8.33 right), 300 interrupts a second, &0038 = C3 DA 37 (jp pr_isr) while it plays and FB C9 00 as it was after Esc, and the sequencer stops with Esc.
+
+## 2026-12-25T18:35Z - claude-opus-5-6 - faster screen in the editing play, note start fix
+- Measured on a new host with the real firmware (tools/cpcrt): the player's event 47-57% of the CPU, the firmware's interrupts 25-27%, the editor the rest (18% in the busy songs). The tempo lost up to 2.5% at pattern changes (DrawInfo's string work holds the interrupts off longer than a tick); the pattern page took 0.9-1.3 s to redraw and often never finished before the next one.
+- Screen.cls: scr_fast (POP, bit-by-bit line order), scr_blank, Grid rewritten; the "shown" table moved below the screen (384 bytes back); the templates are gone. Ui.cls: Fill draws slices, FlipPage draws three numbers instead of the info line, Pace does not wait when the drawing took the frame.
+- Ticks lost while playing: 0-11 of 6000 in 20 s (15-37 before). Page redraw: 0.22-0.72 s average. Screens compared with the old build for 14 key scripts: the same.
+- Player.pl_noteon: `xor a / call idx / ld (hl), a` stored an address byte (idx changes A), so the slide's time, the vibrato's phase and the arpeggio's step never started at 0 and changed with every build. The ZXN had this fix since 2026-12-13; the CPC did not. The songs sound different where an instrument has a slide (kick, tom), a vibrato or an arpeggio. After it two builds with the code at different addresses write the same values to the chips.
+- Player.voice: the SID tracks' Amp (the meters) had the same mistake: ld c / ld (hl), c.
+
+## 2026-12-25T19:45Z - claude-opus-5-6 - ONDESSIN: patterns replaced by the converter
+- Julian: ONDESSIN stutters around pattern 7. The song has 46 chunks of 32 rows, all different, and the format holds 16 patterns, so make_ondes.mjs replaced 30 with the nearest one kept: position 8 plays pattern 1 (8 notes) for a chunk of 66. 2254 of 4576 cells are exact. Not a timing fault.
+- make_ondes.mjs --parts writes the song in three files with nothing replaced. ONDESSIN.CYS and the programs are unchanged.
+
+## 2026-12-29T12:08Z - claude-opus-5-6 - long songs, Yaa Dum Dee
+- Yaa Dum Dee (107 bars, two-SID C64 arrangement) ported by tools/make_yaa.mjs: 54 patterns, so songs can now have up to 64 (song file version 2; version 1 is still written when a song fits in 16).
+- Instruments: SLIDE 16-31 is the same fall as 0-15 over 4 frames, for the kick and the bass.
+- With 128K the patterns past the 16 slots are in banks 4-7 (README). To make room: the default instruments, the built-in tune, the names and the voices' table are data now, not BASIC statements; what they make is byte for byte the same.
+- Song.Load opened the file as text: a saved song (no AMSDOS header) with a byte of 26 in it stopped there. Now ForReadRaw.
+- Checked with tools/cpcrt: the whole of Yaa Dum Dee in both players: no row missing or wrong, no tick lost while playing (300.5 a second); four earlier songs give the same chip writes in the same order; 16 screens the same; load and save give the same files back, with 128K and with 64K.
+
+## 2026-12-29T13:26Z - claude-opus-5-6 - first pattern, Yaa Dum Dee for 3 SID and for 3 AY
+- Play began at the position after the one asked for, so a song's first pattern was not heard until it came round again. Fixed (it was so in the version uploaded on 20261226).
+- YAADUMDE.CYS is now the 3 SID song (the 3 SID + 3 AY mix of 20261229 is gone); YAADUMAY.CYS the 3 AY one. build/YAADUMDE.DSK holds both: they do not fit on the program's disc together.
+- Checked with tools/cpcrt: both songs whole in both players, no row missing or wrong, no tick lost while playing.
+
+## 2026-12-29T13:49Z - claude-opus-5-6 - Yaa Dum Dee's drums on the SID
+- Julian: the drums are like sound effects, really long. They rang on after the hit (release 5 and 6) and had no noise at the start.
+- Player: a SID tone with NOISE set starts with one frame of noise (NOISE * 3 is its pitch's high byte); no earlier song's SID instruments have that. The fast slide (16-31) is twice as deep on the SID.
+- make_yaa.mjs: drums stop after a row, as the C64 player's do; kick, snare, rim, tom and bass reset against its registers, frame by frame; the bass's cutoff lower.
+- Checked: the earlier songs give the same chip writes in the same order (tools/cpcrt).
+
+## 2026-12-29T14:01Z - claude-opus-5-6 - the C64 player's own drums
+- Julian: the drums still are not like drums. They were ordinary instruments (one wave and a slide); the C64 player's change wave and pitch each frame.
+- Player: WAVE 0 with NOISE 1-7 on a SID track plays those frame tables (dr_t). It takes the place of the one frame of noise added earlier the same day.
+- Checked with tools/cpcrt: kick, snare and hat give the SID the same control and pitch for every frame as the original tune; the earlier songs' chip writes are in the same order as before. tools/jnextcheck.py: ZXN+ whole song, no stutter.
+
+## 2026-12-29T14:53Z - claude-opus-5-6 - user guide, two lines of on-screen help
+- README-CPC.md: the guide for users.
+- The NOISE help named the drum method that was replaced; the song order view said [ ] for the speed, the keys are - and ^.
