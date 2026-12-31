@@ -64,7 +64,7 @@
 		lead: { wave: 'pulse', duty: 0.25, note: 60, a: 0.004, h: 0.04, d: 0.14, vol: 0.5, vib: [6, 12] },
 		pluck: { wave: 'saw', note: 60, cut: 3200, a: 0.002, h: 0, d: 0.2, vol: 0.5 }
 	};
-	var WAVES = { sine: 'sine', sin: 'sine', tri: 'tri', triangle: 'tri', saw: 'saw', sawtooth: 'saw', sq: 'pulse', square: 'pulse', pulse: 'pulse', noise: 'noise', sample: 'sample', smp: 'sample' };
+	var WAVES = { sine: 'sine', sin: 'sine', tri: 'tri', triangle: 'tri', saw: 'saw', sawtooth: 'saw', sq: 'pulse', square: 'pulse', pulse: 'pulse', noise: 'noise', sample: 'sample', smp: 'sample', chip: 'chip', off: 'off' }; // chip: a tracker instrument, played by chips.js; off: ends the note a chip channel holds
 	// sound categories: 26 letters A-Z, each sound is a letter plus a number inside it (D1 = the first sound in category D)
 	var PRESETCAT = { kick: 'D', snare: 'D', hat: 'D', clap: 'D', tom: 'D', bass: 'B', lead: 'L', pluck: 'P', zap: 'F', bleep: 'F' };
 
@@ -278,8 +278,17 @@
 
 		return objResult;
 	}
+	// the chip voices a channel can have, and a chip sound's 16 numbers: their names, their highest values and a new sound's (chips.js plays them)
+	var CHIPVOICES = ['ay1a', 'ay1b', 'ay1c', 'ay2a', 'ay2b', 'ay2c', 'ay3a', 'ay3b', 'ay3c', 'sid1', 'sid2', 'sid3', 'sid4', 'sid5', 'sid6', 'digi'],
+		CHIPFIELDS = ['cwave', 'attack', 'decay', 'sustain', 'release', 'pulse', 'pwsweep', 'vibdep', 'vibrate', 'arp1', 'arp2', 'cnoise', 'cutoff', 'reson', 'filter', 'slide'],
+		CHIPMAX = [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 31, 15, 15, 3, 47],
+		CHIPNEW = [1, 0, 8, 12, 4, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0];
 	// option -> how many values follow it
-	var OPTS = { wave: 1, note: 1, hz: 1, duty: 1, a: 1, h: 1, d: 1, vol: 1, cut: 1, hp: 1, q: 1, sweep: 1, vib: 2, arp: 1, arphz: 1, cat: 1, vwave: 1, pwave: 1, adsr: 1, root: 1, start: 1, end: 1, loop: 1, rev: 1, voc: 1, bands: 1, hiss: 1, pan: 1 };
+	var OPTS = { wave: 1, note: 1, hz: 1, duty: 1, a: 1, h: 1, d: 1, vol: 1, cut: 1, hp: 1, q: 1, sweep: 1, vib: 2, arp: 1, arphz: 1, cat: 1, vwave: 1, pwave: 1, adsr: 1, root: 1, start: 1, end: 1, loop: 1, rev: 1, voc: 1, bands: 1, hiss: 1, pan: 1, on: 1 };
+	CHIPFIELDS.forEach(function (strF_a)
+	{
+		OPTS[strF_a] = 1;
+	});
 
 	function CmdError(varMsg_a)
 	{
@@ -348,7 +357,7 @@
 		var varW = WAVES[String(varS_a).toLowerCase()];
 		if (!varW)
 		{
-			fail('unknown wave ' + varS_a + ' (sine tri saw pulse noise)');
+			fail('unknown wave ' + varS_a + ' (sine tri saw pulse noise chip off)');
 		}
 		return varW;
 	}
@@ -360,6 +369,25 @@
 	function panArg(varV_a)
 	{
 		return int(varV_a, 'pan (1 hard left, 2 left, 3 centre, 4 right, 5 hard right)', 1, 5);
+	}
+
+	// a chip sound has its 16 numbers, and a chip to play it on its own
+	function chipFill(objSnd_a)
+	{
+		if (objSnd_a.wave === 'chip')
+		{
+			var arrC = objSnd_a.chip instanceof Array ? objSnd_a.chip : [];
+			objSnd_a.chip = CHIPNEW.map(function (intD_a, intI_a)
+			{
+				return Math.round(clamp(arrC[intI_a], 0, CHIPMAX[intI_a], intD_a));
+			});
+			objSnd_a.on = objSnd_a.on === 'ay' ? 'ay' : 'sid';
+		}
+		else
+		{
+			delete objSnd_a.chip;
+			delete objSnd_a.on;
+		}
 	}
 
 	function applyOpts(objSnd_a, arrToks_a, intI_a, varFind_a)
@@ -386,6 +414,23 @@
 			if (strK === 'wave')
 			{
 				objSnd_a.wave = waveArg(varV);
+				chipFill(objSnd_a);
+			}
+			else if (CHIPFIELDS.indexOf(strK) >= 0)
+			{
+				if (objSnd_a.wave !== 'chip')
+				{
+					fail(strK + ' is for a chip sound (snd ' + (objSnd_a.name || 'lead') + ' chip)');
+				}
+				objSnd_a.chip[CHIPFIELDS.indexOf(strK)] = int(varV, strK, 0, CHIPMAX[CHIPFIELDS.indexOf(strK)]);
+			}
+			else if (strK === 'on')
+			{
+				if (varV !== 'ay' && varV !== 'sid')
+				{
+					fail('on ay|sid (the chip that plays a chip sound on a channel with no chip voice)');
+				}
+				objSnd_a.on = varV;
 			}
 			else if (strK === 'note')
 			{
@@ -736,6 +781,10 @@
 		objS.tempo = clamp(objO_a.tempo, 30, 300, 125);
 		objS.stepsPerBeat = Math.round(clamp(objO_a.stepsPerBeat, 1, 8, 4));
 		objS.master = clamp(objO_a.master, 0, 1, 0.8);
+		if (objO_a.chipset === 'standard')
+		{
+			objS.chipset = 'standard';
+		}
 		objS.sounds = [];
 		var intMaxId = 0,
 			objSeen = {};
@@ -748,6 +797,7 @@
 				objSeen[objSnd.id] = 1;
 				objSnd.name = String(objX_a.name || 'snd' + objSnd.id).toLowerCase();
 				objSnd.wave = WAVES[objX_a.wave] || 'sine';
+				chipFill(objSnd);
 				objSnd.vol = clamp(objX_a.vol, 0, 1, 0.8);
 				objSnd.a = clamp(objX_a.a, 0, 4, 0);
 				objSnd.h = clamp(objX_a.h, 0, 4, 0);
@@ -877,6 +927,10 @@
 				objCh.solo = !!(objC_a && objC_a.solo);
 				objCh.vol = clamp(objC_a && objC_a.vol, 0, 1, 1);
 				objCh.pan = Math.round(clamp(objC_a && objC_a.pan, 1, 5, 3));
+				if (objC_a && CHIPVOICES.indexOf(objC_a.chip) >= 0)
+				{
+					objCh.chip = objC_a.chip;
+				}
 				Object.keys((objC_a && objC_a.steps) || {}).forEach(function (varK_a)
 				{
 					var intP = Math.round(Number(varK_a));
@@ -1003,6 +1057,11 @@
 	}
 
 	// ---------------------------------------------------------------- the engine
+	function midiNew() // a player's settings (0: the sound and channel selected on the screen)
+	{
+		return { ref: 'all', mode: 'jam', sound: 0, from: 0, to: 0, step: 1, first: 0, launch: [], user: '', last: 0 };
+	}
+
 	function Engine(objOpts_a)
 	{
 		objOpts_a = objOpts_a || {};
@@ -1017,6 +1076,7 @@
 		this.stopGen = 0; // counts stop / rewind / song play, so the player can cut sounds still ringing
 		this.mic = { on: false, rec: false, monitor: 0, pan: 3, gain: 3, level: 0, sync: false, testing: false }; // the live input; the page sets it, it is not part of the song
 		this.keys = { on: false, sound: 0, ch: 1, step: 1, oct: 4 }; // note entry from the keyboard (not part of the song)
+		this.midi = { on: false, devices: [], players: { all: midiNew() }, held: {}, skip: {}, count: 0 }; // MIDI devices and who plays what (not part of the song)
 		this.liveOn = false; // live mode: the song's sequence is a timeline you can queue onto and edit while it plays
 		this.playPad = 0; // in live mode, the pad that is sounding now (the selected pad is only what you edit)
 		this.pinned = false; // true after pad <n> / song stop: play loops the pad instead of running the song
@@ -1028,6 +1088,8 @@
 		this._ev = null;
 	}
 	Engine.MAXSTEPS = MAXSTEPS;
+	Engine.CHIPVOICES = CHIPVOICES;
+	Engine.CHIPNEW = CHIPNEW;
 	Engine.noteToMidi = noteToMidi;
 	Engine.midiToNote = midiToNote;
 	Engine.PRESETS = PRESETS;
@@ -1480,7 +1542,7 @@
 
 		if (this.songMode && varT % MAXSTEPS === 0 && !this._songAdvance())
 		{
-			objResult = { tick: varT, events: [] };
+			objResult = { tick: varT, events: [], chips: {}, plus: this.song.chipset !== 'standard' };
 		}
 		else
 		{
@@ -1506,15 +1568,25 @@
 			this._ev = null;
 			var objSong = this.song,
 				objChans = this.playChannels(),
+				objChips = {},
 				varAnySolo = objChans.some(function (objC_a)
 				{
 					return objC_a.solo;
 				});
 			objChans.forEach(function (objC_a)
 			{
+				if (objC_a.chip)
+				{
+					objChips[objC_a.chip] = { gain: (!objC_a.mute && (!varAnySolo || objC_a.solo)) ? objC_a.vol : 0, pan: panOf(undefined, null, objC_a) };
+				}
 				if (!objC_a.mute && (!varAnySolo || objC_a.solo))
 				{
 					var varCell = objC_a.steps[(varT % objC_a.len) + 1];
+
+					if (varCell !== undefined && varSelf.midi.skip[varT + ' ' + objC_a.id])
+					{
+						varCell = undefined; // just played by hand
+					}
 
 					if (varCell !== undefined)
 					{
@@ -1524,13 +1596,14 @@
 						{
 							var varNote = typeof varCell === 'object' ? varCell.n : undefined;
 							var varVel = (typeof varCell === 'object' && varCell.v !== undefined ? varCell.v : DEFVEL) * objC_a.vol;
-							varEvents.push({ ch: objC_a.id, sound: varSnd, note: varNote, vel: varVel, mod: varSelf.voiceOf(varSnd), pan: panOf(varCell, varSnd, objC_a) });
+							varEvents.push({ ch: objC_a.id, sound: varSnd, note: varNote, vel: varVel, mod: varSelf.voiceOf(varSnd), pan: panOf(varCell, varSnd, objC_a), chip: objC_a.chip, v: typeof varCell === 'object' && varCell.v !== undefined ? varCell.v : DEFVEL });
 						}
 					}
 				}
 			});
+			this.midi.skip = {};
 			this.tick++;
-			objResult = { tick: varT, events: varEvents };
+			objResult = { tick: varT, events: varEvents, chips: objChips, plus: objSong.chipset !== 'standard' };
 		}
 
 		return objResult;
@@ -1792,7 +1865,18 @@
 			{
 				strT += ' pan ' + objS_a.pan;
 			}
-			strT += ' a ' + objS_a.a + ' h ' + objS_a.h + ' d ' + objS_a.d + ' vol ' + objS_a.vol;
+			if (objS_a.wave === 'chip')
+			{
+				strT += ' on ' + objS_a.on + CHIPFIELDS.map(function (strF_a, intI_a)
+				{
+					return ' ' + strF_a + ' ' + objS_a.chip[intI_a];
+				}).join('');
+			}
+			else if (objS_a.wave !== 'off')
+			{
+				strT += ' a ' + objS_a.a + ' h ' + objS_a.h + ' d ' + objS_a.d;
+			}
+			strT += ' vol ' + objS_a.vol;
 			if (objS_a.sweep)
 			{
 				strT += ' sweep ' + objS_a.sweep[0] + '>' + objS_a.sweep[1];
@@ -1993,8 +2077,8 @@
 		}
 	});
 
-	cmd('snd sound', 'snd <name> [wave] [pitch] [options]', 'make (or replace) a sound. waves: sine tri saw pulse noise. presets: kick snare hat clap tom zap bleep bass lead pluck. ' +
-		'options: duty a h d vol cut hp q sweep 150>40 vib rate depth arp 0,4,7 arphz hz note cat X vwave 0:0,.02:1,.3:0 pwave 0:12,.1:0 adsr .01,.1,.6,.3. e.g. snd lead pulse C4 duty .25 d .15 vib 6 15', true,
+	cmd('snd sound', 'snd <name> [wave] [pitch] [options]', 'make (or replace) a sound. waves: sine tri saw pulse noise chip off. presets: kick snare hat clap tom zap bleep bass lead pluck. ' +
+		'options: duty a h d vol cut hp q sweep 150>40 vib rate depth arp 0,4,7 arphz hz note cat X vwave 0:0,.02:1,.3:0 pwave 0:12,.1:0 adsr .01,.1,.6,.3. e.g. snd lead pulse C4 duty .25 d .15 vib 6 15. A chip sound has the tracker\'s 16 instead (help chip)', true,
 		function (arrA_a, objC_a)
 		{
 			if (!arrA_a.length)
@@ -2031,9 +2115,10 @@
 			{
 				if (!varFirst)
 				{
-					fail('give a wave (sine tri saw pulse noise) or use a preset name (presets)');
+					fail('give a wave (sine tri saw pulse noise chip off) or use a preset name (presets)');
 				}
 				objSnd = { wave: waveArg(arrA_a[1]), note: 60, duty: 0.5, a: 0.003, h: 0, d: 0.2, vol: 0.8 };
+				chipFill(objSnd);
 				intI = 2;
 				if (objSnd.wave === 'sample')
 				{
@@ -2448,6 +2533,84 @@
 		{
 			return objCh_a.id;
 		}).join(' '));
+	});
+	cmd('chip', 'chip [<channel> <voice|off> | all | off | set plus|standard]', 'chip voices: ay1a..ay3c, sid1..sid6, digi. A channel with one plays its chip sounds as that chip does: one note at a time, held until the next or a sound with wave off. ' +
+		'chip all: channels 1-16 as the ZXN+ version has them. chip off: none. chip set plus: cwave 3 and 7 are a 303; standard: they are pulse and saw, and the SID filter works. chip: what the channels have. ' +
+		'A chip sound (snd lead chip) is set with: ' + CHIPFIELDS.join(' '), true, function (arrA_a, objC_a)
+	{
+		var strA = (arrA_a[0] || '').toLowerCase(),
+			strV = (arrA_a[1] || '').toLowerCase(),
+			arrCh = this.song.channels,
+			intI;
+
+		if (strA === 'set')
+		{
+			if (strV !== 'plus' && strV !== 'standard')
+			{
+				fail('chip set plus|standard');
+			}
+			if (strV === 'plus')
+			{
+				delete this.song.chipset;
+			}
+			else
+			{
+				this.song.chipset = strV;
+			}
+		}
+		else if (strA === 'all')
+		{
+			while (arrCh.length < CHIPVOICES.length)
+			{
+				arrCh.push(newChannel(arrCh.length + 1));
+			}
+			for (intI = 0; intI < arrCh.length; intI++)
+			{
+				delete arrCh[intI].chip;
+				if (intI < CHIPVOICES.length)
+				{
+					arrCh[intI].chip = CHIPVOICES[intI];
+					arrCh[intI].pan = intI > 2 && intI < 6 ? 5 : (intI > 5 && intI < 9 ? 1 : 3);
+				}
+			}
+		}
+		else if (strA === 'off')
+		{
+			arrCh.forEach(function (objCh_a)
+			{
+				delete objCh_a.chip;
+			});
+		}
+		else if (strA !== '')
+		{
+			var objCh = this.needChan(arrA_a[0]);
+			if (strV !== 'off' && CHIPVOICES.indexOf(strV) < 0)
+			{
+				fail('chip <channel> <voice>: ' + CHIPVOICES.join(' ') + ' or off');
+			}
+			arrCh.forEach(function (objO_a) // a voice plays one channel
+			{
+				if (objO_a.chip === strV)
+				{
+					delete objO_a.chip;
+				}
+			});
+			if (strV === 'off')
+			{
+				delete objCh.chip;
+			}
+			else
+			{
+				objCh.chip = strV;
+			}
+		}
+		objC_a.out('chip (' + (this.song.chipset || 'plus') + '): ' + (arrCh.filter(function (objCh_a)
+		{
+			return objCh_a.chip;
+		}).map(function (objCh_a)
+		{
+			return objCh_a.id + ' ' + objCh_a.chip;
+		}).join(', ') || 'no channel has a chip voice'));
 	});
 	cmd('mute', 'mute <n|list|all>', 'silence channels (they keep running)', true, function (varA_a)
 	{
@@ -3299,6 +3462,437 @@
 		});
 		objC_a.out('pad ' + varPad + ' reversed');
 	});
+	// ---- held notes and MIDI. Everything is a command line, so whatever plays (a MIDI keyboard, an object on a table, a script) says the same things:
+	// press / letgo hold and end a note, mput writes a step on any pad, midi in is one message of a MIDI device.
+	// A player is a device (1, 2 ...), one MIDI channel of it (1.10), or all: each has its own mode, sound, channels, step and name.
+	function midiPlayer(objEng_a, strRef_a) // the player's settings, made (from those of all) the first time they are set
+	{
+		var objM = objEng_a.midi,
+			arrR = strRef_a.split('.');
+		if (strRef_a !== 'all')
+		{
+			int(arrR[0], 'device', 1, 99);
+			if (arrR.length > 1)
+			{
+				int(arrR[1], 'MIDI channel', 1, 16);
+			}
+			if (arrR.length > 2)
+			{
+				fail('a player is all, a device (1) or a MIDI channel of one (1.10)');
+			}
+		}
+		if (!objM.players[strRef_a])
+		{
+			var objA = objM.players.all;
+			objM.players[strRef_a] = { ref: strRef_a, mode: objA.mode, sound: objA.sound, from: objA.from, to: objA.to, step: objA.step, first: 0, launch: [], user: objA.user, last: 0 };
+		}
+		return objM.players[strRef_a];
+	}
+
+	// 0-1 as the commands take it
+	function midiLevel(intV_a)
+	{
+		return Math.max(0.01, Math.round(intV_a / 127 * 100) / 100);
+	}
+
+	function midiText(objEng_a, objP_a)
+	{
+		var varS = objP_a.sound ? objEng_a.findSound(String(objP_a.sound)) : null;
+		return objP_a.ref + ': ' + objP_a.mode + ', sound ' + (varS ? varS.name : 'the selected one') + ', channel ' + (objP_a.from ? objP_a.from + (objP_a.to > objP_a.from ? '-' + objP_a.to : '') : 'the selected one') +
+			(objP_a.first ? ', notes ' + objP_a.first + '-' + (objP_a.first + objP_a.launch.length - 1) + ' start pads' : '') + (objP_a.user ? ', plays as ' + objP_a.user : '');
+	}
+
+	// a command of a player's own; what goes wrong is the midi command's error
+	function midiRun(objEng_a, objP_a, strLine_a)
+	{
+		var objR = objEng_a.exec(strLine_a, objP_a.user || undefined);
+		if (!objR.ok)
+		{
+			fail(objR.out.join(' ').replace('error: ', ''));
+		}
+	}
+
+	// the nearest step to now: { pad, step, tick }. In live mode the notes go to the selected pad, which may be ahead of the one playing
+	function midiNow(objEng_a)
+	{
+		var objH = objEng_a.heard(),
+			varNext = objH.frac >= 0.5 && (objH.next || (objH.tick + 1) % MAXSTEPS !== 0),
+			intT = objH.tick + (varNext ? 1 : 0),
+			intPad = varNext && objH.next ? objH.next.pad : objH.pad;
+		return { pad: objEng_a.liveOn ? objEng_a.song.pad : intPad, playing: intPad, step: intT % MAXSTEPS + 1, tick: intT };
+	}
+
+	// the channel a new note takes: the next one of the player's that holds none, or the one that has held longest
+	function midiChannel(objEng_a, objP_a)
+	{
+		var objHeld = objEng_a.midi.held,
+			intFrom = objP_a.from || objEng_a.keys.ch,
+			intTo = objP_a.from ? objP_a.to : intFrom,
+			intI, intCh, strK, intBest = 0,
+			intOld = Infinity,
+			objBusy = {};
+		for (strK in objHeld)
+		{
+			if (objHeld.hasOwnProperty(strK) && objHeld[strK].player === objP_a)
+			{
+				objBusy[objHeld[strK].ch] = objHeld[strK].order;
+			}
+		}
+		for (intI = 1; intI <= intTo - intFrom + 1; intI++)
+		{
+			intCh = intFrom + (objP_a.last + intI) % (intTo - intFrom + 1);
+			if (objBusy[intCh] === undefined && intOld !== -1)
+			{
+				intBest = intCh;
+				intOld = -1;
+			}
+			else if (objBusy[intCh] < intOld)
+			{
+				intBest = intCh;
+				intOld = objBusy[intCh];
+			}
+		}
+		objP_a.last = intBest - intFrom;
+		return intBest;
+	}
+
+	function midiNoteOn(objEng_a, objP_a, strKey_a, intNote_a, intVel_a)
+	{
+		var objS = objEng_a.song,
+			objM = objEng_a.midi,
+			intL = intNote_a - objP_a.first,
+			varSnd, objHold, objN, strPlay, intPad;
+
+		if (objP_a.first && intL >= 0 && intL < objP_a.launch.length)
+		{
+			// the pad this key was given, wherever it is in the row by now
+			intPad = objP_a.launch[intL] ? objS.pads.indexOf(objP_a.launch[intL]) + 1 : 0;
+			intPad = intPad || intL + 1;
+			midiRun(objEng_a, objP_a, (objEng_a.liveOn ? 'next ' : 'pad ') + intPad);
+		}
+		else
+		{
+			varSnd = objP_a.sound ? objEng_a.findSound(String(objP_a.sound)) : objEng_a.keySound();
+			if (!varSnd)
+			{
+				fail('make a sound first: snd lead saw');
+			}
+			if (objM.held[strKey_a])
+			{
+				midiNoteOff(objEng_a, strKey_a); // (the same key again with no note off between)
+			}
+			strPlay = soundCode(varSnd) + ' ' + intNote_a + ' ' + midiLevel(intVel_a);
+			objHold = { player: objP_a, ch: midiChannel(objEng_a, objP_a), order: ++objM.count, pad: null, tick: 0, written: false };
+			if (objP_a.mode === 'step')
+			{
+				midiRun(objEng_a, objP_a, 'mput ' + objS.pad + ' ' + objHold.ch + ' ' + (objP_a.from ? objP_a.step : objEng_a.keys.step) + ' ' + strPlay);
+			}
+			else if (objP_a.mode === 'rec' && objEng_a.playing)
+			{
+				objN = midiNow(objEng_a);
+				midiRun(objEng_a, objP_a, 'mput ' + objN.pad + ' ' + objHold.ch + ' ' + objN.step + ' ' + strPlay);
+				objHold.pad = objS.pads[objN.pad - 1];
+				objHold.tick = objN.tick;
+				objHold.written = varSnd.wave === 'chip';
+				if (objN.tick >= objEng_a.tick && objN.pad === objN.playing)
+				{
+					objM.skip[objN.tick + ' ' + objHold.ch] = true; // it is heard now already: not a second time when the song gets there
+				}
+			}
+			objM.held[strKey_a] = objHold;
+			if (objP_a.mode !== 'step' || !objEng_a.liveOn)
+			{
+				midiRun(objEng_a, objP_a, 'press ' + strKey_a + ' ' + strPlay);
+			}
+		}
+	}
+
+	function midiNoteOff(objEng_a, strKey_a)
+	{
+		var objM = objEng_a.midi,
+			objH = objM.held[strKey_a],
+			objP, objN, intPad, objCh, intStep, strK, varMore;
+
+		if (objH)
+		{
+			objP = objH.player;
+			delete objM.held[strKey_a];
+			midiRun(objEng_a, objP, 'letgo ' + strKey_a);
+
+			if (objP.mode === 'step')
+			{
+				for (strK in objM.held)
+				{
+					if (objM.held.hasOwnProperty(strK) && objM.held[strK].player === objP)
+					{
+						varMore = true; // a chord: the step moves on when the last key is let go
+					}
+				}
+				if (!varMore)
+				{
+					if (objP.from)
+					{
+						objP.step = objP.step % MAXSTEPS + 1;
+					}
+					else
+					{
+						objEng_a.keys.step = objEng_a.keys.step % MAXSTEPS + 1;
+					}
+					objEng_a.rev++;
+				}
+			}
+			else if (objH.written && objEng_a.playing && objP.mode === 'rec')
+			{
+				// a chip channel holds its note until told: write the note off, if nothing is there
+				objN = midiNow(objEng_a);
+				intStep = objN.tick <= objH.tick ? objH.tick % MAXSTEPS + 2 : objN.step;
+				intPad = objN.tick <= objH.tick || objEng_a.liveOn ? objEng_a.song.pads.indexOf(objH.pad) + 1 : objN.pad;
+				objCh = intPad && intStep <= MAXSTEPS ? objEng_a.song.pads[intPad - 1].channels[objH.ch - 1] : null;
+				if (objCh && objCh.chip && objCh.steps[intStep] === undefined)
+				{
+					midiRun(objEng_a, objP, 'mput ' + intPad + ' ' + objH.ch + ' ' + intStep + ' off');
+				}
+			}
+		}
+	}
+
+	// one message: a device's number, the status byte and its two data bytes
+	function midiIn(objEng_a, intDev_a, intStatus_a, intA_a, intB_a)
+	{
+		var objM = objEng_a.midi,
+			intCh = (intStatus_a & 15) + 1,
+			intKind = intStatus_a >> 4,
+			objP = objM.players[intDev_a + '.' + intCh] || objM.players[String(intDev_a)] || objM.players.all,
+			strBase = intDev_a + '.' + intCh + '.',
+			arrS;
+
+		if (intKind === 9 && intB_a > 0)
+		{
+			midiNoteOn(objEng_a, objP, strBase + intA_a, intA_a, intB_a);
+		}
+		else if (intKind === 8 || intKind === 9)
+		{
+			midiNoteOff(objEng_a, strBase + intA_a);
+		}
+		else if (intKind === 11 && (intA_a === 120 || intA_a === 123))
+		{
+			Object.keys(objM.held).forEach(function (strK_a) // all notes off
+			{
+				if (strK_a.indexOf(strBase) === 0)
+				{
+					midiNoteOff(objEng_a, strK_a);
+				}
+			});
+		}
+		else if (intKind === 12)
+		{
+			arrS = Engine.sortedSounds(objEng_a.song.sounds); // program change: the sound at that place in the list
+			if (arrS[intA_a])
+			{
+				if (objP.ref === 'all')
+				{
+					objEng_a.keys.sound = arrS[intA_a].id;
+				}
+				else
+				{
+					objP.sound = arrS[intA_a].id;
+				}
+				objEng_a.rev++;
+			}
+		}
+	}
+
+	// is a player's (or the keys') place to write at this step of the selected pad?
+	m_varP.isCursor = function (intCh_a, intStep_a)
+	{
+		var varK = this.keys,
+			objPs = this.midi.players,
+			varResult = varK.on && varK.ch === intCh_a && varK.step === intStep_a,
+			strK, objP;
+		if (this.midi.on)
+		{
+			for (strK in objPs)
+			{
+				if (objPs.hasOwnProperty(strK) && objPs[strK].mode === 'step')
+				{
+					objP = objPs[strK];
+					varResult = varResult || (objP.from ? intCh_a >= objP.from && intCh_a <= objP.to && objP.step === intStep_a : varK.ch === intCh_a && varK.step === intStep_a);
+				}
+			}
+		}
+		return varResult;
+	};
+	// what is heard now: { tick, frac: how far into its step (0-1), pad, next: the step after it { tick, pad } or null }. The page sets its own, from the audio clock
+	m_varP.heard = function ()
+	{
+		return { tick: Math.max(0, this.tick - 1), frac: 0, pad: this.playPadNum(), next: null };
+	};
+
+	cmd('letgo', 'letgo <key | all>', 'end a note that press started', false, function (arrA_a)
+	{
+		if (!arrA_a[0])
+		{
+			fail('letgo <key | all>');
+		}
+		this.emit({ type: 'letgo', key: arrA_a[0] });
+	}, true);
+	cmd('midi', 'midi [on | off | in <device> <status> <a> <b> | [player] jam|step|rec | <player> sound <sound|sel> | to <ch>[-<ch>]|sel | at <step> | pads <first note> [count] | pads off | name <user> | clear]',
+		'MIDI devices play and write notes. midi on opens them, midi lists them. jam: heard only. step: each note goes in at the cursor, which moves on. rec: notes go in as the song plays, at the nearest step (in live mode on the selected pad). ' +
+		'A player is all, a device (1) or one MIDI channel of it (1.10), each with its own settings: midi 1 sound bass, midi 1 to 13-15 (a chord is spread over the channels), midi 2 pads 36 (its keys start pads: in live mode the pad plays next)', false, function (arrA_a, objC_a)
+	{
+		var objM = this.midi,
+			varSelf = this,
+			strA = (arrA_a[0] || '').toLowerCase(),
+			strB, strC, objP, arrT, intI, intN;
+
+		if (strA === 'in')
+		{
+			midiIn(this, int(arrA_a[1], 'device', 1, 99), int(arrA_a[2], 'status', 128, 239), int(arrA_a[3], 'data', 0, 127), int(arrA_a[4] === undefined ? '0' : arrA_a[4], 'data', 0, 127));
+		}
+		else if (strA === 'on' || strA === 'off')
+		{
+			objM.on = strA === 'on';
+			this.rev++;
+			this.emit({ type: 'midi', on: objM.on });
+			this.emit({ type: 'letgo', key: 'all' });
+			objM.held = {};
+			objC_a.out('midi ' + strA);
+		}
+		else if (strA === '')
+		{
+			objC_a.out('midi ' + (objM.on ? 'on' : 'off') + '. devices: ' + (objM.devices.map(function (strD_a, intI_a)
+			{
+				return (intI_a + 1) + ' ' + strD_a;
+			}).join(', ') || 'none'));
+			Object.keys(objM.players).forEach(function (strK_a)
+			{
+				objC_a.out(midiText(varSelf, objM.players[strK_a]));
+			});
+		}
+		else
+		{
+			if (['jam', 'step', 'rec'].indexOf(strA) >= 0)
+			{
+				arrA_a = ['all'].concat(arrA_a); // midi rec = midi all rec
+			}
+			strB = (arrA_a[1] || '').toLowerCase();
+			strC = (arrA_a[2] || '').toLowerCase();
+			if (['jam', 'step', 'rec', 'sound', 'to', 'at', 'pads', 'name', 'clear', ''].indexOf(strB) < 0)
+			{
+				fail('midi <player> jam|step|rec|sound|to|at|pads|name|clear');
+			}
+			objP = midiPlayer(this, arrA_a[0].toLowerCase());
+
+			if (strB === 'jam' || strB === 'step' || strB === 'rec')
+			{
+				objP.mode = strB;
+			}
+			else if (strB === 'sound')
+			{
+				objP.sound = strC === 'sel' ? 0 : this.needSound(arrA_a[2]).id;
+			}
+			else if (strB === 'to')
+			{
+				if (strC === 'sel')
+				{
+					objP.from = 0;
+				}
+				else
+				{
+					arrT = strC.split('-');
+					intI = int(arrT[0], 'channel', 1, MAXCH);
+					objP.to = arrT[1] === undefined ? intI : int(arrT[1], 'channel', intI, MAXCH);
+					objP.from = intI;
+					objP.last = objP.to - intI; // the first note takes the first channel
+				}
+			}
+			else if (strB === 'at')
+			{
+				objP.step = int(arrA_a[2], 'step', 1, MAXSTEPS);
+				if (!objP.from)
+				{
+					this.keys.step = objP.step;
+				}
+			}
+			else if (strB === 'pads')
+			{
+				objP.first = 0;
+				objP.launch = [];
+				if (strC !== 'off')
+				{
+					objP.first = int(arrA_a[2], 'first note', 1, 127);
+					intN = arrA_a[3] === undefined ? 16 : int(arrA_a[3], 'count', 1, 64);
+					for (intI = 0; intI < intN; intI++)
+					{
+						objP.launch.push(this.song.pads[intI] || null);
+					}
+				}
+			}
+			else if (strB === 'name')
+			{
+				objP.user = arrA_a[2] || '';
+			}
+			else if (strB === 'clear')
+			{
+				delete objM.players[objP.ref];
+				if (objP.ref === 'all')
+				{
+					objM.players.all = objP = midiNew();
+				}
+			}
+			this.rev++;
+			objC_a.out(strB === 'clear' && objP.ref !== 'all' ? objP.ref + ': as all' : midiText(this, objP));
+		}
+	});
+	cmd('mput', 'mput <pad> <channel> <step> <sound|off> [note] [vel]', 'one step on any pad, selected or not. off is a note off (one is made if the song has none). A channel the pad does not have yet is added', true, function (arrA_a)
+	{
+		var objS = this.song,
+			intPad = int(arrA_a[0], 'pad', 1, objS.padCount),
+			intCh = int(arrA_a[1], 'channel', 1, MAXCH),
+			intStep = int(arrA_a[2], 'step', 1, MAXSTEPS),
+			varSnd = arrA_a[3] === 'off' ? null : this.needSound(arrA_a[3]),
+			arrCh, intI;
+
+		if (arrA_a[3] === 'off')
+		{
+			for (intI = 0; intI < objS.sounds.length && !varSnd; intI++)
+			{
+				varSnd = objS.sounds[intI].wave === 'off' ? objS.sounds[intI] : null;
+			}
+			if (!varSnd)
+			{
+				this.exec('snd ' + (this.findSound('off') ? 'noteoff' : 'off') + ' off');
+				varSnd = objS.sounds[objS.sounds.length - 1];
+			}
+		}
+		if (!objS.pads[intPad - 1])
+		{
+			objS.pads[intPad - 1] = padNew(objS.channels.length);
+		}
+		arrCh = objS.pads[intPad - 1].channels;
+		while (arrCh.length < intCh)
+		{
+			arrCh.push(newChannel(arrCh.length + 1));
+		}
+		if (intStep <= arrCh[intCh - 1].len)
+		{
+			arrCh[intCh - 1].steps[intStep] = cellMake(varSnd.id, arrA_a[4] === undefined ? undefined : noteArg(arrA_a[4]), arrA_a[5] === undefined ? undefined : num(arrA_a[5], 'velocity', 0, 1));
+		}
+		else
+		{
+			fail('step ' + intStep + ' is past the channel length ' + arrCh[intCh - 1].len);
+		}
+	});
+	cmd('press', 'press <key> <sound> [note] [vel]', 'play a sound and hold it: a chip sound sounds until letgo <key>, the others play as hit does. The key is any word: each finger, object or player has its own', false, function (arrA_a)
+	{
+		if (arrA_a.length < 2)
+		{
+			fail('press <key> <sound> [note] [vel]');
+		}
+		var varSnd = this.needSound(arrA_a[1]);
+		this.emit({ type: 'press', key: arrA_a[0], sound: varSnd, note: arrA_a[2] === undefined ? undefined : noteArg(arrA_a[2]), vel: arrA_a[3] === undefined ? DEFVEL : num(arrA_a[3], 'velocity', 0, 1), pan: panOf(undefined, varSnd, null), mod: this.voiceOf(varSnd) });
+	}, true);
+
 	// ---- keys: type notes from the keyboard into the selected instrument. 1-9 pick the octave, a-g play and enter a note (shift = sharp) at the cursor (channel, step), then the cursor moves on one step.
 	// space = rest (skip a step), backspace = step back and clear, delete = clear here, arrows move the cursor, esc leaves.
 	var KEYSEMI = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 },
@@ -3938,38 +4532,61 @@
 		this.emit({ type: 'saved' });
 		objC_a.out('saved ' + strF);
 	}, false);
-	cmd('load import', 'load', 'open a song file from your computer (a .json made by save). The song in memory is replaced. You can also drop the file on the screen. import file <name> is what the picker and a drop send, with the file text riding along', true, function (arrA_a, objC_a)
+	cmd('load import', 'load', 'open a song file from your computer (a .json made by save, or a .CYS of the CPC and Next versions; then its .KIT, if it has one). The song in memory is replaced. You can also drop the file on the screen. import file <name> is what the picker and a drop send, with the file text riding along', true, function (arrA_a, objC_a)
 	{
 		if ((arrA_a[0] || '').toLowerCase() === 'file')
 		{
 			var varP = this._payload;
-			if (!varP || typeof varP.text !== 'string')
+			if (!varP || (typeof varP.text !== 'string' && !varP.bytes))
 			{
 				fail('load needs a file: use  load  to pick one, or drop it on the screen');
 			}
-			var objO;
-			try
+			if (varP.bytes && cysIsKit(varP.bytes))
 			{
-				objO = JSON.parse(varP.text);
+				var intKit = cysPutKit(this.song, varP.bytes);
+				if (!intKit)
+				{
+					fail('that kit has no sample this song plays: load its .CYS first');
+				}
+				objC_a.out('kit loaded (' + intKit + ' samples)');
 			}
-			catch (objErr)
+			else
 			{
-				fail('that file is not valid JSON (' + objErr.message + ')');
+				var objO;
+				if (varP.bytes)
+				{
+					if (!cysIsSong(varP.bytes))
+					{
+						fail('that file is not a .CYS song or a .KIT');
+					}
+					objO = cysSong(varP.bytes);
+				}
+				else
+				{
+					try
+					{
+						objO = JSON.parse(varP.text);
+					}
+					catch (objErr)
+					{
+						fail('that file is not valid JSON (' + objErr.message + ')');
+					}
+				}
+				this.fromJSON(objO);
+				this.tick = 0;
+				this.rev++;
+				this.emit({ type: 'saved' });
+				if (this.playing)
+				{
+					this.exec('play'); // a loaded song starts from its beginning: the song list, or live mode from the selected pad
+				}
+				objC_a.out('loaded ' + this.song.name + ' (' + this.song.sounds.length + ' sounds)');
 			}
-			this.fromJSON(objO);
-			this.tick = 0;
-			this.rev++;
-			this.emit({ type: 'saved' });
-			if (this.playing)
-			{
-				this.exec('play'); // a loaded song starts from its beginning: the song list, or live mode from the selected pad
-			}
-			objC_a.out('loaded ' + this.song.name + ' (' + this.song.sounds.length + ' sounds)');
 		}
 		else
 		{
 			this.emit({ type: 'import' });
-			objC_a.out('choose a .json song file');
+			objC_a.out('choose a .json or .CYS song file');
 		}
 	}, false);
 	cmd('lib', 'lib save <sound> [name] | load <name> | ls | rm <name>', 'the sound library: sounds kept across songs', true, function (arrA_a, objC_a)
@@ -4041,11 +4658,28 @@
 			}
 		}
 	}, false);
-	cmd('wav', 'wav [passes]', 'render the song to a WAV file (passes of 64 steps, default 2)', false, function (arrA_a, objC_a)
+	cmd('wav', 'wav [passes | song]', 'render the selected pad to a WAV file (passes of 64 steps, default 2), or with  song  the pad sequence once through', false, function (arrA_a, objC_a)
 	{
-		var varN = arrA_a[0] ? int(arrA_a[0], 'passes', 1, 64) : 2;
-		this.emit({ type: 'wav', passes: varN });
-		objC_a.out('rendering ' + varN + ' passes...');
+		var varN;
+		if (arrA_a[0] === 'song')
+		{
+			varN = this.song.seq.reduce(function (intT_a, objE_a)
+			{
+				return intT_a + objE_a.loops;
+			}, 0);
+			if (!varN)
+			{
+				fail('the song has no pads yet (song add 1 2 3)');
+			}
+			this.emit({ type: 'wav', passes: varN, song: true });
+			objC_a.out('rendering the song (' + varN + ' passes)...');
+		}
+		else
+		{
+			varN = arrA_a[0] ? int(arrA_a[0], 'passes', 1, 64) : 2;
+			this.emit({ type: 'wav', passes: varN });
+			objC_a.out('rendering ' + varN + ' passes...');
+		}
 	}, false);
 	cmd('user', 'user <name>', 'who is typing (stamped on recorded commands)', false, function (arrA_a, objC_a)
 	{

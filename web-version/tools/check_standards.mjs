@@ -1,4 +1,4 @@
-// check_standards.mjs - checks engine.js, ui.js, synth.js and ui.css against the coding standards. Run from the project: node tools/check_standards.mjs
+// check_standards.mjs - checks engine.js, ui.js, synth.js, chips.js, kit.js and ui.css against the coding standards. Run from the project: node tools/check_standards.mjs
 // ES5 only (acorn ecmaVersion 5), no continue, one return at the end of each function, braces always and { on its own line,
 // names: _a on arguments, m_ on module-level variables, g_ on globals, datatype prefix str int arr obj by var, CSS classes gs ge gb.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
@@ -9,11 +9,11 @@ const TYPE = '(str|int|arr|obj|by|var)'; const reLocal = new RegExp('^' + TYPE +
 const isFn = (n) => n && /^Function/.test(n.type);
 function kids(n, cb) { for (const k of Object.keys(n)) { if (k === 'loc' || k === 'start' || k === 'end') continue; const v = n[k]; if (Array.isArray(v)) { v.forEach((c) => { if (c && typeof c.type === 'string') cb(c, n); }); } else if (v && typeof v.type === 'string') cb(v, n); } }
 function patNames(p, out) { if (!p) return; if (p.type === 'Identifier') out.push(p); }
-for (const file of ['engine.js', 'ui.js', 'synth.js']) {
+for (const file of ['engine.js', 'ui.js', 'synth.js', 'chips.js', 'kit.js']) {
   const src = fs.readFileSync(path.join(root, file), 'utf8'); const lines = src.split('\n');
   let ast; try { ast = acorn.parse(src, { ecmaVersion: 5, locations: true, allowReturnOutsideFunction: false }); } catch (e) { say(file, e.loc ? e.loc.line : 0, 'not ES5: ' + e.message); continue; }
   const moduleFns = new Set();
-  (function find(n, par) { if (n.type === 'CallExpression' && /engine|synth/.test(file) && n.arguments[1] && isFn(n.arguments[1])) moduleFns.add(n.arguments[1]); if (n.type === 'FunctionDeclaration' && n.id.name === 'CyborgSynthUI') moduleFns.add(n); kids(n, (c) => find(c, n)); })(ast);
+  (function find(n, par) { if (n.type === 'CallExpression' && /engine|synth/.test(file) && n.arguments[1] && isFn(n.arguments[1])) moduleFns.add(n.arguments[1]); if (n.type === 'FunctionDeclaration' && (n.id.name === 'CyborgSynthUI' || n.id.name === 'CyborgChips')) moduleFns.add(n); kids(n, (c) => find(c, n)); })(ast);
   (function walk(n, par, fn) {
     if (n.type === 'ContinueStatement') say(file, n.loc.start.line, 'continue');
     if (n.type === 'ReturnStatement') { const body = fn && fn.body.body; if (!fn || body[body.length - 1] !== n) say(file, n.loc.start.line, 'return that is not the last statement of its function'); }

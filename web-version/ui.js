@@ -216,6 +216,8 @@ function CyborgSynthUI(strFormID_a)
 		objRd.readAsArrayBuffer(objBlob_a);
 	}
 	var m_objEngine = new m_varEngine({ storage: m_objStorage });
+	var m_objMidi = null, // the browser's MIDI access
+		m_arrMidiIds = []; // the devices seen, in the order of their numbers
 	var m_objPlayer = { ctx: null, chain: null, analyser: null, next: 0, shown: [], wasPlaying: false, started: false, data: null };
 	var m_arrLogLines = [],
 		m_intLogScroll = 0,
@@ -310,20 +312,33 @@ function CyborgSynthUI(strFormID_a)
 		}
 	}
 
-	function playerPump()
+	// the song stopped or started again since the last look: silence what it left sounding
+	function playerCut()
 	{
 		var varCtx = m_objPlayer.ctx;
-		m_objPlayer.chain.master.gain.value = m_objEngine.song.master;
 		if (m_objPlayer.gen !== m_objEngine.stopGen)
 		{
 			m_objPlayer.gen = m_objEngine.stopGen;
 			m_varSynth.stopLong(varCtx);
+			m_varSynth.chipsStop(varCtx, !m_objEngine.playing); // a song that starts again leaves a player's held notes
 			m_objPlayer.next = Math.max(m_objPlayer.next, varCtx.currentTime + 0.03);
 		}
+	}
+
+	function playerPump()
+	{
+		var varCtx = m_objPlayer.ctx;
+		m_varSynth.chipsRun(varCtx, m_objEngine.song.chipset !== 'standard');
+		m_objPlayer.chain.master.gain.value = m_objEngine.song.master;
+		playerCut();
 
 		if (!m_objEngine.playing)
 		{
-			m_objPlayer.wasPlaying = false;
+			if (m_objPlayer.wasPlaying && varCtx.currentTime >= m_objPlayer.next)
+			{
+				m_varSynth.chipsStop(varCtx, false); // the song came to its end: what the chips still hold
+				m_objPlayer.wasPlaying = false;
+			}
 		}
 		else
 		{
@@ -350,12 +365,8 @@ function CyborgSynthUI(strFormID_a)
 					while (m_objPlayer.next < varCtx.currentTime + 0.12)
 					{
 						var varR = m_objEngine.stepTick();
-						for (var intI = 0; intI < varR.events.length; intI++)
-						{
-							var varEv = varR.events[intI];
-							m_varSynth.hit(varCtx, m_objPlayer.chain.input, varEv.sound, m_objPlayer.next, { note: varEv.note, vel: varEv.vel, mod: varEv.mod, pan: varEv.pan, live: m_objPlayer.mic ? m_objPlayer.mic.node : null });
-						}
-						m_objPlayer.shown.push({ t: m_objPlayer.next, tick: varR.tick });
+						m_varSynth.step(varCtx, m_objPlayer.chain.input, varR, m_objPlayer.next, m_objEngine.stepDuration(), m_objPlayer.mic ? m_objPlayer.mic.node : null);
+						m_objPlayer.shown.push({ t: m_objPlayer.next, tick: varR.tick, pad: m_objEngine.playPadNum(), len: m_objEngine.stepDuration() });
 						m_objPlayer.next += m_objEngine.stepDuration();
 					}
 					while (m_objPlayer.shown.length > 64)
@@ -371,7 +382,98 @@ function CyborgSynthUI(strFormID_a)
 	{
 		if (m_objPlayer.started)
 		{
-			m_varSynth.hit(m_objPlayer.ctx, m_objPlayer.chain.input, varSnd_a, m_objPlayer.ctx.currentTime + 0.01, { note: varNote_a, vel: varVel_a, mod: varMod_a, pan: varPan_a, live: m_objPlayer.mic ? m_objPlayer.mic.node : null });
+			m_varSynth.hit(m_objPlayer.ctx, m_objPlayer.chain.input, varSnd_a, m_objPlayer.ctx.currentTime + 0.01, { note: varNote_a, vel: varVel_a, mod: varMod_a, pan: varPan_a, live: m_objPlayer.mic ? m_objPlayer.mic.node : null, plus: m_objEngine.song.chipset !== 'standard' });
+		}
+	}
+
+	// what is heard now, for notes played by hand (the engine's heard): the speakers are a little behind the audio clock
+	function playerHeard()
+	{
+		var varCtx = m_objPlayer.ctx,
+			arrS = m_objPlayer.shown,
+			objResult = null,
+			intI, varT;
+		if (m_objPlayer.started)
+		{
+			varT = varCtx.currentTime - (varCtx.outputLatency || varCtx.baseLatency || 0);
+			for (intI = 0; intI < arrS.length; intI++)
+			{
+				if (arrS[intI].t <= varT)
+				{
+					objResult = { tick: arrS[intI].tick, frac: Math.min(1, (varT - arrS[intI].t) / arrS[intI].len), pad: arrS[intI].pad, next: intI + 1 < arrS.length ? arrS[intI + 1] : null };
+				}
+			}
+		}
+		return objResult || { tick: Math.max(0, m_objEngine.tick - 1), frac: 0, pad: m_objEngine.playPadNum(), next: null };
+	}
+
+	// ---------------------------------------------------------------- MIDI devices. A message becomes the command  midi in <device> <status> <a> <b>
+	function midiLost(objErr_a)
+	{
+		log('midi: the browser did not open the devices (' + (objErr_a && objErr_a.message ? objErr_a.message : objErr_a) + ')', 'err');
+		m_objEngine.exec('midi off');
+	}
+
+	function midiMessage(intDev_a, arrData_a)
+	{
+		var objR;
+		if (m_objEngine.midi.on && arrData_a[0] >= 128 && arrData_a[0] < 240)
+		{
+			objR = m_objEngine.exec('midi in ' + intDev_a + ' ' + arrData_a[0] + ' ' + (arrData_a[1] || 0) + ' ' + (arrData_a[2] || 0));
+			if (!objR.ok)
+			{
+				log(objR.out.join(' '), 'err');
+			}
+		}
+	}
+
+	function midiOpened(objAccess_a)
+	{
+		m_objMidi = objAccess_a;
+		objAccess_a.onstatechange = midiDevices;
+		midiDevices();
+	}
+
+	// the devices there are now. A device keeps its number while the page is open, unplugged or not
+	function midiDevices()
+	{
+		var arrNew = [];
+		m_objMidi.inputs.forEach(function (objIn_a)
+		{
+			var intAt = m_arrMidiIds.indexOf(objIn_a.id);
+			if (intAt < 0)
+			{
+				intAt = m_arrMidiIds.push(objIn_a.id) - 1;
+				m_objEngine.midi.devices[intAt] = objIn_a.name || 'device';
+				arrNew.push((intAt + 1) + ' ' + m_objEngine.midi.devices[intAt]);
+			}
+			objIn_a.onmidimessage = function (objEvent_a)
+			{
+				midiMessage(intAt + 1, objEvent_a.data);
+			};
+		});
+		if (arrNew.length)
+		{
+			log('midi devices: ' + arrNew.join(', '), 'ok');
+		}
+		else if (!m_arrMidiIds.length)
+		{
+			log('midi: no device is plugged in yet (plug one in: it is seen by itself)', 'info');
+		}
+	}
+
+	function midiAction(objA_a)
+	{
+		if (objA_a.on && !m_objMidi)
+		{
+			if (navigator.requestMIDIAccess)
+			{
+				navigator.requestMIDIAccess().then(midiOpened, midiLost);
+			}
+			else
+			{
+				log('midi: this browser has no MIDI (Chrome, Edge and Firefox have)', 'err');
+			}
 		}
 	}
 
@@ -718,6 +820,25 @@ function CyborgSynthUI(strFormID_a)
 		{
 			playerHitNow(objA_a.sound, objA_a.note, objA_a.vel, objA_a.mod, objA_a.pan);
 		}
+		else if (objA_a.type === 'press')
+		{
+			if (m_objPlayer.started)
+			{
+				playerCut(); // (a stop just before it must not end this note)
+				m_varSynth.press(m_objPlayer.ctx, m_objPlayer.chain.input, objA_a.key, objA_a.sound, m_objPlayer.ctx.currentTime + 0.005, { note: objA_a.note, vel: objA_a.vel, mod: objA_a.mod, pan: objA_a.pan, live: m_objPlayer.mic ? m_objPlayer.mic.node : null, plus: m_objEngine.song.chipset !== 'standard' });
+			}
+		}
+		else if (objA_a.type === 'letgo')
+		{
+			if (m_objPlayer.started)
+			{
+				m_varSynth.letGo(m_objPlayer.ctx, objA_a.key);
+			}
+		}
+		else if (objA_a.type === 'midi')
+		{
+			midiAction(objA_a);
+		}
 		else if (objA_a.type === 'saved')
 		{
 			m_varCleanRev = m_objEngine.rev;
@@ -741,7 +862,7 @@ function CyborgSynthUI(strFormID_a)
 		}
 		else if (objA_a.type === 'wav')
 		{
-			m_varSynth.renderSong(m_varEngine, m_objEngine.song, objA_a.passes, undefined, undefined, function (varErr_a, objR_a)
+			m_varSynth.renderSong(m_varEngine, m_objEngine.song, objA_a.passes, undefined, objA_a.song, function (varErr_a, objR_a)
 			{
 				if (varErr_a)
 				{
@@ -1430,6 +1551,12 @@ function CyborgSynthUI(strFormID_a)
 		}
 	}
 
+	// does a file's name end in .this?
+	function fileIs(objF_a, strEnd_a)
+	{
+		return objF_a.name.toLowerCase().split('.').pop() === strEnd_a;
+	}
+
 	function onDrop(objEvent_a)
 	{
 		root().classList.remove('gsDropping');
@@ -1437,39 +1564,65 @@ function CyborgSynthUI(strFormID_a)
 		if (objEvent_a.dataTransfer && objEvent_a.dataTransfer.files && objEvent_a.dataTransfer.files.length)
 		{
 			objEvent_a.preventDefault();
-			Array.prototype.slice.call(objEvent_a.dataTransfer.files).forEach(function (objF_a)
+			var arrKits = [];
+			Array.prototype.slice.call(objEvent_a.dataTransfer.files).filter(function (objF_a)
+			{
+				var varKit = fileIs(objF_a, 'kit');
+				if (varKit)
+				{
+					arrKits.push(objF_a);
+				}
+				return !varKit;
+			}).forEach(function (objF_a)
 			{
 				if (AUDIO.test(objF_a.name) || /^audio\//.test(objF_a.type))
 				{
 					useSample(objF_a, 0);
 				}
-				else if (/\.json$/i.test(objF_a.name))
+				else if (fileIs(objF_a, 'json') || fileIs(objF_a, 'cys'))
 				{
-					readSong(objF_a);
+					readSong(objF_a, arrKits); // a kit dropped with its song goes in after it
+					arrKits = [];
 				}
 				else
 				{
-					log('drop: ' + objF_a.name + ' is not audio or a song .json', 'err');
+					log('drop: ' + objF_a.name + ' is not audio, a song (.json, .CYS) or a .KIT', 'err');
 				}
+			});
+			arrKits.forEach(function (objF_a)
+			{
+				readSong(objF_a, []);
 			});
 		}
 	}
 
-	function readSong(objF_a)
+	function readSong(objF_a, arrThen_a)
 	{
-		var objRd = new FileReader();
+		var objRd = new FileReader(),
+			varBytes = fileIs(objF_a, 'cys') || fileIs(objF_a, 'kit');
 		objRd.onload = function ()
 		{
 			try
 			{
-				submit('import file ' + objF_a.name.replace(/\s+/g, '_').replace(/;/g, '_'), { text: objRd.result });
+				submit('import file ' + objF_a.name.replace(/\s+/g, '_').replace(/;/g, '_'), varBytes ? { bytes: new Uint8Array(objRd.result) } : { text: objRd.result });
+				arrThen_a.forEach(function (objK_a)
+				{
+					readSong(objK_a, []);
+				});
 			}
 			catch (objErr)
 			{
 				log('import: ' + (objErr.message || objErr), 'err');
 			}
 		};
-		objRd.readAsText(objF_a);
+		if (varBytes)
+		{
+			objRd.readAsArrayBuffer(objF_a);
+		}
+		else
+		{
+			objRd.readAsText(objF_a);
+		}
 	}
 
 	function onFileChosen(objEvent_a)
@@ -1479,7 +1632,7 @@ function CyborgSynthUI(strFormID_a)
 
 		if (varF)
 		{
-			readSong(varF);
+			readSong(varF, []);
 			varInput.value = '';
 		}
 	}
@@ -1673,7 +1826,7 @@ function CyborgSynthUI(strFormID_a)
 	{
 		var strResult;
 
-		if (!objSnd_a || objSnd_a.wave === 'noise' || objSnd_a.sweep)
+		if (!objSnd_a || objSnd_a.wave === 'noise' || objSnd_a.wave === 'off' || objSnd_a.sweep)
 		{
 			strResult = '';
 		}
@@ -1790,6 +1943,10 @@ function CyborgSynthUI(strFormID_a)
 				varG.fillStyle = varCh.solo ? '#ffd166' : '#2a3556';
 				varG.fillText('S', varOx + 42, varY + varChH / 2);
 				varG.fillStyle = varSilent ? '#6f7fa5' : '#dbe6ff';
+				if (varCh.chip)
+				{
+					arrNames.unshift(varCh.chip.toUpperCase());
+				}
 				var strTxt = arrNames.join('+') + (varCh.len < 64 ? ' /' + varCh.len : '');
 				if (strTxt.length > 15)
 				{
@@ -1819,7 +1976,7 @@ function CyborgSynthUI(strFormID_a)
 					varG.fillStyle = varCell2 === undefined ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.75)';
 					varG.fillRect(Math.round(varCx) + 0.5, varY, Math.max(1, varCw - 1.5), varChH);
 				}
-				if (m_objEngine.keys.on && varCh.id === m_objEngine.keys.ch && intP === m_objEngine.keys.step)
+				if (m_objEngine.isCursor(varCh.id, intP))
 				{ // the note-entry cursor
 					varG.strokeStyle = '#ffd166';
 					varG.lineWidth = 2;
@@ -1929,6 +2086,10 @@ function CyborgSynthUI(strFormID_a)
 		var intCur = playerCurrent(),
 			intStep = intCur >= 0 ? (intCur % 64) + 1 : 0;
 		var strHtml = '<b>CYBORG SYNTH</b><span class="gsOpt">' + esc(varS.name) + '</span><span class="gsTb" data-cmd="load" title="open a song file from your computer">LOAD</span><span class="gsTb" data-cmd="save" title="save the song to a file on your computer">SAVE</span><span class="gsTb" data-cmd="tempo ' + Math.max(30, varS.tempo - 5) + '">-</span><span>' + varS.tempo + ' BPM</span><span class="gsTb" data-cmd="tempo ' + Math.min(300, varS.tempo + 5) + '">+</span><span class="gsTb" data-cmd="' + (m_objEngine.playing ? 'stop' : 'play') + '">' + (m_objEngine.playing ? (m_objPlayer.loading ? '&#9654; loading samples' : '&#9632; stop') : '&#9654; play') + '</span><span class="gsTb gsLiveBtn' + (m_objEngine.liveOn ? ' gsOn' : '') + '" data-cmd="' + (m_objEngine.liveOn ? 'live off' : 'live on') + '" title="live mode: edit while it plays, silently">' + (m_objEngine.liveOn ? '&#9632; LIVE OFF' : '&#9679; LIVE ON') + '</span><span class="gsPad">pad ' + ('0' + varS.pad).slice(-2) + (m_objEngine.liveOn ? ' <b class="gsLiveTag">LIVE</b> ' + liveAhead() : (m_objEngine.songMode ? ' &#9835; song ' + (m_objEngine.songMode.pos + 1) + '/' + varS.seq.length : '')) + '</span><span class="gsOpt">step ' + ('0' + intStep).slice(-2) + '/64</span>' + (m_objEngine.keys.on ? '<span class="gsKeyTag">KEYS ' + esc((m_objEngine.keySound() || { name: '-' }).name) + ' oct ' + m_objEngine.keys.oct + ' ch ' + m_objEngine.keys.ch + ' step ' + m_objEngine.keys.step + '</span>' : '');
+		if (m_objEngine.midi.on)
+		{
+			strHtml += '<span class="gsKeyTag">MIDI ' + m_objEngine.midi.players.all.mode + '</span>';
+		}
 		if (m_objEngine.mic.on && m_objPlayer.mic)
 		{
 			var varLv = micLevel(),
@@ -2163,6 +2324,7 @@ function CyborgSynthUI(strFormID_a)
 		['playback', [['play', 'play'], ['stop', 'stop'], ['rewind', 'rewind'], ['song play', 'song play'], ['song stop', 'song stop'], ['live on', 'live on'], ['live off', 'live off'], ['volume 50%', 'vol master 0.5'], ['volume 80%', 'vol master 0.8'], ['volume 100%', 'vol master 1']]],
 		['editing (pads in the song)', [['append', 'append'], ['dup', 'dup'], ['dup+1', 'dup+1'], ['dup+2', 'dup+2'], ['dup+3', 'dup+3'], ['dup+4', 'dup+4'], ['remove', 'remove'], ['reverse', 'reverse'], ['mute all', 'mute all'], ['unmute all', 'unmute all'], ['unsolo all', 'unsolo all'], ['keys on', 'keys on'], ['keys off', 'keys off']]],
 		['live editing', [['live on', 'live on'], ['live off', 'live off'], ['add', 'add'], ['queue', 'queue'], ['next', 'next'], ['ahead 4', 'ahead 4'], ['ahead 10', 'ahead 10'], ['requeue', 'requeue'], ['append', 'append'], ['dup', 'dup'], ['dup+1', 'dup+1'], ['dup+2', 'dup+2'], ['dup+3', 'dup+3'], ['dup+4', 'dup+4'], ['remove', 'remove'], ['reverse', 'reverse']]],
+		['midi', [['midi on', 'midi on'], ['midi off', 'midi off'], ['jam', 'midi jam'], ['step', 'midi step'], ['rec', 'midi rec'], ['devices', 'midi']]],
 		['microphone / recording', [['test', 'mic test'], ['replay test', 'mic replay'], ['record', 'mic rec'], ['stop', 'mic stop'], ['play voice', 'mic play'], ['mic on', 'mic on'], ['mic off', 'mic off'], ['gain 2', 'mic gain 2'], ['gain 4', 'mic gain 4'], ['gain 6', 'mic gain 6'], ['gain 8', 'mic gain 8'], ['monitor 0', 'mic monitor 0'], ['monitor 1', 'mic monitor 1'], ['monitor 3', 'mic monitor 3'], ['pan 1', 'mic pan 1'], ['pan 2', 'mic pan 2'], ['pan 3', 'mic pan 3'], ['pan 4', 'mic pan 4'], ['pan 5', 'mic pan 5'], ['status', 'mic status'], ['devices', 'mic devices']]],
 		['effects (on the selected sound)', [['vocoder: live mic', 'set {s} voc mic'], ['vocoder 24 bands', 'set {s} bands 24'], ['vocoder hiss 0', 'set {s} hiss 0'], ['vocoder off', 'set {s} voc off'], ['low-pass 1200', 'set {s} cut 1200'], ['low-pass 400', 'set {s} cut 400'], ['high-pass 300', 'set {s} hp 300'], ['filters off', 'set {s} cut 0 hp 0'], ['vibrato', 'set {s} vib 6 30'], ['vibrato off', 'set {s} vib off'], ['arpeggio', 'set {s} arp 0,4,7'], ['arpeggio off', 'set {s} arp off'], ['sample reversed', 'set {s} rev on'], ['sample forward', 'set {s} rev off']]],
 		['envelopes (on the selected sound)', [['volume 100%', 'set {s} vol 1'], ['volume 70%', 'set {s} vol 0.7'], ['volume 40%', 'set {s} vol 0.4'], ['balance 1 left', 'set {s} pan 1'], ['balance 2', 'set {s} pan 2'], ['balance 3 centre', 'set {s} pan 3'], ['balance 4', 'set {s} pan 4'], ['balance 5 right', 'set {s} pan 5'], ['balance off', 'set {s} pan off'], ['short pluck', 'set {s} adsr .005,.15,0,.1'], ['organ', 'set {s} adsr .02,.05,.9,.1'], ['pad swell', 'set {s} adsr .6,.4,.7,.8'], ['volume curve off', 'set {s} vwave off'], ['pitch drop', 'set {s} sweep 400>60'], ['pitch curve off', 'set {s} pwave off']]],
@@ -2386,7 +2548,7 @@ function CyborgSynthUI(strFormID_a)
 		'<div class="gsPads gePads"></div>' +
 		'<div class="gsSide"><h3>SOUNDS</h3><ol class="gsSnds geSnds"></ol><h3>COMMANDS</h3><div class="gsCmds geCmds"></div></div>' +
 		'<div class="gsCon geCon"><div class="gsLog geLog"></div><div class="gsInRow"><span class="gsPrompt gePrompt">me&gt;</span><input class="gsIn geIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>' +
-		'<input type="file" class="geFile" accept=".json,application/json" hidden>' +
+		'<input type="file" class="geFile" accept=".json,.cys,.kit,application/json" hidden>' +
 		'<input type="file" class="geSfile" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a" multiple hidden>' +
 		'<button class="gsBtnKeys geBtnKeys" type="button" title="type notes: 1-9 octave, a-g notes (shift = sharp), space rest, esc leaves">KEYS</button>' +
 		'<button class="gsBtnSnd geBtnSnd" type="button">SOUNDS</button>';
@@ -2415,6 +2577,7 @@ function CyborgSynthUI(strFormID_a)
 		element('body', m_strFormID).classList.add('gsJsmm');
 		element('body', m_strFormID).innerHTML = MARKUP;
 		m_objEngine.onAction = onAction;
+		m_objEngine.heard = playerHeard;
 		m_objEngine.onRun = function (varLine_a, objR_a)
 		{
 			log(m_objEngine.user + '> ' + varLine_a, 'cmd');

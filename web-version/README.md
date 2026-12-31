@@ -45,10 +45,12 @@ Steps and channels count from 1. Several commands on one line: separate with `;`
 | `rec`, `rec stop` | record the commands you type, stamped with their tick and user |
 | `script`, `script del/set/add/clear` | show and edit the recording |
 | `replay`, `replay loop`, `replay stop` | run the script again on the tick |
-| `save [name]` (alias `export`), `load` (alias `import`) | the song to a file on your computer, and a song file back. The song lives in memory only |
+| `save [name]` (alias `export`), `load` (alias `import`) | the song to a file on your computer, and a song file back (a `.json`, or a `.CYS` of the CPC and Next versions). The song lives in memory only |
 | `lib save/load/ls/rm` | sound library (memory only; kept between visits when `LOCALDB` is true) |
 
-| `wav [passes]` | render to a WAV file (a pass is 64 steps) |
+| `chip` | chip voices for channels (see Chips and .CYS songs) |
+| `midi`, `press`, `letgo`, `mput` | MIDI devices, held notes, a step on any pad (see MIDI) |
+| `wav [passes]`, `wav song` | render the selected pad to a WAV file (a pass is 64 steps), or the whole pad sequence once |
 | `new`, `name`, `status`, `user`, `show`, `demo`, `help` | the rest |
 
 Sound options: `duty` (pulse width), `a h d` (attack, hold, decay seconds), `vol`, `cut` and `hp` (low/high-pass Hz), `q`, `sweep 150>40` (pitch slide in Hz), `vib rate depth` (vibrato, depth in cents), `arp 0,4,7` with `arphz`, `hz`, `note`. `cat X` (category letter), and the waves below. `off` clears sweep, vib, arp and the waves.
@@ -56,6 +58,19 @@ Sound options: `duty` (pulse width), `a h d` (attack, hold, decay seconds), `vol
 **Waves.** A wave is a list of `seconds:value` points with straight lines between them, written with commas and no spaces. `vwave 0:0,.02:1,.3:.5,1:0` is the volume over the life of the sound (value 0-1), so it is a hand-drawn ADSR, and it replaces `a h d`. `pwave 0:12,.2:0,.6:-5` is the pitch in semitones from the note (an octave down at 0:-12, up at 12), added on top of the note, `sweep`, `arp` and `vib`. Up to 32 points, up to 12 seconds, seconds must increase. `adsr .01,.1,.6,.3` makes the volume wave for you: attack, decay, sustain level, release, and an optional fifth value for how long to hold the sustain (`adsr .01,.1,.6,.3,.5`). `vwave off`, `pwave off`, `adsr off` clear them. In the lanes, every hit has its volume wave drawn over it in white and its pitch wave in cyan (the lane's middle line is the note itself, and the top and bottom are the biggest bend, at least an octave). A sound with no waves still shows its `a h d` as a volume wave and a `sweep` as a pitch wave, so what you see is what plays.
 
 Example: `snd lead pulse C4 duty .25 d .15 vib 6 15 ; pat 5 lead C4 . E4 . G4 . E4 .`
+
+## Chips and .CYS songs
+
+`load` (or a drop on the screen) opens the `.CYS` songs of the CPC and Next versions, 12, 15 or 16 channels. Two patterns become one pad, and the order becomes the pad sequence. If a song has a `.KIT`, drop both together, or load the `.KIT` after the song. `save` writes the song as this version's JSON; it can't be saved back as `.CYS`.
+
+A channel can have a chip voice: `ay1a` to `ay3c` (three AYs), `sid1` to `sid6` (two SIDs) or `digi`. It plays as the chip does: one note at a time, held until the next one. Channels without one work as they always have, and both kinds can be in the same pad.
+
+- `chip 3 sid1` gives channel 3 a voice, `chip 3 off` takes it away, `chip all` sets up channels 1-16 as ZXN+ has them, `chip` lists them.
+- `snd lead chip` makes a chip sound, set with the tracker's own numbers: `cwave attack decay sustain release pulse pwsweep vibdep vibrate arp1 arp2 cnoise cutoff reson filter slide`. For example `set lead cwave 1 pulse 3 pwsweep 14`. `on ay` or `on sid` is the chip that plays it from the sound list.
+- `snd stop off` makes a note off: `put 3 17 stop` ends the note channel 3 holds.
+- `chip set plus` (as ZXN+): `cwave` 3 and 7 are the 303, and there is no SID filter. `chip set standard`: they are pulse and saw, and the filter works. A `.CYS` song sets this itself.
+
+In the JSON a channel has `"chip": "sid1"` and a chip sound has `"wave": "chip"` and its 16 numbers. Older copies of the web version don't know them.
 
 ## The song JSON
 
@@ -75,9 +90,12 @@ The channels live inside the pads (the page's `song.channels` is always the sele
 
 - `engine.js` - the song, the commands, the tick, record/replay, save/load (no DOM, no audio).
 - `synth.js` - the voices (Web Audio) and the offline WAV render.
+- `chips.js` - the chip voices' instruments, and the .CYS and .KIT files. `jsound.js` - PotentJS's sound component, which makes their sound. `kit.js` - the digidrums.
 - `ui.js`, `index.html` - the screen.
 - `tools/test_engine.mjs` - engine tests (`node tools/test_engine.mjs`).
 - `tools/test_browser.mjs` - runs the page in headless Chrome: typed commands, the audio clock, analyser energy, a real offline render (needs playwright).
+- `tools/test_midi.mjs` - MIDI in headless Chrome, with two pretend devices.
+- `tools/test_chips.mjs [folder of .CYS songs]` - the chip voices and .CYS files in headless Chrome. `tools/render_cys.mjs SONG.CYS out.wav` renders one. `tools/make_kit.mjs` makes `kit.js`.
 
 ## Several copies on one page
 
@@ -142,6 +160,33 @@ Click a channel number or name on the lanes to select that channel; click a step
 Commands: `keys [on [sound] | off | <sound> | oct <1-9> | ch <n> [step] | step <n>]`. Notes go in through the normal `ch` command, so `rec` captures them and live mode works as usual (in live mode they go to the pad being edited). Placing a note plays it once, except in live mode (`live on`), where editing is silent so it makes no noise in a performance; `live off` brings the preview back.
 
 © 2026 Cyborg Unicorn Pty Ltd
+
+## MIDI
+
+`midi on` opens the MIDI devices (the browser asks once for permission) and `midi` lists them with their numbers. Then, for every device at once:
+
+- `midi jam` - notes are heard, nothing is written. This is how it starts.
+- `midi step` - each note goes in at the cursor and the cursor moves on when all keys are up, so a chord goes in as one step.
+- `midi rec` - notes go into the song as it plays, at the nearest step. On a chip channel letting go writes a note off. In live mode the notes go to the selected pad, so you can fill a pad ahead of the one playing. While the song is stopped it plays like jam.
+
+Notes use the sound and channel selected on the screen, unless a player has its own. A player is a device (`1`), one MIDI channel of a device (`1.10`), or `all`:
+
+- `midi 1 sound bass` and `midi 2 sound lead` - two keyboards, two instruments. `sel` goes back to the selected one.
+- `midi 1 to 13-15` - its notes go to channels 13 to 15. The keys of a chord each take one.
+- `midi 1 rec`, `midi 2 jam` - each has its own mode. `midi 1 at 17` puts its own cursor on step 17.
+- `midi 2 pads 36` - 16 keys from note 36 up start pads 1 to 16 (`midi 2 pads 36 8` for 8, `pads off` for none). In live mode the pad plays next, otherwise it is selected. A key keeps its pad when the row moves.
+- `midi 2 name ann` - its notes are recorded in the script as ann's.
+- `midi 2 clear` - as `all` again.
+
+A program change picks the sound at that place in the list. These settings are not saved in the song.
+
+Everything a device does is a command, so anything else can do it too:
+
+- `press <key> <sound> [note] [vel]` and `letgo <key>` (or `all`) - hold a note and end it. The key is any word, so every finger, object or player has its own. Chip sounds hold; the others play as `hit` plays them. `stop` ends them all.
+- `mput <pad> <channel> <step> <sound|off> [note] [vel]` - one step on any pad, selected or not.
+- `midi in <device> <status> <a> <b>` - one MIDI message, as if the device had sent it: `midi in 1 144 60 100`.
+
+`rec` captures the first two, so a performance played by hand plays again from the script.
 
 ## The screen only sends commands
 
@@ -229,7 +274,7 @@ At the top of `ui.js` is `var LOCALDB = false;`. With false the page writes noth
 
 ## Coding standards
 
-The source follows these rules, and `node tools/check_standards.mjs` checks them (it reads `engine.js`, `ui.js`, `synth.js` and `ui.css`):
+The source follows these rules, and `node tools/check_standards.mjs` checks them (it reads `engine.js`, `ui.js`, `synth.js`, `chips.js`, `kit.js` and `ui.css`):
 
 - All ES5 (the checker parses with ES5 only). No `continue`: the condition goes in an IF block.
 - `{` always on its own line, and never left out when it is optional. One exit: a `return` only as the last statement of a function; the logic is nested instead of leaving early.

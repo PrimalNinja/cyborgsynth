@@ -347,10 +347,122 @@
 		objCtx_a._long = [];
 	}
 
+	// the chip voices of a context (made when a song first needs them)
+	function chipsOf(objCtx_a, varDest_a)
+	{
+		if (!objCtx_a._jsmmChips)
+		{
+			objCtx_a._jsmmChips = new CyborgChips(objCtx_a, varDest_a);
+		}
+		return objCtx_a._jsmmChips;
+	}
+
+	// the chips silent from now (the song stopped); notes held by hand only if varHands_a
+	function chipsStop(objCtx_a, varHands_a)
+	{
+		if (objCtx_a._jsmmChips)
+		{
+			objCtx_a._jsmmChips.stop(objCtx_a.currentTime, varHands_a);
+			choke(objCtx_a, objCtx_a.currentTime);
+		}
+	}
+
+	// the digidrum channel plays one sample at a time: the one before stops
+	function choke(objCtx_a, intWhen_a)
+	{
+		var objD = objCtx_a._jsmmDigi;
+		if (objD)
+		{
+			objD.gain.cancelScheduledValues(intWhen_a);
+			objD.gain.setValueAtTime(1, intWhen_a);
+			objD.gain.linearRampToValueAtTime(0, intWhen_a + 0.002);
+			objCtx_a._jsmmDigi = null;
+		}
+	}
+
+	// one step of the song: a stepTick's result, when it sounds and how long it lasts
+	function step(objCtx_a, varDest_a, objTick_a, intWhen_a, varLen_a, varLive_a)
+	{
+		var arrNotes = [],
+			intI, objEv, varTo;
+		for (intI = 0; intI < objTick_a.events.length; intI++)
+		{
+			objEv = objTick_a.events[intI];
+			varTo = varDest_a;
+
+			if (objEv.chip === 'digi')
+			{
+				choke(objCtx_a, intWhen_a);
+				if (objEv.sound.wave !== 'off')
+				{
+					varTo = objCtx_a._jsmmDigi = objCtx_a.createGain();
+					varTo.connect(varDest_a);
+				}
+			}
+
+			if (objEv.chip && objEv.chip !== 'digi' && (objEv.sound.wave === 'chip' || objEv.sound.wave === 'off'))
+			{
+				arrNotes.push({ voice: objEv.chip, ins: objEv.sound.wave === 'chip' ? objEv.sound.chip : null, note: objEv.note === undefined ? objEv.sound.note : objEv.note, vol: Math.round(objEv.v * objEv.sound.vol * 15) });
+			}
+			else
+			{
+				hit(objCtx_a, varTo, objEv.sound, intWhen_a, { note: objEv.note, vel: objEv.vel, mod: objEv.mod, pan: objEv.pan, live: varLive_a, plus: objTick_a.plus });
+			}
+		}
+
+		if (objCtx_a._jsmmChips || Object.keys(objTick_a.chips).length)
+		{
+			chipsOf(objCtx_a, varDest_a).step(arrNotes, objTick_a.chips, objTick_a.plus, intWhen_a, varLen_a);
+		}
+	}
+
+	// a note held until letGo: a chip sound; any other plays as hit does
+	function press(objCtx_a, varDest_a, strKey_a, objSnd_a, intWhen_a, objO_a)
+	{
+		if (objSnd_a.wave === 'chip')
+		{
+			chipsOf(objCtx_a, varDest_a).press(strKey_a, objSnd_a.chip, objSnd_a.on, objO_a.note === undefined ? objSnd_a.note : objO_a.note, Math.round(objO_a.vel * 15), objSnd_a.vol, objO_a.pan || 3, intWhen_a, objO_a.plus);
+			chipsRun(objCtx_a, objO_a.plus);
+		}
+		else
+		{
+			hit(objCtx_a, varDest_a, objSnd_a, intWhen_a, objO_a);
+		}
+	}
+
+	function letGo(objCtx_a, strKey_a)
+	{
+		if (objCtx_a._jsmmChips)
+		{
+			objCtx_a._jsmmChips.letGo(strKey_a);
+		}
+	}
+
+	// the held notes go on (the player calls it every time round)
+	function chipsRun(objCtx_a, varPlus_a)
+	{
+		if (objCtx_a._jsmmChips)
+		{
+			objCtx_a._jsmmChips.run(objCtx_a.currentTime + 0.004, objCtx_a.currentTime + 0.06, varPlus_a);
+		}
+	}
+
 	function hit(objCtx_a, varDest_a, objSnd_a, intWhen_a, objO_a)
 	{
-		var varDone = false;
 		objO_a = objO_a || {};
+		if (objSnd_a.wave === 'chip')
+		{
+			chipsOf(objCtx_a, varDest_a).hit(objSnd_a.chip, objSnd_a.on, objO_a.note === undefined ? objSnd_a.note : objO_a.note, Math.round((objO_a.vel === undefined ? 0.8 : objO_a.vel) * 15), objSnd_a.vol, objO_a.pan || 3, intWhen_a, objO_a.plus !== false);
+		}
+		else if (objSnd_a.wave !== 'off')
+		{
+			hitWeb(objCtx_a, varDest_a, objSnd_a, intWhen_a, objO_a);
+		}
+	}
+
+	function hitWeb(objCtx_a, varDest_a, objSnd_a, intWhen_a, objO_a)
+	{
+		var varDone = false;
 		var varVel = (objO_a.vel === undefined ? 0.8 : objO_a.vel) * objSnd_a.vol;
 		var varVw = (objSnd_a.vw && objSnd_a.vw.length) ? objSnd_a.vw : null,
 			varPw = (objSnd_a.pw && objSnd_a.pw.length) ? objSnd_a.pw : null,
@@ -691,11 +803,7 @@
 				for (var intI = 0; intI < varSteps; intI++)
 				{
 					var varR = objEng.stepTick();
-					for (var intJ = 0; intJ < varR.events.length; intJ++)
-					{
-						var varEv = varR.events[intJ];
-						hit(objCtx, objC.input, varEv.sound, intI * varSd, { note: varEv.note, vel: varEv.vel, mod: varEv.mod, pan: varEv.pan });
-					}
+					step(objCtx, objC.input, varR, intI * varSd, varSd, null);
 				}
 				objCtx.oncomplete = function (objEvent_a)
 				{
@@ -756,5 +864,5 @@
 		return objBuf;
 	}
 
-	return { prepare: prepare, waiting: waiting, stopLong: stopLong, decodeSample: decodeSample, hit: hit, chain: chain, renderSong: renderSong, wavEncode: wavEncode, midiToHz: midiToHz };
+	return { prepare: prepare, waiting: waiting, stopLong: stopLong, chipsStop: chipsStop, chipsRun: chipsRun, step: step, press: press, letGo: letGo, decodeSample: decodeSample, hit: hit, chain: chain, renderSong: renderSong, wavEncode: wavEncode, midiToHz: midiToHz };
 });
